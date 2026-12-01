@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#121418" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SPLIT 100 — 100 블록 스프린트</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Typography: Noto Sans KR, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #121418;
+      --bg-surface: #1C1F26;
+      --bg-surface-hover: #252A34;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #F3F4F6;
+      --text-muted: #8E96A4;
+      --red-block: #E24A4A;
+      --red-shadow: #A82E2E;
+      --blue-block: #3A7BF7;
+      --blue-shadow: #2154B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      touch-action: manipulation;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Matte editorial tactile blocks */
+    .block-red {
+      background-color: var(--red-block);
+      box-shadow: 0 5px 0 var(--red-shadow), 0 10px 22px rgba(226, 74, 74, 0.18);
+    }
+
+    .block-blue {
+      background-color: var(--blue-block);
+      box-shadow: 0 5px 0 var(--blue-shadow), 0 10px 22px rgba(58, 123, 247, 0.18);
+    }
+
+    .block-error {
+      outline: 3px solid #FBBF24;
+      box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.25), 0 5px 0 #92400E !important;
+    }
+
+    /* Active target frame around the bottom-most block */
+    .target-frame {
+      position: relative;
+      padding: 7px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Non-blocking flying animation for sorted blocks */
+    @keyframes flyLeft {
+      0% {
+        transform: translate(-50%, 0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% - 210px), -20px) scale(0.72) rotate(-14deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes flyRight {
+      0% {
+        transform: translate(-50%, 0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + 210px), -20px) scale(0.72) rotate(14deg);
+        opacity: 0;
+      }
+    }
+
+    .fly-left {
+      animation: flyLeft 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .fly-right {
+      animation: flyRight 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Crisp error shake */
+    @keyframes errorShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-11px); }
+      40% { transform: translateX(11px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .animate-shake {
+      animation: errorShake 0.26s ease-in-out;
+    }
+
+    /* Side feedback flashes */
+    .side-zone {
+      transition: background-color 0.08s ease-out;
+    }
+    .side-zone-left.active-flash {
+      background-color: rgba(226, 74, 74, 0.13);
+    }
+    .side-zone-right.active-flash {
+      background-color: rgba(58, 123, 247, 0.13);
+    }
+
+    /* Tactile bottom control buttons */
+    .tactile-btn-red {
+      background-color: var(--red-block);
+      box-shadow: 0 4px 0 var(--red-shadow);
+      transition: transform 0.04s ease, box-shadow 0.04s ease, filter 0.06s ease;
+    }
+    .tactile-btn-red:active, .tactile-btn-red.pressed {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--red-shadow);
+      filter: brightness(1.06);
+    }
+
+    .tactile-btn-blue {
+      background-color: var(--blue-block);
+      box-shadow: 0 4px 0 var(--blue-shadow);
+      transition: transform 0.04s ease, box-shadow 0.04s ease, filter 0.06s ease;
+    }
+    .tactile-btn-blue:active, .tactile-btn-blue.pressed {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--blue-shadow);
+      filter: brightness(1.06);
+    }
+
+    /* Dark custom scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #333947;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-[100dvh] w-full overflow-hidden">
+
+  <!-- ==================== TOP HUD BAR ==================== -->
+  <header class="relative z-30 w-full bg-[#1C1F26]/95 backdrop-blur-md border-b border-white/10 px-3.5 py-2.5 sm:px-6">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1">
+          <span class="w-3 h-3 rounded-[4px] bg-[#E24A4A] inline-block"></span>
+          <span class="w-3 h-3 rounded-[4px] bg-[#3A7BF7] inline-block"></span>
+        </div>
+        <h1 class="font-black text-base sm:text-lg tracking-tight text-white">SPLIT 100</h1>
+        <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/5 text-[#8E96A4] border border-white/10">
+          순수 랜덤 100
+        </span>
+      </div>
+
+      <!-- Actions: Quick Restart, Leaderboard, Mute -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnQuickReset" title="새 랜덤 패턴으로 초기화"
+          class="p-2 rounded-xl bg-[#252A34] hover:bg-[#2E3442] text-slate-300 border border-white/10 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+
+        <button id="btnOpenLeaderboard"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-[#121418] hover:bg-slate-200 text-xs font-extrabold transition-colors shadow-sm">
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <span>랭킹</span>
+        </button>
+
+        <button id="btnToggleSound" title="사운드 켜기/끄기"
+          class="p-2 rounded-xl bg-[#252A34] hover:bg-[#2E3442] text-slate-200 border border-white/10 transition-colors">
+          <svg id="iconSoundOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="iconSoundOff" class="w-4 h-4 hidden text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Telemetry Row: Remaining / Timer / BPS -->
+    <div class="max-w-3xl mx-auto mt-2.5 pt-2.5 border-t border-white/10 grid grid-cols-3 items-center text-center">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8E96A4]">남은 블록</div>
+        <div id="hudRemaining" class="font-mono-num text-xl sm:text-2xl font-extrabold text-white mt-0.5">100</div>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8E96A4]">경과 시간</div>
+        <div id="hudTimer" class="font-mono-num text-2xl sm:text-3xl font-extrabold text-white mt-0.5">0.00<span class="text-sm font-bold text-[#8E96A4] ml-0.5">초</span></div>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8E96A4]">속도 (BPS)</div>
+        <div id="hudBps" class="font-mono-num text-xl sm:text-2xl font-extrabold text-slate-300 mt-0.5">0.0</div>
+      </div>
+    </div>
+
+    <!-- Ghost Pace Bar (Personal Best Comparison) -->
+    <div id="paceContainer" class="max-w-xl mx-auto mt-2.5 hidden">
+      <div class="flex justify-between items-center text-[11px] font-bold mb-1">
+        <span id="pacePbLabel" class="font-mono-num text-[#8E96A4]">최고 기록: --.--초</span>
+        <span id="paceDeltaLabel" class="font-mono-num text-slate-300">대기 중</span>
+      </div>
+      <div class="relative w-full h-2 bg-white/10 rounded-full overflow-hidden">
+        <!-- Ghost progress marker -->
+        <div id="ghostBar" class="absolute top-0 left-0 h-full bg-white/25 transition-none" style="width: 0%;"></div>
+        <!-- Current player progress -->
+        <div id="playerBar" class="absolute top-0 left-0 h-full bg-emerald-400 rounded-full transition-none" style="width: 0%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN PLAYFIELD ==================== -->
+  <main id="playfield" class="relative flex-1 w-full flex flex-col justify-between overflow-hidden">
+
+    <!-- Full-Height Zero-Latency Left / Right Touch Zones -->
+    <div id="zoneLeft" class="side-zone side-zone-left absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer flex items-center justify-start pl-3 sm:pl-10">
+      <div class="pointer-events-none opacity-25 sm:opacity-35 flex flex-col items-center gap-1 text-[#E24A4A]">
+        <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span class="text-[11px] font-extrabold tracking-widest">LEFT</span>
+      </div>
+    </div>
+
+    <div id="zoneRight" class="side-zone side-zone-right absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer flex items-center justify-end pr-3 sm:pr-10">
+      <div class="pointer-events-none opacity-25 sm:opacity-35 flex flex-col items-center gap-1 text-[#3A7BF7]">
+        <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+        <span class="text-[11px] font-extrabold tracking-widest">RIGHT</span>
+      </div>
+    </div>
+
+    <!-- Subtle Run Info Pill -->
+    <div class="relative z-20 pointer-events-none flex justify-center pt-3">
+      <div class="px-3 py-1 rounded-full bg-[#1C1F26]/90 border border-white/10 text-[11px] font-semibold text-[#8E96A4] shadow-sm">
+        매 판 100% 랜덤 배열 · 틀리면 즉시 게임오버
+      </div>
+    </div>
+
+    <!-- Center Vertical Block Queue -->
+    <div id="queueWrapper" class="relative z-20 pointer-events-none flex-1 flex flex-col items-center justify-end pb-5 sm:pb-7">
+      <!-- Non-blocking Flying Clones Layer -->
+      <div id="flyingLayer" class="absolute inset-x-0 bottom-5 sm:bottom-7 h-24 pointer-events-none overflow-visible"></div>
+
+      <!-- Upcoming 6 Blocks -->
+      <div id="upcomingStack" class="flex flex-col items-center justify-end gap-2 mb-2.5 w-full max-w-[220px]">
+        <!-- Dynamically rendered upcoming blocks -->
+      </div>
+
+      <!-- Active Target Frame (Bottom-most Target Block) -->
+      <div id="activeFrame" class="target-frame flex items-center justify-center">
+        <div id="activeSlot" class="w-44 sm:w-48 h-[68px] sm:h-[74px] flex items-center justify-center">
+          <!-- Dynamically rendered active block -->
+        </div>
+      </div>
+
+      <!-- Ready Prompt -->
+      <div id="readyHint" class="mt-3 text-xs font-bold text-[#8E96A4]">
+        화면 좌/우 탭 또는 <span class="text-slate-200 font-mono-num">← / →</span> (<span class="text-slate-200 font-mono-num">A / D</span>) 입력 시 즉시 시작
+      </div>
+    </div>
+
+    <!-- Bottom Tactile Control Zones -->
+    <div class="relative z-20 w-full max-w-2xl mx-auto px-4 pb-4 sm:pb-6 grid grid-cols-2 gap-3 sm:gap-5 pointer-events-none">
+      <button id="btnLeft" class="pointer-events-auto tactile-btn-red rounded-2xl py-4 sm:py-5 text-white font-black text-base sm:text-lg flex items-center justify-center gap-2">
+        <span class="font-mono-num text-sm opacity-90">←</span>
+        <span>빨강</span>
+        <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-black/20 text-[11px] font-mono-num font-bold">A</span>
+      </button>
+      <button id="btnRight" class="pointer-events-auto tactile-btn-blue rounded-2xl py-4 sm:py-5 text-white font-black text-base sm:text-lg flex items-center justify-center gap-2">
+        <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-black/20 text-[11px] font-mono-num font-bold">D</span>
+        <span>파랑</span>
+        <span class="font-mono-num text-sm opacity-90">→</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== RESULT MODAL (CLEAR / GAME OVER) ==================== -->
+  <div id="resultModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-[#1C1F26] rounded-3xl shadow-2xl border border-white/10 overflow-hidden">
+      <!-- Top Result Header -->
+      <div class="px-6 py-5 text-center border-b border-white/10">
+        <div id="resultBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2"></div>
+        <h2 id="resultTitle" class="text-2xl sm:text-3xl font-black text-white"></h2>
+        <p id="resultSubtitle" class="text-xs sm:text-sm font-medium text-[#8E96A4] mt-1.5"></p>
+      </div>
+
+      <!-- Core Stats & Pattern Luck Card -->
+      <div class="p-5 sm:p-6 space-y-4">
+        <!-- 3 Telemetry Stats -->
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="bg-[#121418] rounded-2xl p-3 border border-white/10">
+            <div class="text-[11px] font-bold text-[#8E96A4]">기록</div>
+            <div id="resTime" class="font-mono-num text-lg sm:text-xl font-black text-white mt-0.5">0.00초</div>
+          </div>
+          <div class="bg-[#121418] rounded-2xl p-3 border border-white/10">
+            <div class="text-[11px] font-bold text-[#8E96A4]">진행도</div>
+            <div id="resProgress" class="font-mono-num text-lg sm:text-xl font-black text-white mt-0.5">0/100</div>
+          </div>
+          <div class="bg-[#121418] rounded-2xl p-3 border border-white/10">
+            <div class="text-[11px] font-bold text-[#8E96A4]">평균 속도</div>
+            <div id="resBps" class="font-mono-num text-lg sm:text-xl font-black text-white mt-0.5">0.0/s</div>
+          </div>
+        </div>
+
+        <!-- Pattern Luck Stats Box -->
+        <div class="bg-[#121418] rounded-2xl p-3.5 border border-white/10">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold text-[#8E96A4]">이번 판 랜덤 패턴 분석</span>
+            <span id="resLuckBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold">균형 패턴</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-[#1C1F26] rounded-xl px-3 py-2 flex items-center justify-between border border-white/5">
+              <span class="text-[#8E96A4] font-medium">색 전환 횟수</span>
+              <span id="resSwitches" class="font-mono-num font-extrabold text-white">0 / 99</span>
+            </div>
+            <div class="bg-[#1C1F26] rounded-xl px-3 py-2 flex items-center justify-between border border-white/5">
+              <span class="text-[#8E96A4] font-medium">최대 연속</span>
+              <span id="resMaxStreak" class="font-mono-num font-extrabold text-white">0개</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rank Preview (Clear Only) -->
+        <div id="resRankBox" class="hidden bg-white/[0.04] border border-white/10 rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <div id="resRankCountryLabel" class="text-[11px] font-bold text-[#8E96A4]">현재 대한민국 순위</div>
+            <div id="resRankText" class="text-lg font-black text-white mt-0.5">-위</div>
+          </div>
+          <div class="text-right">
+            <div id="resGapText" class="text-xs font-mono-num font-bold text-amber-400">다음 순위까지 --초</div>
+            <button id="btnResultToLeaderboard" class="text-xs underline text-slate-300 hover:text-white mt-1 font-semibold">
+              4단계 랭킹 보기
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col gap-2.5 pt-1">
+          <button id="btnRestart" class="w-full py-3.5 rounded-2xl bg-white hover:bg-slate-200 active:scale-[0.99] text-[#121418] font-black text-base transition-all shadow-md">
+            새 랜덤 판 도전 <span class="text-xs font-semibold text-slate-500 ml-1">(Space / Enter)</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btnShareCopy" class="py-3 rounded-2xl bg-[#252A34] hover:bg-[#2E3442] text-white border border-white/10 font-bold text-sm transition-colors">
+              기록 복사
+            </button>
+            <button id="btnResultOpenRank" class="py-3 rounded-2xl bg-[#252A34] hover:bg-[#2E3442] text-white border border-white/10 font-bold text-sm transition-colors">
+              리더보드
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4-TIER LEADERBOARD & HISTORY MODAL ==================== -->
+  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
+    <div class="w-full max-w-lg bg-[#1C1F26] rounded-3xl shadow-2xl border border-white/10 flex flex-col max-h-[90dvh] overflow-hidden">
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-black text-white flex items-center gap-2">
+            <span>리더보드</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/10 text-slate-300">100 블록 완주</span>
+          </h2>
+          <p class="text-xs text-[#8E96A4] mt-0.5">소수점 둘째 자리 정밀 기록 기준 (빠를수록 상위)</p>
+        </div>
+        <button id="btnCloseLeaderboard" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Editable Profile Bar (Nickname, Region, Country) -->
+      <div class="px-5 py-3 bg-[#121418] border-b border-white/10 space-y-2">
+        <div class="grid grid-cols-12 gap-2">
+          <input id="inputNickname" type="text" maxlength="12" placeholder="닉네임"
+            class="col-span-5 px-3 py-1.5 rounded-xl bg-[#1C1F26] border border-white/10 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:border-white/30" />
+
+          <input id="inputRegion" type="text" list="regionOptions" maxlength="16" placeholder="지역 (예: 서울 양천구)"
+            class="col-span-4 px-3 py-1.5 rounded-xl bg-[#1C1F26] border border-white/10 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:border-white/30" />
+          <datalist id="regionOptions">
+            <option value="서울 양천구"></option>
+            <option value="서울 강남구"></option>
+            <option value="서울 마포구"></option>
+            <option value="경기 분당구"></option>
+            <option value="부산 해운대구"></option>
+            <option value="인천 연수구"></option>
+            <option value="대구 수성구"></option>
+            <option value="대전 유성구"></option>
+          </datalist>
+
+          <select id="selectCountry"
+            class="col-span-3 px-2 py-1.5 rounded-xl bg-[#1C1F26] border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-white/30">
+            <option value="대한민국">🇰🇷 대한민국</option>
+            <option value="일본">🇯🇵 일본</option>
+            <option value="미국">🇺🇸 미국</option>
+            <option value="독일">🇩🇪 독일</option>
+            <option value="헝가리">🇭🇺 헝가리</option>
+            <option value="영국">🇬🇧 영국</option>
+            <option value="캐나다">🇨🇦 캐나다</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] text-[#8E96A4]">프로필을 바꾸면 지역·국가 랭킹에 즉시 반영됩니다.</span>
+          <button id="btnSaveProfile" class="px-3 py-1 rounded-lg bg-white hover:bg-slate-200 text-[#121418] text-xs font-extrabold transition-colors">
+            프로필 저장
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Tier Tabs + Recent History Tab -->
+      <div class="px-5 pt-3 pb-2 grid grid-cols-5 gap-1.5 bg-[#1C1F26]">
+        <button data-tier="friends" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">친구</button>
+        <button data-tier="region" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">지역</button>
+        <button data-tier="country" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">국가</button>
+        <button data-tier="global" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">글로벌</button>
+        <button data-tier="history" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">최근기록</button>
+      </div>
+
+      <!-- My Rank Summary Banner -->
+      <div id="lbMySummary" class="mx-5 my-2 p-3 rounded-2xl bg-[#121418] border border-white/10 flex items-center justify-between text-xs">
+        <div>
+          <span class="text-[#8E96A4] font-semibold">내 순위: </span>
+          <span id="lbMyRank" class="font-black text-sm text-white">기록 없음</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span id="lbNextGap" class="font-mono-num font-bold text-amber-400">100블록 완주 시 등록</span>
+          <button id="btnLbCopyShare" class="hidden px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-colors">
+            기록 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Leaderboard / History Scrollable List -->
+      <div id="lbList" class="flex-1 overflow-y-auto custom-scroll px-5 pb-5 space-y-1.5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-white text-[#121418] text-xs font-extrabold shadow-xl">
+    알림
+  </div>
+
+  <script>
+    /**
+     * SPLIT 100 — 100 블록 스프린트
+     * Pure per-run randomness (crypto.getRandomValues), zero-latency pointer & keyboard input,
+     * pattern luck analytics, PB Ghost Pace +/- delta, Web Audio synth, and 4-Tier Leaderboard.
+     */
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. CONSTANTS & APPLICATION STATE
+      // ==========================================
+      const TOTAL_BLOCKS = 100;
+      const UPCOMING_COUNT = 6; // 6 blocks visible above the active target block
+      const RED = 0;  // Left
+      const BLUE = 1; // Right
+      const MAX_HISTORY = 12;
+
+      const COUNTRY_FLAGS = {
+        '대한민국': '🇰🇷',
+        '일본': '🇯🇵',
+        '미국': '🇺🇸',
+        '독일': '🇩🇪',
+        '헝가리': '🇭🇺',
+        '영국': '🇬🇧',
+        '캐나다': '🇨🇦'
+      };
+
+      const state = {
+        status: 'ready', // 'ready' | 'playing' | 'gameover' | 'clear'
+        blocks: [],
+        patternStats: { switches: 0, maxStreak: 0, label: '균형 패턴 ⚖️', badgeClass: '' },
+        index: 0,
+        startTime: 0,
+        elapsedMs: 0,
+        rafId: null,
+        soundEnabled: true,
+        activeTier: 'friends',
+        profile: {
+          nickname: '플레이어',
+          region: '서울 양천구',
+          country: '대한민국'
+        },
+        personalBest: null, // { time: number, patternStats: object }
+        history: [],        // Array of recent run objects
+        lastRunSummary: null
+      };
+
+      // ==========================================
+      // 2. DOM REFERENCES
+      // ==========================================
+      const el = {
+        btnQuickReset: document.getElementById('btnQuickReset'),
+        btnOpenLeaderboard: document.getElementById('btnOpenLeaderboard'),
+        btnToggleSound: document.getElementById('btnToggleSound'),
+        iconSoundOn: document.getElementById('iconSoundOn'),
+        iconSoundOff: document.getElementById('iconSoundOff'),
+        hudRemaining: document.getElementById('hudRemaining'),
+        hudTimer: document.getElementById('hudTimer'),
+        hudBps: document.getElementById('hudBps'),
+        paceContainer: document.getElementById('paceContainer'),
+        pacePbLabel: document.getElementById('pacePbLabel'),
+        paceDeltaLabel: document.getElementById('paceDeltaLabel'),
+        ghostBar: document.getElementById('ghostBar'),
+        playerBar: document.getElementById('playerBar'),
+        zoneLeft: document.getElementById('zoneLeft'),
+        zoneRight: document.getElementById('zoneRight'),
+        btnLeft: document.getElementById('btnLeft'),
+        btnRight: document.getElementById('btnRight'),
+        queueWrapper: document.getElementById('queueWrapper'),
+        upcomingStack: document.getElementById('upcomingStack'),
+        activeFrame: document.getElementById('activeFrame'),
+        activeSlot: document.getElementById('activeSlot'),
+        flyingLayer: document.getElementById('flyingLayer'),
+        readyHint: document.getElementById('readyHint'),
+
+        // Result modal
+        resultModal: document.getElementById('resultModal'),
+        resultBadge: document.getElementById('resultBadge'),
+        resultTitle: document.getElementById('resultTitle'),
+        resultSubtitle: document.getElementById('resultSubtitle'),
+        resTime: document.getElementById('resTime'),
+        resProgress: document.getElementById('resProgress'),
+        resBps: document.getElementById('resBps'),
+        resLuckBadge: document.getElementById('resLuckBadge'),
+        resSwitches: document.getElementById('resSwitches'),
+        resMaxStreak: document.getElementById('resMaxStreak'),
+        resRankBox: document.getElementById('resRankBox'),
+        resRankCountryLabel: document.getElementById('resRankCountryLabel'),
+        resRankText: document.getElementById('resRankText'),
+        resGapText: document.getElementById('resGapText'),
+        btnResultToLeaderboard: document.getElementById('btnResultToLeaderboard'),
+        btnRestart: document.getElementById('btnRestart'),
+        btnShareCopy: document.getElementById('btnShareCopy'),
+        btnResultOpenRank: document.getElementById('btnResultOpenRank'),
+
+        // Leaderboard modal
+        leaderboardModal: document.getElementById('leaderboardModal'),
+        btnCloseLeaderboard: document.getElementById('btnCloseLeaderboard'),
+        inputNickname: document.getElementById('inputNickname'),
+        inputRegion: document.getElementById('inputRegion'),
+        selectCountry: document.getElementById('selectCountry'),
+        btnSaveProfile: document.getElementById('btnSaveProfile'),
+        lbTabs: document.querySelectorAll('.lb-tab'),
+        lbMySummary: document.getElementById('lbMySummary'),
+        lbMyRank: document.getElementById('lbMyRank'),
+        lbNextGap: document.getElementById('lbNextGap'),
+        btnLbCopyShare: document.getElementById('btnLbCopyShare'),
+        lbList: document.getElementById('lbList'),
+        toast: document.getElementById('toast')
+      };
+
+      // ==========================================
+      // 3. PURE RANDOM SEQUENCE & PATTERN LUCK ANALYTICS
+      // ==========================================
+      function generateRandomBlocks() {
+        const blocks = new Array(TOTAL_BLOCKS);
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const randBytes = new Uint8Array(TOTAL_BLOCKS);
+          window.crypto.getRandomValues(randBytes);
+          for (let i = 0; i < TOTAL_BLOCKS; i++) {
+            blocks[i] = (randBytes[i] & 1) === 0 ? RED : BLUE;
+          }
+        } else {
+          for (let i = 0; i < TOTAL_BLOCKS; i++) {
+            blocks[i] = Math.random() < 0.5 ? RED : BLUE;
+          }
+        }
+        return blocks;
+      }
+
+      function analyzePattern(blocks) {
+        let switches = 0;
+        let currentStreak = 1;
+        let maxStreak = 1;
+
+        for (let i = 1; i < blocks.length; i++) {
+          if (blocks[i] !== blocks[i - 1]) {
+            switches++;
+            currentStreak = 1;
+          } else {
+            currentStreak++;
+            if (currentStreak > maxStreak) maxStreak = currentStreak;
+          }
+        }
+
+        // Determine fun 1-line luck rating badge
+        let label = '균형 패턴 ⚖️';
+        let badgeClass = 'bg-slate-700/80 text-slate-200';
+
+        if (switches <= 39 || maxStreak >= 10) {
+          label = '역대급 꿀패턴 🔥';
+          badgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        } else if (switches <= 45 || maxStreak >= 8) {
+          label = '꿀패턴 🔥';
+          badgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        } else if (switches >= 59) {
+          label = '지옥의 지그재그 ⚡';
+          badgeClass = 'bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        } else if (switches >= 54) {
+          label = '손가락 꼬임 주의 ⚡';
+          badgeClass = 'bg-orange-500/20 text-orange-300 border border-orange-500/30';
+        }
+
+        return { switches, maxStreak, label, badgeClass };
+      }
+
+      // ==========================================
+      // 4. WEB AUDIO API & HAPTICS
+      // ==========================================
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!state.soundEnabled) return null;
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function triggerHaptic(pattern) {
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate(pattern);
+          }
+        } catch (e) {
+          // Ignore unsupported haptic environments
+        }
+      }
+
+      function playTapSound(isBlue, progressRatio) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        // Crisp mechanical percussive click with subtle Red/Blue pitch distinction + combo climb
+        const baseFreq = isBlue ? 520 : 430;
+        const pitchLift = progressRatio * 170;
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(baseFreq + pitchLift, now);
+        osc.frequency.exponentialRampToValueAtTime((baseFreq + pitchLift) * 0.55, now + 0.04);
+
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      }
+
+      function playErrorSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(155, now);
+        osc.frequency.linearRampToValueAtTime(88, now + 0.19);
+
+        gain.gain.setValueAtTime(0.17, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      }
+
+      function playClearSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6
+        notes.forEach((freq, idx) => {
+          const now = ctx.currentTime + idx * 0.065;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        });
+      }
+
+      // ==========================================
+      // 5. LOCAL STORAGE PERSISTENCE
+      // ==========================================
+      const STORAGE_KEYS = {
+        PROFILE: 'split100_v2_profile',
+        PB: 'split100_v2_pb',
+        HISTORY: 'split100_v2_history',
+        SOUND: 'split100_v2_sound'
+      };
+
+      function loadStorage() {
+        try {
+          const prof = localStorage.getItem(STORAGE_KEYS.PROFILE);
+          if (prof) state.profile = { ...state.profile, ...JSON.parse(prof) };
+
+          const pb = localStorage.getItem(STORAGE_KEYS.PB);
+          if (pb) state.personalBest = JSON.parse(pb);
+
+          const hist = localStorage.getItem(STORAGE_KEYS.HISTORY);
+          if (hist) state.history = JSON.parse(hist);
+
+          const snd = localStorage.getItem(STORAGE_KEYS.SOUND);
+          if (snd !== null) state.soundEnabled = snd === 'true';
+        } catch (e) {
+          // Safe fallback if storage is blocked
+        }
+
+        el.inputNickname.value = state.profile.nickname;
+        el.inputRegion.value = state.profile.region;
+        el.selectCountry.value = state.profile.country;
+        updateSoundUI();
+      }
+
+      function saveProfile() {
+        state.profile.nickname = el.inputNickname.value.trim() || '플레이어';
+        state.profile.region = el.inputRegion.value.trim() || '서울 양천구';
+        state.profile.country = el.selectCountry.value || '대한민국';
+
+        try {
+          localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
+        } catch (e) {}
+
+        showToast('프로필이 저장되었습니다.');
+        renderLeaderboard();
+      }
+
+      function recordRun(runObj) {
+        state.history.unshift(runObj);
+        if (state.history.length > MAX_HISTORY) {
+          state.history = state.history.slice(0, MAX_HISTORY);
+        }
+
+        let isNewPb = false;
+        if (runObj.cleared) {
+          if (!state.personalBest || runObj.time < state.personalBest.time) {
+            state.personalBest = {
+              time: runObj.time,
+              patternStats: runObj.patternStats
+            };
+            isNewPb = true;
+          }
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+          if (state.personalBest) {
+            localStorage.setItem(STORAGE_KEYS.PB, JSON.stringify(state.personalBest));
+          }
+        } catch (e) {}
+
+        return isNewPb;
+      }
+
+      // ==========================================
+      // 6. CORE GAME ENGINE
+      // ==========================================
+      function initRound() {
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+
+        state.status = 'ready';
+        state.blocks = generateRandomBlocks();
+        state.patternStats = analyzePattern(state.blocks);
+        state.index = 0;
+        state.startTime = 0;
+        state.elapsedMs = 0;
+
+        // Reset overlays & HUD
+        el.resultModal.classList.add('hidden');
+        el.resultModal.classList.remove('flex');
+        el.readyHint.classList.remove('hidden');
+        el.flyingLayer.innerHTML = '';
+
+        el.hudRemaining.textContent = TOTAL_BLOCKS;
+        el.hudTimer.innerHTML = `0.00<span class="text-sm font-bold text-[#8E96A4] ml-0.5">초</span>`;
+        el.hudBps.textContent = '0.0';
+
+        // Setup Ghost Pace bar if PB exists
+        if (state.personalBest) {
+          el.paceContainer.classList.remove('hidden');
+          el.pacePbLabel.textContent = `최고 기록: ${state.personalBest.time.toFixed(2)}초`;
+          el.paceDeltaLabel.textContent = '페이스 비교 대기';
+          el.paceDeltaLabel.className = 'font-mono-num text-[#8E96A4]';
+          el.ghostBar.style.width = '0%';
+          el.playerBar.style.width = '0%';
+          el.playerBar.className = 'absolute top-0 left-0 h-full bg-emerald-400 rounded-full transition-none';
+        } else {
+          el.paceContainer.classList.add('hidden');
+        }
+
+        renderQueue(false);
+      }
+
+      function renderQueue(highlightError) {
+        // 1. Render active bottom-most target block inside target frame
+        if (state.index < TOTAL_BLOCKS) {
+          const activeColor = state.blocks[state.index];
+          const colorClass = activeColor === RED ? 'block-red' : 'block-blue';
+          const errClass = highlightError ? 'block-error' : '';
+
+          el.activeSlot.innerHTML = `
+            <div class="${colorClass} ${errClass} w-full h-full rounded-2xl flex items-center justify-center text-white font-black text-lg tracking-wider">
+              ${activeColor === RED
+                ? '<span class="flex items-center gap-2"><span class="text-base opacity-85">←</span> 빨강</span>'
+                : '<span class="flex items-center gap-2">파랑 <span class="text-base opacity-85">→</span></span>'}
+            </div>
+          `;
+        } else {
+          el.activeSlot.innerHTML = '';
+        }
+
+        // 2. Render next 6 upcoming blocks stacked cleanly above
+        const fragment = document.createDocumentFragment();
+        const remainingUpcoming = Math.min(UPCOMING_COUNT, Math.max(0, TOTAL_BLOCKS - state.index - 1));
+
+        for (let offset = remainingUpcoming; offset >= 1; offset--) {
+          const blockColor = state.blocks[state.index + offset];
+          const colorClass = blockColor === RED ? 'block-red' : 'block-blue';
+
+          const div = document.createElement('div');
+          const scale = Math.max(0.66, 0.94 - (offset - 1) * 0.052);
+          const opacity = Math.max(0.24, 0.9 - (offset - 1) * 0.12);
+
+          div.className = `${colorClass} w-44 sm:w-48 h-9 sm:h-10 rounded-xl`;
+          div.style.transform = `scale(${scale})`;
+          div.style.opacity = opacity;
+          fragment.appendChild(div);
+        }
+
+        el.upcomingStack.innerHTML = '';
+        el.upcomingStack.appendChild(fragment);
+      }
+
+      function spawnFlyingBlock(color) {
+        const clone = document.createElement('div');
+        const colorClass = color === RED ? 'block-red fly-left' : 'block-blue fly-right';
+        clone.className = `${colorClass} absolute left-1/2 bottom-2 w-44 sm:w-48 h-[68px] sm:h-[74px] rounded-2xl pointer-events-none`;
+        el.flyingLayer.appendChild(clone);
+
+        setTimeout(() => {
+          if (clone.parentNode) clone.parentNode.removeChild(clone);
+        }, 200);
+      }
+
+      function flashSide(side) {
+        const zone = side === RED ? el.zoneLeft : el.zoneRight;
+        const btn = side === RED ? el.btnLeft : el.btnRight;
+        zone.classList.add('active-flash');
+        btn.classList.add('pressed');
+        setTimeout(() => {
+          zone.classList.remove('active-flash');
+          btn.classList.remove('pressed');
+        }, 70);
+      }
+
+      function handleInput(chosenSide) {
+        if (state.status !== 'ready' && state.status !== 'playing') return;
+
+        flashSide(chosenSide);
+
+        // Start precision timer on very first input
+        if (state.status === 'ready') {
+          state.status = 'playing';
+          state.startTime = performance.now();
+          el.readyHint.classList.add('hidden');
+          state.rafId = requestAnimationFrame(updateTimerLoop);
+        }
+
+        const expectedSide = state.blocks[state.index];
+
+        if (chosenSide === expectedSide) {
+          // Instant non-blocking advance
+          spawnFlyingBlock(expectedSide);
+          state.index++;
+
+          const progressRatio = state.index / TOTAL_BLOCKS;
+          playTapSound(expectedSide === BLUE, progressRatio);
+          triggerHaptic(10);
+
+          el.hudRemaining.textContent = TOTAL_BLOCKS - state.index;
+          el.playerBar.style.width = `${progressRatio * 100}%`;
+
+          if (state.index >= TOTAL_BLOCKS) {
+            finishGame(true);
+          } else {
+            renderQueue(false);
+          }
+        } else {
+          // Instant Game Over
+          playErrorSound();
+          triggerHaptic([30, 35, 30]);
+          renderQueue(true);
+
+          el.activeFrame.classList.remove('animate-shake');
+          void el.activeFrame.offsetWidth;
+          el.activeFrame.classList.add('animate-shake');
+
+          finishGame(false);
+        }
+      }
+
+      function updateTimerLoop(now) {
+        if (state.status !== 'playing') return;
+
+        state.elapsedMs = now - state.startTime;
+        const sec = state.elapsedMs / 1000;
+
+        el.hudTimer.innerHTML = `${sec.toFixed(2)}<span class="text-sm font-bold text-[#8E96A4] ml-0.5">초</span>`;
+
+        if (sec > 0.05) {
+          el.hudBps.textContent = (state.index / sec).toFixed(1);
+        }
+
+        // Update Ghost Pace Bar & +/- seconds delta
+        if (state.personalBest && state.personalBest.time > 0) {
+          const pb = state.personalBest.time;
+          const ghostPct = Math.min(100, (sec / pb) * 100);
+          el.ghostBar.style.width = `${ghostPct}%`;
+
+          const expectedSecAtIndex = pb * (state.index / TOTAL_BLOCKS);
+          const delta = sec - expectedSecAtIndex;
+
+          if (delta <= -0.01) {
+            el.paceDeltaLabel.textContent = `${delta.toFixed(2)}초 빠름`;
+            el.paceDeltaLabel.className = 'font-mono-num text-emerald-400';
+            el.playerBar.className = 'absolute top-0 left-0 h-full bg-emerald-400 rounded-full transition-none';
+          } else if (delta >= 0.01) {
+            el.paceDeltaLabel.textContent = `+${delta.toFixed(2)}초 느림`;
+            el.paceDeltaLabel.className = 'font-mono-num text-rose-400';
+            el.playerBar.className = 'absolute top-0 left-0 h-full bg-rose-400 rounded-full transition-none';
+          } else {
+            el.paceDeltaLabel.textContent = '0.00초 동률';
+            el.paceDeltaLabel.className = 'font-mono-num text-slate-300';
+          }
+        }
+
+        state.rafId = requestAnimationFrame(updateTimerLoop);
+      }
+
+      function finishGame(isClear) {
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+
+        state.elapsedMs = state.startTime ? (performance.now() - state.startTime) : 0;
+        const finalSec = parseFloat((state.elapsedMs / 1000).toFixed(2));
+        const bps = finalSec > 0 ? (state.index / finalSec).toFixed(1) : '0.0';
+
+        el.hudTimer.innerHTML = `${finalSec.toFixed(2)}<span class="text-sm font-bold text-[#8E96A4] ml-0.5">초</span>`;
+        el.hudBps.textContent = bps;
+
+        const nowDate = new Date();
+        const timeStamp = `${String(nowDate.getHours()).padStart(2, '0')}:${String(nowDate.getMinutes()).padStart(2, '0')}`;
+
+        const runObj = {
+          cleared: isClear,
+          time: finalSec,
+          progress: state.index,
+          bps: parseFloat(bps),
+          patternStats: state.patternStats,
+          timestamp: timeStamp
+        };
+
+        const isNewPb = recordRun(runObj);
+        state.lastRunSummary = runObj;
+
+        // Populate Pattern Luck Stats
+        el.resLuckBadge.textContent = state.patternStats.label;
+        el.resLuckBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold ${state.patternStats.badgeClass}`;
+        el.resSwitches.textContent = `${state.patternStats.switches} / 99`;
+        el.resMaxStreak.textContent = `${state.patternStats.maxStreak}개`;
+
+        el.resTime.textContent = `${finalSec.toFixed(2)}초`;
+        el.resProgress.textContent = `${state.index} / ${TOTAL_BLOCKS}`;
+        el.resBps.textContent = `${bps}/s`;
+
+        if (isClear) {
+          state.status = 'clear';
+          el.activeSlot.innerHTML = '';
+          el.upcomingStack.innerHTML = '';
+          playClearSound();
+          triggerHaptic([15, 30, 25]);
+
+          el.resultBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          el.resultBadge.textContent = isNewPb ? 'NEW PERSONAL BEST!' : '100 BLOCKS CLEAR!';
+          el.resultTitle.textContent = `${finalSec.toFixed(2)}초 완주!`;
+          el.resultSubtitle.textContent = isNewPb
+            ? '최고 기록을 경신했습니다! 4단계 리더보드 순위를 확인하세요.'
+            : '100개 랜덤 블록 분류를 실수 없이 마쳤습니다.';
+
+          // Show country rank preview
+          const countryData = buildTierLeaderboard('country');
+          el.resRankBox.classList.remove('hidden');
+          el.resRankCountryLabel.textContent = `현재 ${state.profile.country} 순위`;
+          el.resRankText.textContent = `${countryData.myRank}위`;
+          el.resGapText.textContent = countryData.nextGapText;
+        } else {
+          state.status = 'gameover';
+
+          el.resultBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-rose-500/20 text-rose-300 border border-rose-500/30';
+          el.resultBadge.textContent = 'INSTANT GAME OVER';
+          el.resultTitle.textContent = `${state.index} / 100에서 종료`;
+          const expectedName = state.blocks[state.index] === RED ? '빨강(왼쪽)' : '파랑(오른쪽)';
+          el.resultSubtitle.textContent = `${state.index + 1}번째 블록은 ${expectedName}이었습니다.`;
+
+          el.resRankBox.classList.add('hidden');
+        }
+
+        // Brief delay on error so player clearly sees the highlighted wrong block & shake
+        setTimeout(() => {
+          el.resultModal.classList.remove('hidden');
+          el.resultModal.classList.add('flex');
+        }, isClear ? 110 : 280);
+      }
+
+      // ==========================================
+      // 7. 4-TIER LEADERBOARD & HISTORY ENGINE
+      // ==========================================
+      const BENCHMARK_RIVALS = {
+        friends: [
+          { name: '민수_KR', sub: '친구', time: 17.84 },
+          { name: '지혜⚡', sub: '친구', time: 20.12 },
+          { name: '현우99', sub: '친구', time: 22.65 },
+          { name: '서연', sub: '친구', time: 25.38 },
+          { name: '도윤', sub: '친구', time: 28.94 }
+        ],
+        region: [
+          { name: '목동번개손', sub: '', time: 15.26 },
+          { name: '출근길스프린터', sub: '', time: 16.95 },
+          { name: '카페라떼100', sub: '', time: 18.74 },
+          { name: '동네기록깨기', sub: '', time: 21.40 },
+          { name: '주말러너', sub: '', time: 24.88 }
+        ],
+        country: [
+          { name: 'KR_Flash', sub: '', time: 13.18 },
+          { name: '광클마스터', sub: '', time: 14.62 },
+          { name: 'Seouler', sub: '', time: 16.05 },
+          { name: '부산갈매기', sub: '', time: 17.89 },
+          { name: '분당타이핑', sub: '', time: 20.31 },
+          { name: '백블록도전자', sub: '', time: 23.77 }
+        ],
+        global: [
+          { name: 'Taro_JP', sub: '🇯🇵 일본', time: 11.72 },
+          { name: 'KR_Flash', sub: '🇰🇷 대한민국', time: 13.18 },
+          { name: 'SpeedyMax', sub: '🇺🇸 미국', time: 13.94 },
+          { name: 'Lukas_DE', sub: '🇩🇪 독일', time: 15.41 },
+          { name: 'Bence_HU', sub: '🇭🇺 헝가리', time: 16.82 },
+          { name: 'Chloe_UK', sub: '🇬🇧 영국', time: 18.55 },
+          { name: 'Alex_CA', sub: '🇨🇦 캐나다', time: 21.14 }
+        ]
+      };
+
+      function buildTierLeaderboard(tier) {
+        const pbTime = state.personalBest ? state.personalBest.time : null;
+        const flag = COUNTRY_FLAGS[state.profile.country] || '🌐';
+
+        const list = BENCHMARK_RIVALS[tier].map(item => ({
+          ...item,
+          sub: tier === 'region'
+            ? state.profile.region
+            : tier === 'country'
+              ? `${flag} ${state.profile.country}`
+              : item.sub,
+          isMe: false
+        }));
+
+        if (pbTime !== null) {
+          const mySub = tier === 'friends'
+            ? '나'
+            : tier === 'region'
+              ? state.profile.region
+              : `${flag} ${state.profile.country}`;
+
+          list.push({
+            name: state.profile.nickname,
+            sub: mySub,
+            time: pbTime,
+            isMe: true
+          });
+        }
+
+        // Ascending sort: faster time ranks higher
+        list.sort((a, b) => a.time - b.time);
+
+        let myRank = null;
+        let nextGapText = '100블록 완주 시 등록';
+
+        if (pbTime !== null) {
+          const idx = list.findIndex(item => item.isMe);
+          myRank = idx + 1;
+          if (idx === 0) {
+            nextGapText = '현재 1위 달성!';
+          } else {
+            const gap = (pbTime - list[idx - 1].time).toFixed(2);
+            nextGapText = `다음 순위까지 ${gap}초`;
+          }
+        }
+
+        return { list, myRank, nextGapText };
+      }
+
+      function renderLeaderboard() {
+        // Update active tab styling
+        el.lbTabs.forEach(btn => {
+          const selected = btn.dataset.tier === state.activeTier;
+          btn.className = selected
+            ? 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-white text-[#121418] shadow-sm'
+            : 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-[#252A34] text-[#8E96A4] hover:text-white';
+        });
+
+        el.lbList.innerHTML = '';
+
+        // Recent Run History tab
+        if (state.activeTier === 'history') {
+          el.lbMySummary.classList.add('hidden');
+          if (state.history.length === 0) {
+            el.lbList.innerHTML = `
+              <div class="py-10 text-center text-xs text-[#8E96A4]">
+                아직 플레이 기록이 없습니다. 첫 스프린트에 도전해 보세요!
+              </div>
+            `;
+            return;
+          }
+
+          state.history.forEach((run, i) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#121418] border border-white/10';
+            const statusPill = run.cleared
+              ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">CLEAR</span>'
+              : `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[10px] font-extrabold">${run.progress}/100</span>`;
+
+            row.innerHTML = `
+              <div>
+                <div class="flex items-center gap-2">
+                  ${statusPill}
+                  <span class="text-xs font-bold text-slate-200">${escapeHtml(run.patternStats.label)}</span>
+                </div>
+                <div class="text-[11px] text-[#8E96A4] mt-1 font-mono-num">
+                  전환 ${run.patternStats.switches}회 · 연속 ${run.patternStats.maxStreak}개 · ${run.timestamp}
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-mono-num text-sm font-black ${run.cleared ? 'text-white' : 'text-slate-400'}">${run.time.toFixed(2)}초</div>
+                <div class="font-mono-num text-[11px] text-[#8E96A4]">${run.bps.toFixed(1)}/s</div>
+              </div>
+            `;
+            el.lbList.appendChild(row);
+          });
+          return;
+        }
+
+        // 4-Tier Leaderboard tabs
+        el.lbMySummary.classList.remove('hidden');
+        const { list, myRank, nextGapText } = buildTierLeaderboard(state.activeTier);
+
+        el.lbMyRank.textContent = myRank ? `${myRank}위` : '기록 없음';
+        el.lbNextGap.textContent = nextGapText;
+
+        if (state.personalBest) {
+          el.btnLbCopyShare.classList.remove('hidden');
+        } else {
+          el.btnLbCopyShare.classList.add('hidden');
+        }
+
+        list.forEach((entry, i) => {
+          const rank = i + 1;
+          const row = document.createElement('div');
+          row.className = entry.isMe
+            ? 'flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#3A7BF7]/15 border border-[#3A7BF7] shadow-sm'
+            : 'flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#121418] border border-white/5';
+
+          const rankBadge = rank === 1
+            ? 'bg-amber-400 text-[#121418]'
+            : rank === 2
+              ? 'bg-slate-300 text-[#121418]'
+              : rank === 3
+                ? 'bg-amber-700 text-white'
+                : 'bg-[#252A34] text-[#8E96A4]';
+
+          row.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-lg ${rankBadge} font-mono-num text-xs font-black flex items-center justify-center">${rank}</span>
+              <div>
+                <div class="text-sm font-extrabold text-white flex items-center gap-1.5">
+                  <span>${escapeHtml(entry.name)}</span>
+                  ${entry.isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#3A7BF7] text-white font-bold">ME</span>' : ''}
+                </div>
+                <div class="text-[11px] font-medium text-[#8E96A4]">${escapeHtml(entry.sub)}</div>
+              </div>
+            </div>
+            <div class="font-mono-num text-sm sm:text-base font-black ${entry.isMe ? 'text-[#6BA0FF]' : 'text-slate-200'}">
+              ${entry.time.toFixed(2)}초
+            </div>
+          `;
+          el.lbList.appendChild(row);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ==========================================
+      // 8. CLIPBOARD SHARE & TOAST (NO ALERT)
+      // ==========================================
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.remove('opacity-0', 'translate-y-2');
+        el.toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('opacity-100', 'translate-y-0');
+          el.toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2100);
+      }
+
+      function copyShareSummary(usePersonalBest) {
+        let summaryText = '';
+
+        if (usePersonalBest && state.personalBest) {
+          const countryRank = buildTierLeaderboard('country').myRank;
+          const ps = state.personalBest.patternStats;
+          summaryText = `[SPLIT 100] 🟥🟦 100 블록 스프린트\n최고 기록: ${state.personalBest.time.toFixed(2)}초 (${state.profile.country} ${countryRank}위)\n패턴: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)\n내 기록 깰 수 있어?`;
+        } else if (state.lastRunSummary) {
+          const run = state.lastRunSummary;
+          const ps = run.patternStats;
+          if (run.cleared) {
+            const countryRank = buildTierLeaderboard('country').myRank;
+            summaryText = `[SPLIT 100] 🟥🟦 100 블록 스프린트 완주!\n기록: ${run.time.toFixed(2)}초 (${state.profile.country} ${countryRank}위)\n패턴: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)\n내 기록 깰 수 있어?`;
+          } else {
+            summaryText = `[SPLIT 100] 🟥🟦 100 블록 스프린트 도전\n진행: ${run.progress}/100 (${run.time.toFixed(2)}초 탈락)\n패턴: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)`;
+          }
+        } else {
+          showToast('복사할 기록이 없습니다.');
+          return;
+        }
+
+        const textarea = document.createElement('textarea');
+        textarea.value = summaryText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          document.execCommand('copy');
+          showToast('기록이 클립보드에 복사되었습니다!');
+        } catch (e) {
+          showToast('복사에 실패했습니다.');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      // ==========================================
+      // 9. EVENT BINDINGS
+      // ==========================================
+      function updateSoundUI() {
+        if (state.soundEnabled) {
+          el.iconSoundOn.classList.remove('hidden');
+          el.iconSoundOff.classList.add('hidden');
+        } else {
+          el.iconSoundOn.classList.add('hidden');
+          el.iconSoundOff.classList.remove('hidden');
+        }
+      }
+
+      function openLeaderboard() {
+        renderLeaderboard();
+        el.leaderboardModal.classList.remove('hidden');
+        el.leaderboardModal.classList.add('flex');
+      }
+
+      function closeLeaderboard() {
+        el.leaderboardModal.classList.add('hidden');
+        el.leaderboardModal.classList.remove('flex');
+      }
+
+      // Zero-latency pointerdown events (prevent double-trigger via stopPropagation on buttons)
+      el.zoneLeft.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleInput(RED);
+      });
+
+      el.zoneRight.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleInput(BLUE);
+      });
+
+      el.btnLeft.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        handleInput(RED);
+      });
+
+      el.btnRight.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        handleInput(BLUE);
+      });
+
+      // Keyboard controls (Left/A = Red, Right/D = Blue, Space/Enter = Instant Restart)
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat) return;
+
+        // Ignore shortcuts while typing in inputs
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag === 'INPUT' || activeTag === 'SELECT') return;
+
+        if (!el.leaderboardModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeLeaderboard();
+          return;
+        }
+
+        if (state.status === 'ready' || state.status === 'playing') {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+            e.preventDefault();
+            handleInput(RED);
+          } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+            e.preventDefault();
+            handleInput(BLUE);
+          }
+        } else if (state.status === 'gameover' || state.status === 'clear') {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            initRound();
+          }
+        }
+      });
+
+      // Header & Modal Controls
+      el.btnQuickReset.addEventListener('click', initRound);
+
+      el.btnToggleSound.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        try {
+          localStorage.setItem(STORAGE_KEYS.SOUND, String(state.soundEnabled));
+        } catch (e) {}
+        updateSoundUI();
+      });
+
+      el.btnRestart.addEventListener('click', initRound);
+      el.btnShareCopy.addEventListener('click', () => copyShareSummary(false));
+      el.btnLbCopyShare.addEventListener('click', () => copyShareSummary(true));
+      el.btnResultOpenRank.addEventListener('click', openLeaderboard);
+      el.btnResultToLeaderboard.addEventListener('click', openLeaderboard);
+      el.btnOpenLeaderboard.addEventListener('click', openLeaderboard);
+      el.btnCloseLeaderboard.addEventListener('click', closeLeaderboard);
+      el.btnSaveProfile.addEventListener('click', saveProfile);
+
+      el.lbTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeTier = tab.dataset.tier;
+          renderLeaderboard();
+        });
+      });
+
+      el.leaderboardModal.addEventListener('click', (e) => {
+        if (e.target === el.leaderboardModal) closeLeaderboard();
+      });
+
+      // Boot sequence
+      loadStorage();
+      initRound();
+    })();
+  </script>
+</body>
+</html>
