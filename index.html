@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#121418" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SPLIT 100 — 100 블록 스프린트</title>
+  <title>SPLIT 100</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,16 +18,16 @@
 
   <style>
     :root {
-      --bg-main: #121418;
-      --bg-surface: #1C1F26;
-      --bg-surface-hover: #252A34;
+      --bg-main: #111317;
+      --bg-surface: #1A1D24;
+      --bg-elevated: #232833;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --text-primary: #F3F4F6;
-      --text-muted: #8E96A4;
-      --red-block: #E24A4A;
-      --red-shadow: #A82E2E;
-      --blue-block: #3A7BF7;
-      --blue-shadow: #2154B8;
+      --text-muted: #8B93A1;
+      --red-block: #E04646;
+      --red-shadow: #9E2727;
+      --blue-block: #3676F5;
+      --blue-shadow: #1D4DB0;
     }
 
     * {
@@ -35,6 +35,12 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input, select {
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     html, body {
@@ -43,10 +49,19 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       background-color: var(--bg-main);
       color: var(--text-primary);
       font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       touch-action: manipulation;
+    }
+
+    .safe-top {
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    .safe-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
     }
 
     .font-mono-num {
@@ -54,15 +69,15 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Matte editorial tactile blocks */
+    /* Matte minimalist red & blue solid blocks (no arrows, no text) */
     .block-red {
       background-color: var(--red-block);
-      box-shadow: 0 5px 0 var(--red-shadow), 0 10px 22px rgba(226, 74, 74, 0.18);
+      box-shadow: 0 5px 0 var(--red-shadow), 0 10px 20px rgba(224, 70, 70, 0.16);
     }
 
     .block-blue {
       background-color: var(--blue-block);
-      box-shadow: 0 5px 0 var(--blue-shadow), 0 10px 22px rgba(58, 123, 247, 0.18);
+      box-shadow: 0 5px 0 var(--blue-shadow), 0 10px 20px rgba(54, 118, 245, 0.16);
     }
 
     .block-error {
@@ -70,14 +85,14 @@
       box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.25), 0 5px 0 #92400E !important;
     }
 
-    /* Active target frame around the bottom-most block */
+    /* Clean highlight frame around the current active bottom block */
     .target-frame {
       position: relative;
       padding: 7px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 0 32px rgba(0, 0, 0, 0.45);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.48);
     }
 
     /* Non-blocking flying animation for sorted blocks */
@@ -87,7 +102,7 @@
         opacity: 1;
       }
       100% {
-        transform: translate(calc(-50% - 210px), -20px) scale(0.72) rotate(-14deg);
+        transform: translate(calc(-50% - 210px), -18px) scale(0.72) rotate(-13deg);
         opacity: 0;
       }
     }
@@ -98,17 +113,17 @@
         opacity: 1;
       }
       100% {
-        transform: translate(calc(-50% + 210px), -20px) scale(0.72) rotate(14deg);
+        transform: translate(calc(-50% + 210px), -18px) scale(0.72) rotate(13deg);
         opacity: 0;
       }
     }
 
     .fly-left {
-      animation: flyLeft 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: flyLeft 0.17s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .fly-right {
-      animation: flyRight 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: flyRight 0.17s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Crisp error shake */
@@ -121,52 +136,52 @@
     }
 
     .animate-shake {
-      animation: errorShake 0.26s ease-in-out;
+      animation: errorShake 0.25s ease-in-out;
     }
 
-    /* Side feedback flashes */
+    /* Subtle side touch zone feedback */
     .side-zone {
-      transition: background-color 0.08s ease-out;
+      transition: background-color 0.07s ease-out;
     }
     .side-zone-left.active-flash {
-      background-color: rgba(226, 74, 74, 0.13);
+      background-color: rgba(224, 70, 70, 0.11);
     }
     .side-zone-right.active-flash {
-      background-color: rgba(58, 123, 247, 0.13);
+      background-color: rgba(54, 118, 245, 0.11);
     }
 
-    /* Tactile bottom control buttons */
-    .tactile-btn-red {
+    /* Tactile minimalist bottom pads */
+    .pad-red {
       background-color: var(--red-block);
       box-shadow: 0 4px 0 var(--red-shadow);
-      transition: transform 0.04s ease, box-shadow 0.04s ease, filter 0.06s ease;
+      transition: transform 0.04s ease, box-shadow 0.04s ease, filter 0.05s ease;
     }
-    .tactile-btn-red:active, .tactile-btn-red.pressed {
+    .pad-red:active, .pad-red.pressed {
       transform: translateY(3px);
       box-shadow: 0 1px 0 var(--red-shadow);
-      filter: brightness(1.06);
+      filter: brightness(1.07);
     }
 
-    .tactile-btn-blue {
+    .pad-blue {
       background-color: var(--blue-block);
       box-shadow: 0 4px 0 var(--blue-shadow);
-      transition: transform 0.04s ease, box-shadow 0.04s ease, filter 0.06s ease;
+      transition: transform 0.04s ease, box-shadow 0.04s ease, filter 0.05s ease;
     }
-    .tactile-btn-blue:active, .tactile-btn-blue.pressed {
+    .pad-blue:active, .pad-blue.pressed {
       transform: translateY(3px);
       box-shadow: 0 1px 0 var(--blue-shadow);
-      filter: brightness(1.06);
+      filter: brightness(1.07);
     }
 
     /* Dark custom scrollbar */
     .custom-scroll::-webkit-scrollbar {
-      width: 6px;
+      width: 5px;
     }
     .custom-scroll::-webkit-scrollbar-track {
       background: transparent;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: #333947;
+      background: #333A48;
       border-radius: 9999px;
     }
   </style>
@@ -174,39 +189,36 @@
 <body class="flex flex-col h-[100dvh] w-full overflow-hidden">
 
   <!-- ==================== TOP HUD BAR ==================== -->
-  <header class="relative z-30 w-full bg-[#1C1F26]/95 backdrop-blur-md border-b border-white/10 px-3.5 py-2.5 sm:px-6">
+  <header class="relative z-30 w-full bg-[#1A1D24]/95 backdrop-blur-md border-b border-white/10 px-4 pb-2.5 sm:px-6 safe-top">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-      <!-- Brand -->
+      <!-- Minimal Brand -->
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1">
-          <span class="w-3 h-3 rounded-[4px] bg-[#E24A4A] inline-block"></span>
-          <span class="w-3 h-3 rounded-[4px] bg-[#3A7BF7] inline-block"></span>
+          <span class="w-2.5 h-2.5 rounded-[3px] bg-[#E04646] inline-block"></span>
+          <span class="w-2.5 h-2.5 rounded-[3px] bg-[#3676F5] inline-block"></span>
         </div>
         <h1 class="font-black text-base sm:text-lg tracking-tight text-white">SPLIT 100</h1>
-        <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/5 text-[#8E96A4] border border-white/10">
-          순수 랜덤 100
-        </span>
       </div>
 
-      <!-- Actions: Quick Restart, Leaderboard, Mute -->
+      <!-- Actions: Reset, Leaderboard, Sound Toggle -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="btnQuickReset" title="새 랜덤 패턴으로 초기화"
-          class="p-2 rounded-xl bg-[#252A34] hover:bg-[#2E3442] text-slate-300 border border-white/10 transition-colors">
+        <button id="btnQuickReset" type="button" title="새도전"
+          class="p-2 rounded-xl bg-[#232833] hover:bg-[#2C3240] text-slate-300 border border-white/10 transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
         </button>
 
-        <button id="btnOpenLeaderboard"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-[#121418] hover:bg-slate-200 text-xs font-extrabold transition-colors shadow-sm">
+        <button id="btnOpenLeaderboard" type="button"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-[#111317] hover:bg-slate-200 text-xs font-extrabold transition-colors shadow-sm">
           <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
           </svg>
           <span>랭킹</span>
         </button>
 
-        <button id="btnToggleSound" title="사운드 켜기/끄기"
-          class="p-2 rounded-xl bg-[#252A34] hover:bg-[#2E3442] text-slate-200 border border-white/10 transition-colors">
+        <button id="btnToggleSound" type="button" title="사운드 켜기/끄기"
+          class="p-2 rounded-xl bg-[#232833] hover:bg-[#2C3240] text-slate-200 border border-white/10 transition-colors">
           <svg id="iconSoundOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
           </svg>
@@ -219,31 +231,29 @@
     </div>
 
     <!-- Live Telemetry Row: Remaining / Timer / BPS -->
-    <div class="max-w-3xl mx-auto mt-2.5 pt-2.5 border-t border-white/10 grid grid-cols-3 items-center text-center">
+    <div class="max-w-3xl mx-auto mt-2.5 pt-2 border-t border-white/10 grid grid-cols-3 items-center text-center">
       <div>
-        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8E96A4]">남은 블록</div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8B93A1]">남은 블록</div>
         <div id="hudRemaining" class="font-mono-num text-xl sm:text-2xl font-extrabold text-white mt-0.5">100</div>
       </div>
       <div>
-        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8E96A4]">경과 시간</div>
-        <div id="hudTimer" class="font-mono-num text-2xl sm:text-3xl font-extrabold text-white mt-0.5">0.00<span class="text-sm font-bold text-[#8E96A4] ml-0.5">초</span></div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8B93A1]">기록</div>
+        <div id="hudTimer" class="font-mono-num text-2xl sm:text-3xl font-extrabold text-white mt-0.5">0.00<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">초</span></div>
       </div>
       <div>
-        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8E96A4]">속도 (BPS)</div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8B93A1]">속도</div>
         <div id="hudBps" class="font-mono-num text-xl sm:text-2xl font-extrabold text-slate-300 mt-0.5">0.0</div>
       </div>
     </div>
 
-    <!-- Ghost Pace Bar (Personal Best Comparison) -->
-    <div id="paceContainer" class="max-w-xl mx-auto mt-2.5 hidden">
+    <!-- Real-Time Ghost Pace Bar (Personal Best Comparison) -->
+    <div id="paceContainer" class="max-w-xl mx-auto mt-2 hidden">
       <div class="flex justify-between items-center text-[11px] font-bold mb-1">
-        <span id="pacePbLabel" class="font-mono-num text-[#8E96A4]">최고 기록: --.--초</span>
+        <span id="pacePbLabel" class="font-mono-num text-[#8B93A1]">최고 기록 --.--초</span>
         <span id="paceDeltaLabel" class="font-mono-num text-slate-300">대기 중</span>
       </div>
-      <div class="relative w-full h-2 bg-white/10 rounded-full overflow-hidden">
-        <!-- Ghost progress marker -->
+      <div class="relative w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
         <div id="ghostBar" class="absolute top-0 left-0 h-full bg-white/25 transition-none" style="width: 0%;"></div>
-        <!-- Current player progress -->
         <div id="playerBar" class="absolute top-0 left-0 h-full bg-emerald-400 rounded-full transition-none" style="width: 0%;"></div>
       </div>
     </div>
@@ -253,140 +263,151 @@
   <main id="playfield" class="relative flex-1 w-full flex flex-col justify-between overflow-hidden">
 
     <!-- Full-Height Zero-Latency Left / Right Touch Zones -->
-    <div id="zoneLeft" class="side-zone side-zone-left absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer flex items-center justify-start pl-3 sm:pl-10">
-      <div class="pointer-events-none opacity-25 sm:opacity-35 flex flex-col items-center gap-1 text-[#E24A4A]">
-        <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-        <span class="text-[11px] font-extrabold tracking-widest">LEFT</span>
-      </div>
-    </div>
+    <div id="zoneLeft" class="side-zone side-zone-left absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer"></div>
+    <div id="zoneRight" class="side-zone side-zone-right absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer"></div>
 
-    <div id="zoneRight" class="side-zone side-zone-right absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer flex items-center justify-end pr-3 sm:pr-10">
-      <div class="pointer-events-none opacity-25 sm:opacity-35 flex flex-col items-center gap-1 text-[#3A7BF7]">
-        <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-        <span class="text-[11px] font-extrabold tracking-widest">RIGHT</span>
-      </div>
-    </div>
-
-    <!-- Subtle Run Info Pill -->
-    <div class="relative z-20 pointer-events-none flex justify-center pt-3">
-      <div class="px-3 py-1 rounded-full bg-[#1C1F26]/90 border border-white/10 text-[11px] font-semibold text-[#8E96A4] shadow-sm">
-        매 판 100% 랜덤 배열 · 틀리면 즉시 게임오버
-      </div>
-    </div>
-
-    <!-- Center Vertical Block Queue -->
+    <!-- Center Vertical Block Queue (Pure Minimalist Solid Red/Blue Blocks) -->
     <div id="queueWrapper" class="relative z-20 pointer-events-none flex-1 flex flex-col items-center justify-end pb-5 sm:pb-7">
       <!-- Non-blocking Flying Clones Layer -->
       <div id="flyingLayer" class="absolute inset-x-0 bottom-5 sm:bottom-7 h-24 pointer-events-none overflow-visible"></div>
 
-      <!-- Upcoming 6 Blocks -->
-      <div id="upcomingStack" class="flex flex-col items-center justify-end gap-2 mb-2.5 w-full max-w-[220px]">
-        <!-- Dynamically rendered upcoming blocks -->
-      </div>
+      <!-- Upcoming 6 Solid Blocks -->
+      <div id="upcomingStack" class="flex flex-col items-center justify-end gap-1.5 sm:gap-2 mb-2.5 w-full max-w-[220px]"></div>
 
-      <!-- Active Target Frame (Bottom-most Target Block) -->
+      <!-- Active Bottom Target Block -->
       <div id="activeFrame" class="target-frame flex items-center justify-center">
-        <div id="activeSlot" class="w-44 sm:w-48 h-[68px] sm:h-[74px] flex items-center justify-center">
-          <!-- Dynamically rendered active block -->
-        </div>
-      </div>
-
-      <!-- Ready Prompt -->
-      <div id="readyHint" class="mt-3 text-xs font-bold text-[#8E96A4]">
-        화면 좌/우 탭 또는 <span class="text-slate-200 font-mono-num">← / →</span> (<span class="text-slate-200 font-mono-num">A / D</span>) 입력 시 즉시 시작
+        <div id="activeSlot" class="w-44 sm:w-48 h-[64px] sm:h-[72px] flex items-center justify-center"></div>
       </div>
     </div>
 
-    <!-- Bottom Tactile Control Zones -->
-    <div class="relative z-20 w-full max-w-2xl mx-auto px-4 pb-4 sm:pb-6 grid grid-cols-2 gap-3 sm:gap-5 pointer-events-none">
-      <button id="btnLeft" class="pointer-events-auto tactile-btn-red rounded-2xl py-4 sm:py-5 text-white font-black text-base sm:text-lg flex items-center justify-center gap-2">
-        <span class="font-mono-num text-sm opacity-90">←</span>
-        <span>빨강</span>
-        <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-black/20 text-[11px] font-mono-num font-bold">A</span>
+    <!-- Subtle Bottom Left=Red / Right=Blue Tactile Pads -->
+    <div class="relative z-20 w-full max-w-2xl mx-auto px-4 safe-bottom grid grid-cols-2 gap-3 sm:gap-5 pointer-events-none">
+      <button id="btnLeft" type="button" aria-label="왼쪽 빨강"
+        class="pointer-events-auto pad-red rounded-2xl h-16 sm:h-[70px] flex items-center justify-center">
+        <span class="text-white/95 font-black text-sm sm:text-base tracking-widest">RED</span>
       </button>
-      <button id="btnRight" class="pointer-events-auto tactile-btn-blue rounded-2xl py-4 sm:py-5 text-white font-black text-base sm:text-lg flex items-center justify-center gap-2">
-        <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-black/20 text-[11px] font-mono-num font-bold">D</span>
-        <span>파랑</span>
-        <span class="font-mono-num text-sm opacity-90">→</span>
+      <button id="btnRight" type="button" aria-label="오른쪽 파랑"
+        class="pointer-events-auto pad-blue rounded-2xl h-16 sm:h-[70px] flex items-center justify-center">
+        <span class="text-white/95 font-black text-sm sm:text-base tracking-widest">BLUE</span>
       </button>
     </div>
   </main>
 
   <!-- ==================== RESULT MODAL (CLEAR / GAME OVER) ==================== -->
-  <div id="resultModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md bg-[#1C1F26] rounded-3xl shadow-2xl border border-white/10 overflow-hidden">
-      <!-- Top Result Header -->
-      <div class="px-6 py-5 text-center border-b border-white/10">
-        <div id="resultBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2"></div>
+  <div id="resultModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-[#1A1D24] rounded-3xl shadow-2xl border border-white/10 overflow-hidden my-auto">
+      <!-- Header -->
+      <div class="px-6 py-4 text-center border-b border-white/10">
+        <div id="resultBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-1.5"></div>
         <h2 id="resultTitle" class="text-2xl sm:text-3xl font-black text-white"></h2>
-        <p id="resultSubtitle" class="text-xs sm:text-sm font-medium text-[#8E96A4] mt-1.5"></p>
+        <p id="resultSubtitle" class="text-xs sm:text-sm font-medium text-[#8B93A1] mt-1"></p>
       </div>
 
-      <!-- Core Stats & Pattern Luck Card -->
-      <div class="p-5 sm:p-6 space-y-4">
-        <!-- 3 Telemetry Stats -->
-        <div class="grid grid-cols-3 gap-2.5 text-center">
-          <div class="bg-[#121418] rounded-2xl p-3 border border-white/10">
-            <div class="text-[11px] font-bold text-[#8E96A4]">기록</div>
-            <div id="resTime" class="font-mono-num text-lg sm:text-xl font-black text-white mt-0.5">0.00초</div>
+      <!-- Body -->
+      <div class="p-5 space-y-3.5">
+        <!-- Core Telemetry Stats -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-[#111317] rounded-2xl p-2.5 border border-white/10">
+            <div class="text-[11px] font-bold text-[#8B93A1]">기록</div>
+            <div id="resTime" class="font-mono-num text-lg font-black text-white mt-0.5">0.00초</div>
           </div>
-          <div class="bg-[#121418] rounded-2xl p-3 border border-white/10">
-            <div class="text-[11px] font-bold text-[#8E96A4]">진행도</div>
-            <div id="resProgress" class="font-mono-num text-lg sm:text-xl font-black text-white mt-0.5">0/100</div>
+          <div class="bg-[#111317] rounded-2xl p-2.5 border border-white/10">
+            <div class="text-[11px] font-bold text-[#8B93A1]">진행도</div>
+            <div id="resProgress" class="font-mono-num text-lg font-black text-white mt-0.5">0/100</div>
           </div>
-          <div class="bg-[#121418] rounded-2xl p-3 border border-white/10">
-            <div class="text-[11px] font-bold text-[#8E96A4]">평균 속도</div>
-            <div id="resBps" class="font-mono-num text-lg sm:text-xl font-black text-white mt-0.5">0.0/s</div>
+          <div class="bg-[#111317] rounded-2xl p-2.5 border border-white/10">
+            <div class="text-[11px] font-bold text-[#8B93A1]">속도</div>
+            <div id="resBps" class="font-mono-num text-lg font-black text-white mt-0.5">0.0/s</div>
           </div>
         </div>
 
-        <!-- Pattern Luck Stats Box -->
-        <div class="bg-[#121418] rounded-2xl p-3.5 border border-white/10">
+        <!-- Pattern Luck Section (EXACT HEADING: 이번 판 패턴 운) -->
+        <div class="bg-[#111317] rounded-2xl p-3.5 border border-white/10">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-bold text-[#8E96A4]">이번 판 랜덤 패턴 분석</span>
-            <span id="resLuckBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold">균형 패턴</span>
+            <span class="text-xs font-extrabold text-slate-200">이번 판 패턴 운</span>
+            <span id="resLuckBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold">균형 패턴 ⚖️</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="bg-[#1C1F26] rounded-xl px-3 py-2 flex items-center justify-between border border-white/5">
-              <span class="text-[#8E96A4] font-medium">색 전환 횟수</span>
+            <div class="bg-[#1A1D24] rounded-xl px-3 py-2 flex items-center justify-between border border-white/5">
+              <span class="text-[#8B93A1] font-medium">색 전환</span>
               <span id="resSwitches" class="font-mono-num font-extrabold text-white">0 / 99</span>
             </div>
-            <div class="bg-[#1C1F26] rounded-xl px-3 py-2 flex items-center justify-between border border-white/5">
-              <span class="text-[#8E96A4] font-medium">최대 연속</span>
+            <div class="bg-[#1A1D24] rounded-xl px-3 py-2 flex items-center justify-between border border-white/5">
+              <span class="text-[#8B93A1] font-medium">최대 연속</span>
               <span id="resMaxStreak" class="font-mono-num font-extrabold text-white">0개</span>
             </div>
           </div>
         </div>
 
-        <!-- Rank Preview (Clear Only) -->
-        <div id="resRankBox" class="hidden bg-white/[0.04] border border-white/10 rounded-2xl p-3.5 flex items-center justify-between">
-          <div>
-            <div id="resRankCountryLabel" class="text-[11px] font-bold text-[#8E96A4]">현재 대한민국 순위</div>
-            <div id="resRankText" class="text-lg font-black text-white mt-0.5">-위</div>
+        <!-- Clear-Only Custom ID Leaderboard Registration Form -->
+        <div id="submitFormSection" class="hidden bg-[#111317] rounded-2xl p-3.5 border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-white">리더보드 기록 등록</span>
+            <span id="submitServerTag" class="text-[10px] font-bold text-[#8B93A1]"></span>
           </div>
-          <div class="text-right">
-            <div id="resGapText" class="text-xs font-mono-num font-bold text-amber-400">다음 순위까지 --초</div>
-            <button id="btnResultToLeaderboard" class="text-xs underline text-slate-300 hover:text-white mt-1 font-semibold">
-              4단계 랭킹 보기
-            </button>
+
+          <div class="space-y-2">
+            <input id="submitPlayerId" type="text" maxlength="16" placeholder="아이디 입력 (최대 16자)"
+              class="w-full px-3 py-2 rounded-xl bg-[#1A1D24] border border-white/15 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:border-white/40" />
+
+            <div class="grid grid-cols-2 gap-2">
+              <select id="submitCountry"
+                class="px-2.5 py-2 rounded-xl bg-[#1A1D24] border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-white/40">
+                <option value="대한민국">🇰🇷 대한민국</option>
+                <option value="헝가리">🇭🇺 헝가리</option>
+                <option value="일본">🇯🇵 일본</option>
+                <option value="미국">🇺🇸 미국</option>
+                <option value="독일">🇩🇪 독일</option>
+                <option value="영국">🇬🇧 영국</option>
+                <option value="캐나다">🇨🇦 캐나다</option>
+                <option value="기타">🌐 기타</option>
+              </select>
+
+              <input id="submitRegion" type="text" list="regionPresets" maxlength="16" placeholder="지역 (예: 서울)"
+                class="px-3 py-2 rounded-xl bg-[#1A1D24] border border-white/15 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:border-white/40" />
+            </div>
           </div>
+
+          <datalist id="regionPresets">
+            <option value="서울"></option>
+            <option value="경기"></option>
+            <option value="부산"></option>
+            <option value="인천"></option>
+            <option value="대구"></option>
+            <option value="대전"></option>
+            <option value="광주"></option>
+            <option value="부다페스트"></option>
+          </datalist>
+
+          <button id="btnSubmitScore" type="button"
+            class="w-full py-2.5 rounded-xl bg-[#3676F5] hover:bg-[#2A66DF] active:scale-[0.99] text-white font-extrabold text-xs transition-all">
+            리더보드에 기록 남기기
+          </button>
         </div>
 
-        <!-- Action Buttons -->
-        <div class="flex flex-col gap-2.5 pt-1">
-          <button id="btnRestart" class="w-full py-3.5 rounded-2xl bg-white hover:bg-slate-200 active:scale-[0.99] text-[#121418] font-black text-base transition-all shadow-md">
-            새 랜덤 판 도전 <span class="text-xs font-semibold text-slate-500 ml-1">(Space / Enter)</span>
+        <!-- Post-Submission Live Rank Confirmation -->
+        <div id="submitSuccessBox" class="hidden bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3.5 text-center space-y-1.5">
+          <div class="text-xs font-extrabold text-emerald-300">기록이 등록되었습니다</div>
+          <div id="submitSuccessRank" class="text-sm font-black text-white"></div>
+          <button id="btnSuccessOpenLb" type="button" class="text-xs underline text-emerald-300 hover:text-emerald-200 font-bold">
+            리더보드에서 바로 확인하기
+          </button>
+        </div>
+
+        <!-- Primary Actions (EXACT RESTART BUTTON TEXT: 새도전) -->
+        <div class="flex flex-col gap-2 pt-0.5">
+          <button id="btnRestart" type="button"
+            class="w-full py-3.5 rounded-2xl bg-white hover:bg-slate-200 active:scale-[0.99] text-[#111317] font-black text-base transition-all shadow-md">
+            새도전
           </button>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <button id="btnShareCopy" class="py-3 rounded-2xl bg-[#252A34] hover:bg-[#2E3442] text-white border border-white/10 font-bold text-sm transition-colors">
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnShareCopy" type="button"
+              class="py-2.5 rounded-2xl bg-[#232833] hover:bg-[#2C3240] text-white border border-white/10 font-bold text-xs transition-colors">
               기록 복사
             </button>
-            <button id="btnResultOpenRank" class="py-3 rounded-2xl bg-[#252A34] hover:bg-[#2E3442] text-white border border-white/10 font-bold text-sm transition-colors">
+            <button id="btnResultOpenRank" type="button"
+              class="py-2.5 rounded-2xl bg-[#232833] hover:bg-[#2C3240] text-white border border-white/10 font-bold text-xs transition-colors">
               리더보드
             </button>
           </div>
@@ -395,125 +416,118 @@
     </div>
   </div>
 
-  <!-- ==================== 4-TIER LEADERBOARD & HISTORY MODAL ==================== -->
-  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
-    <div class="w-full max-w-lg bg-[#1C1F26] rounded-3xl shadow-2xl border border-white/10 flex flex-col max-h-[90dvh] overflow-hidden">
+  <!-- ==================== REAL-DATA 4-TIER LEADERBOARD MODAL ==================== -->
+  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+    <div class="w-full max-w-lg bg-[#1A1D24] rounded-3xl shadow-2xl border border-white/10 flex flex-col max-h-[88dvh] overflow-hidden">
       <!-- Header -->
       <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
         <div>
-          <h2 class="text-lg font-black text-white flex items-center gap-2">
-            <span>리더보드</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/10 text-slate-300">100 블록 완주</span>
-          </h2>
-          <p class="text-xs text-[#8E96A4] mt-0.5">소수점 둘째 자리 정밀 기록 기준 (빠를수록 상위)</p>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-black text-white">리더보드</h2>
+            <span id="lbStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-[#8B93A1] border border-white/10">
+              <span id="lbStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+              <span id="lbStatusText">로컬 기록 모드</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-[#8B93A1] mt-0.5">실제 플레이어가 완주해 등록한 기록만 표시됩니다</p>
         </div>
-        <button id="btnCloseLeaderboard" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
+        <button id="btnCloseLeaderboard" type="button" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Editable Profile Bar (Nickname, Region, Country) -->
-      <div class="px-5 py-3 bg-[#121418] border-b border-white/10 space-y-2">
-        <div class="grid grid-cols-12 gap-2">
-          <input id="inputNickname" type="text" maxlength="12" placeholder="닉네임"
-            class="col-span-5 px-3 py-1.5 rounded-xl bg-[#1C1F26] border border-white/10 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:border-white/30" />
-
-          <input id="inputRegion" type="text" list="regionOptions" maxlength="16" placeholder="지역 (예: 서울 양천구)"
-            class="col-span-4 px-3 py-1.5 rounded-xl bg-[#1C1F26] border border-white/10 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:border-white/30" />
-          <datalist id="regionOptions">
-            <option value="서울 양천구"></option>
-            <option value="서울 강남구"></option>
-            <option value="서울 마포구"></option>
-            <option value="경기 분당구"></option>
-            <option value="부산 해운대구"></option>
-            <option value="인천 연수구"></option>
-            <option value="대구 수성구"></option>
-            <option value="대전 유성구"></option>
-          </datalist>
-
-          <select id="selectCountry"
-            class="col-span-3 px-2 py-1.5 rounded-xl bg-[#1C1F26] border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-white/30">
-            <option value="대한민국">🇰🇷 대한민국</option>
-            <option value="일본">🇯🇵 일본</option>
-            <option value="미국">🇺🇸 미국</option>
-            <option value="독일">🇩🇪 독일</option>
-            <option value="헝가리">🇭🇺 헝가리</option>
-            <option value="영국">🇬🇧 영국</option>
-            <option value="캐나다">🇨🇦 캐나다</option>
-          </select>
-        </div>
-
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] text-[#8E96A4]">프로필을 바꾸면 지역·국가 랭킹에 즉시 반영됩니다.</span>
-          <button id="btnSaveProfile" class="px-3 py-1 rounded-lg bg-white hover:bg-slate-200 text-[#121418] text-xs font-extrabold transition-colors">
-            프로필 저장
-          </button>
-        </div>
+      <!-- Unobtrusive Firebase Info Banner (only shown when Firebase config is not set) -->
+      <div id="lbLocalInfoBanner" class="hidden mx-5 mt-3 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-[11px] text-[#8B93A1] leading-relaxed">
+        현재 이 기기에서 등록된 실제 기록만 표시됩니다. 코드 상단의 <span class="font-mono-num text-slate-300">CUSTOM_FIREBASE_CONFIG</span>를 연결하면 전 세계·친구 실시간 랭킹이 동기화됩니다.
       </div>
 
-      <!-- 4-Tier Tabs + Recent History Tab -->
-      <div class="px-5 pt-3 pb-2 grid grid-cols-5 gap-1.5 bg-[#1C1F26]">
-        <button data-tier="friends" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">친구</button>
-        <button data-tier="region" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">지역</button>
-        <button data-tier="country" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">국가</button>
-        <button data-tier="global" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">글로벌</button>
-        <button data-tier="history" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">최근기록</button>
+      <!-- 4 Leaderboard Tabs: 글로벌 / 국가 / 지역 / 친구 -->
+      <div class="px-5 pt-3 pb-2 grid grid-cols-4 gap-1.5">
+        <button data-tier="global" type="button" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">글로벌</button>
+        <button data-tier="country" type="button" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">국가</button>
+        <button data-tier="region" type="button" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">지역</button>
+        <button data-tier="friends" type="button" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">친구</button>
       </div>
+
+      <!-- Dynamic Tier Filter Bar (Country / Region / Friend ID management) -->
+      <div id="lbFilterBar" class="hidden px-5 pb-2"></div>
 
       <!-- My Rank Summary Banner -->
-      <div id="lbMySummary" class="mx-5 my-2 p-3 rounded-2xl bg-[#121418] border border-white/10 flex items-center justify-between text-xs">
+      <div id="lbMySummary" class="mx-5 mb-2 p-3 rounded-2xl bg-[#111317] border border-white/10 flex items-center justify-between text-xs">
         <div>
-          <span class="text-[#8E96A4] font-semibold">내 순위: </span>
-          <span id="lbMyRank" class="font-black text-sm text-white">기록 없음</span>
+          <span class="text-[#8B93A1] font-semibold">내 순위: </span>
+          <span id="lbMyRank" class="font-black text-sm text-white">-</span>
         </div>
-        <div class="flex items-center gap-2.5">
-          <span id="lbNextGap" class="font-mono-num font-bold text-amber-400">100블록 완주 시 등록</span>
-          <button id="btnLbCopyShare" class="hidden px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-colors">
-            기록 복사
-          </button>
-        </div>
+        <div id="lbNextGap" class="font-mono-num font-bold text-amber-400 text-[11px]"></div>
       </div>
 
-      <!-- Leaderboard / History Scrollable List -->
-      <div id="lbList" class="flex-1 overflow-y-auto custom-scroll px-5 pb-5 space-y-1.5">
-        <!-- Populated dynamically -->
-      </div>
+      <!-- Real Records List -->
+      <div id="lbList" class="flex-1 overflow-y-auto custom-scroll px-5 pb-5 space-y-1.5"></div>
     </div>
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-white text-[#121418] text-xs font-extrabold shadow-xl">
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-white text-[#111317] text-xs font-extrabold shadow-xl">
     알림
   </div>
 
-  <script>
+  <script type="module">
     /**
      * SPLIT 100 — 100 블록 스프린트
-     * Pure per-run randomness (crypto.getRandomValues), zero-latency pointer & keyboard input,
-     * pattern luck analytics, PB Ghost Pace +/- delta, Web Audio synth, and 4-Tier Leaderboard.
+     * - Mobile-first iOS Safari & Android Chrome Web Audio unlocking
+     * - Pure crypto.getRandomValues random sequence per run
+     * - Zero-latency pointer/keyboard input & split-accurate PB Ghost Pace
+     * - Real-data-only 4-tier leaderboard (Firebase Firestore realtime + localStorage fallback)
      */
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // =========================================================================
+    // [GitHub Pages 배포용 Firebase 실시간 리더보드 설정]
+    // Firebase 콘솔(console.firebase.google.com) > 프로젝트 설정 > 웹 앱 추가에서
+    // 발급받은 설정값을 아래에 붙여넣으면 전 세계/친구 실시간 랭킹이 자동 활성화됩니다.
+    // 비워두면 자동으로 현재 기기의 실제 기록만 저장하는 로컬 모드로 안전하게 작동합니다.
+    // =========================================================================
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: '',
+      authDomain: '',
+      projectId: '',
+      storageBucket: '',
+      messagingSenderId: '',
+      appId: ''
+    };
+
     (function () {
       'use strict';
 
       // ==========================================
-      // 1. CONSTANTS & APPLICATION STATE
+      // 1. CONSTANTS & STATE
       // ==========================================
       const TOTAL_BLOCKS = 100;
-      const UPCOMING_COUNT = 6; // 6 blocks visible above the active target block
+      const UPCOMING_COUNT = 6;
       const RED = 0;  // Left
       const BLUE = 1; // Right
-      const MAX_HISTORY = 12;
 
       const COUNTRY_FLAGS = {
         '대한민국': '🇰🇷',
+        '헝가리': '🇭🇺',
         '일본': '🇯🇵',
         '미국': '🇺🇸',
         '독일': '🇩🇪',
-        '헝가리': '🇭🇺',
         '영국': '🇬🇧',
-        '캐나다': '🇨🇦'
+        '캐나다': '🇨🇦',
+        '기타': '🌐'
+      };
+
+      const STORAGE_KEYS = {
+        PROFILE: 'split100_v3_profile',
+        PB: 'split100_v3_pb',
+        SOUND: 'split100_v3_sound',
+        LOCAL_SCORES: 'split100_v3_real_scores',
+        FRIENDS: 'split100_v3_friends'
       };
 
       const state = {
@@ -523,17 +537,28 @@
         index: 0,
         startTime: 0,
         elapsedMs: 0,
+        currentSplits: [], // split time (seconds) recorded at each completed block 1..100
         rafId: null,
         soundEnabled: true,
-        activeTier: 'friends',
+        activeTier: 'global',
+        filterCountry: '대한민국',
+        filterRegion: '',
         profile: {
-          nickname: '플레이어',
-          region: '서울 양천구',
-          country: '대한민국'
+          playerId: '',
+          country: '대한민국',
+          region: '서울'
         },
-        personalBest: null, // { time: number, patternStats: object }
-        history: [],        // Array of recent run objects
-        lastRunSummary: null
+        personalBest: null, // { time: number, splits: number[], patternStats: object }
+        friends: [],        // Array of friend playerIds saved in localStorage
+        lastRun: null,      // Latest finished run object
+        submittedCurrentRun: false,
+
+        // Real leaderboard backend state
+        firebaseConnected: false,
+        firestoreDb: null,
+        firestoreColRef: null,
+        authUser: null,
+        scores: [] // Real records only (from Firestore or localStorage)
       };
 
       // ==========================================
@@ -557,12 +582,10 @@
         zoneRight: document.getElementById('zoneRight'),
         btnLeft: document.getElementById('btnLeft'),
         btnRight: document.getElementById('btnRight'),
-        queueWrapper: document.getElementById('queueWrapper'),
         upcomingStack: document.getElementById('upcomingStack'),
         activeFrame: document.getElementById('activeFrame'),
         activeSlot: document.getElementById('activeSlot'),
         flyingLayer: document.getElementById('flyingLayer'),
-        readyHint: document.getElementById('readyHint'),
 
         // Result modal
         resultModal: document.getElementById('resultModal'),
@@ -575,11 +598,15 @@
         resLuckBadge: document.getElementById('resLuckBadge'),
         resSwitches: document.getElementById('resSwitches'),
         resMaxStreak: document.getElementById('resMaxStreak'),
-        resRankBox: document.getElementById('resRankBox'),
-        resRankCountryLabel: document.getElementById('resRankCountryLabel'),
-        resRankText: document.getElementById('resRankText'),
-        resGapText: document.getElementById('resGapText'),
-        btnResultToLeaderboard: document.getElementById('btnResultToLeaderboard'),
+        submitFormSection: document.getElementById('submitFormSection'),
+        submitServerTag: document.getElementById('submitServerTag'),
+        submitPlayerId: document.getElementById('submitPlayerId'),
+        submitCountry: document.getElementById('submitCountry'),
+        submitRegion: document.getElementById('submitRegion'),
+        btnSubmitScore: document.getElementById('btnSubmitScore'),
+        submitSuccessBox: document.getElementById('submitSuccessBox'),
+        submitSuccessRank: document.getElementById('submitSuccessRank'),
+        btnSuccessOpenLb: document.getElementById('btnSuccessOpenLb'),
         btnRestart: document.getElementById('btnRestart'),
         btnShareCopy: document.getElementById('btnShareCopy'),
         btnResultOpenRank: document.getElementById('btnResultOpenRank'),
@@ -587,21 +614,214 @@
         // Leaderboard modal
         leaderboardModal: document.getElementById('leaderboardModal'),
         btnCloseLeaderboard: document.getElementById('btnCloseLeaderboard'),
-        inputNickname: document.getElementById('inputNickname'),
-        inputRegion: document.getElementById('inputRegion'),
-        selectCountry: document.getElementById('selectCountry'),
-        btnSaveProfile: document.getElementById('btnSaveProfile'),
+        lbStatusDot: document.getElementById('lbStatusDot'),
+        lbStatusText: document.getElementById('lbStatusText'),
+        lbLocalInfoBanner: document.getElementById('lbLocalInfoBanner'),
         lbTabs: document.querySelectorAll('.lb-tab'),
-        lbMySummary: document.getElementById('lbMySummary'),
+        lbFilterBar: document.getElementById('lbFilterBar'),
         lbMyRank: document.getElementById('lbMyRank'),
         lbNextGap: document.getElementById('lbNextGap'),
-        btnLbCopyShare: document.getElementById('btnLbCopyShare'),
         lbList: document.getElementById('lbList'),
         toast: document.getElementById('toast')
       };
 
       // ==========================================
-      // 3. PURE RANDOM SEQUENCE & PATTERN LUCK ANALYTICS
+      // 3. ROCK-SOLID MOBILE WEB AUDIO UNLOCKER
+      // ==========================================
+      let audioCtx = null;
+      let audioUnlocked = false;
+      let silentAudioEl = null;
+
+      // Configure iOS Safari AudioSession to 'playback' so sound works even with silent switch ON
+      function configureAudioSession() {
+        try {
+          if (navigator.audioSession) {
+            navigator.audioSession.type = 'playback';
+          }
+        } catch (e) {
+          // Safely ignore on unsupported browsers
+        }
+      }
+
+      // Build a minimal valid 1-sample silent WAV Blob URL (no base64 image or external asset)
+      function createSilentWavAudio() {
+        try {
+          const sampleRate = 8000;
+          const buffer = new ArrayBuffer(46);
+          const view = new DataView(buffer);
+          const writeStr = (offset, str) => {
+            for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+          };
+          writeStr(0, 'RIFF');
+          view.setUint32(4, 38, true);
+          writeStr(8, 'WAVE');
+          writeStr(12, 'fmt ');
+          view.setUint32(16, 16, true);
+          view.setUint16(20, 1, true); // PCM
+          view.setUint16(22, 1, true); // Mono
+          view.setUint32(24, sampleRate, true);
+          view.setUint32(28, sampleRate * 2, true);
+          view.setUint16(32, 2, true);
+          view.setUint16(34, 16, true);
+          writeStr(36, 'data');
+          view.setUint32(40, 2, true);
+          view.setInt16(44, 0, true);
+
+          const blob = new Blob([buffer], { type: 'audio/wav' });
+          const audio = document.createElement('audio');
+          audio.setAttribute('playsinline', '');
+          audio.setAttribute('webkit-playsinline', '');
+          audio.preload = 'auto';
+          audio.src = URL.createObjectURL(blob);
+          return audio;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getSharedAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        return audioCtx;
+      }
+
+      // Synchronous unlock inside very first user gesture (touchstart / pointerdown / click)
+      function unlockMobileAudio() {
+        configureAudioSession();
+        const ctx = getSharedAudioContext();
+
+        if (ctx) {
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          try {
+            // Play 1-sample silent AudioBuffer synchronously to unlock Web Audio hardware output
+            const silentBuf = ctx.createBuffer(1, 1, 22050);
+            const src = ctx.createBufferSource();
+            src.buffer = silentBuf;
+            src.connect(ctx.destination);
+            src.start(0);
+          } catch (e) {}
+        }
+
+        // Trigger tiny silent WAV <audio playsinline> once to activate iOS media audio channel
+        if (!audioUnlocked) {
+          if (!silentAudioEl) {
+            silentAudioEl = createSilentWavAudio();
+          }
+          if (silentAudioEl) {
+            const playPromise = silentAudioEl.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise.then(() => {
+                silentAudioEl.pause();
+                silentAudioEl.currentTime = 0;
+              }).catch(() => {});
+            }
+          }
+          audioUnlocked = true;
+        }
+      }
+
+      // Attach unlock listeners at capture phase on document so the VERY FIRST tap unlocks audio
+      ['touchstart', 'pointerdown', 'click'].forEach((evtName) => {
+        document.addEventListener(evtName, unlockMobileAudio, { capture: true, passive: true });
+      });
+
+      function prepareAudioForPlay() {
+        if (!state.soundEnabled) return null;
+        configureAudioSession();
+        const ctx = getSharedAudioContext();
+        if (!ctx) return null;
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function triggerHaptic(pattern) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+
+      function playTapSound(isBlue, progressRatio) {
+        const ctx = prepareAudioForPlay();
+        if (!ctx) return;
+
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          // Crisp mechanical pop with Red/Blue distinction + combo pitch rise
+          const baseFreq = isBlue ? 540 : 440;
+          const pitchLift = progressRatio * 190;
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(baseFreq + pitchLift, now);
+          osc.frequency.exponentialRampToValueAtTime((baseFreq + pitchLift) * 0.52, now + 0.042);
+
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.052);
+        } catch (e) {}
+      }
+
+      function playErrorSound() {
+        const ctx = prepareAudioForPlay();
+        if (!ctx) return;
+
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.linearRampToValueAtTime(84, now + 0.2);
+
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } catch (e) {}
+      }
+
+      function playClearSound() {
+        const ctx = prepareAudioForPlay();
+        if (!ctx) return;
+
+        try {
+          const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6 fanfare
+          notes.forEach((freq, idx) => {
+            const now = ctx.currentTime + idx * 0.065;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.32);
+          });
+        } catch (e) {}
+      }
+
+      // ==========================================
+      // 4. PURE RANDOM SEQUENCE & PATTERN LUCK
       // ==========================================
       function generateRandomBlocks() {
         const blocks = new Array(TOTAL_BLOCKS);
@@ -634,193 +854,213 @@
           }
         }
 
-        // Determine fun 1-line luck rating badge
         let label = '균형 패턴 ⚖️';
-        let badgeClass = 'bg-slate-700/80 text-slate-200';
+        let badgeClass = 'bg-slate-700/80 text-slate-200 border border-white/10';
 
-        if (switches <= 39 || maxStreak >= 10) {
+        if (switches <= 43 || maxStreak >= 9) {
           label = '역대급 꿀패턴 🔥';
           badgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-        } else if (switches <= 45 || maxStreak >= 8) {
-          label = '꿀패턴 🔥';
-          badgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
-        } else if (switches >= 59) {
+        } else if (switches >= 56) {
           label = '지옥의 지그재그 ⚡';
           badgeClass = 'bg-rose-500/20 text-rose-300 border border-rose-500/30';
-        } else if (switches >= 54) {
-          label = '손가락 꼬임 주의 ⚡';
-          badgeClass = 'bg-orange-500/20 text-orange-300 border border-orange-500/30';
         }
 
         return { switches, maxStreak, label, badgeClass };
       }
 
       // ==========================================
-      // 4. WEB AUDIO API & HAPTICS
+      // 5. LOCAL STORAGE & FIREBASE REALTIME ENGINE
       // ==========================================
-      let audioCtx = null;
-
-      function ensureAudio() {
-        if (!state.soundEnabled) return null;
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            audioCtx = new AudioContextClass();
-          }
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        return audioCtx;
-      }
-
-      function triggerHaptic(pattern) {
+      function safeGetLocal(key, fallback) {
         try {
-          if (navigator.vibrate) {
-            navigator.vibrate(pattern);
-          }
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
         } catch (e) {
-          // Ignore unsupported haptic environments
+          return fallback;
         }
       }
 
-      function playTapSound(isBlue, progressRatio) {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        // Crisp mechanical percussive click with subtle Red/Blue pitch distinction + combo climb
-        const baseFreq = isBlue ? 520 : 430;
-        const pitchLift = progressRatio * 170;
-
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(baseFreq + pitchLift, now);
-        osc.frequency.exponentialRampToValueAtTime((baseFreq + pitchLift) * 0.55, now + 0.04);
-
-        gain.gain.setValueAtTime(0.15, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.05);
-      }
-
-      function playErrorSound() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(155, now);
-        osc.frequency.linearRampToValueAtTime(88, now + 0.19);
-
-        gain.gain.setValueAtTime(0.17, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.22);
-      }
-
-      function playClearSound() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-
-        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6
-        notes.forEach((freq, idx) => {
-          const now = ctx.currentTime + idx * 0.065;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.15, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.3);
-        });
-      }
-
-      // ==========================================
-      // 5. LOCAL STORAGE PERSISTENCE
-      // ==========================================
-      const STORAGE_KEYS = {
-        PROFILE: 'split100_v2_profile',
-        PB: 'split100_v2_pb',
-        HISTORY: 'split100_v2_history',
-        SOUND: 'split100_v2_sound'
-      };
-
-      function loadStorage() {
+      function safeSetLocal(key, val) {
         try {
-          const prof = localStorage.getItem(STORAGE_KEYS.PROFILE);
-          if (prof) state.profile = { ...state.profile, ...JSON.parse(prof) };
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
 
-          const pb = localStorage.getItem(STORAGE_KEYS.PB);
-          if (pb) state.personalBest = JSON.parse(pb);
+      function loadLocalPreferences() {
+        const prof = safeGetLocal(STORAGE_KEYS.PROFILE, null);
+        if (prof) state.profile = { ...state.profile, ...prof };
 
-          const hist = localStorage.getItem(STORAGE_KEYS.HISTORY);
-          if (hist) state.history = JSON.parse(hist);
+        state.filterCountry = state.profile.country || '대한민국';
+        state.filterRegion = state.profile.region || '';
 
+        const pb = safeGetLocal(STORAGE_KEYS.PB, null);
+        if (pb && typeof pb.time === 'number') state.personalBest = pb;
+
+        const friends = safeGetLocal(STORAGE_KEYS.FRIENDS, []);
+        if (Array.isArray(friends)) state.friends = friends;
+
+        try {
           const snd = localStorage.getItem(STORAGE_KEYS.SOUND);
           if (snd !== null) state.soundEnabled = snd === 'true';
-        } catch (e) {
-          // Safe fallback if storage is blocked
-        }
+        } catch (e) {}
 
-        el.inputNickname.value = state.profile.nickname;
-        el.inputRegion.value = state.profile.region;
-        el.selectCountry.value = state.profile.country;
         updateSoundUI();
       }
 
-      function saveProfile() {
-        state.profile.nickname = el.inputNickname.value.trim() || '플레이어';
-        state.profile.region = el.inputRegion.value.trim() || '서울 양천구';
-        state.profile.country = el.selectCountry.value || '대한민국';
-
-        try {
-          localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
-        } catch (e) {}
-
-        showToast('프로필이 저장되었습니다.');
-        renderLeaderboard();
+      function loadLocalRealScores() {
+        const saved = safeGetLocal(STORAGE_KEYS.LOCAL_SCORES, []);
+        state.scores = Array.isArray(saved) ? saved : [];
+        updateLeaderboardStatusUI(false);
       }
 
-      function recordRun(runObj) {
-        state.history.unshift(runObj);
-        if (state.history.length > MAX_HISTORY) {
-          state.history = state.history.slice(0, MAX_HISTORY);
+      function updateLeaderboardStatusUI(isRealtime) {
+        state.firebaseConnected = isRealtime;
+        if (isRealtime) {
+          el.lbStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+          el.lbStatusText.textContent = '실시간 서버 연결됨';
+          el.lbLocalInfoBanner.classList.add('hidden');
+          el.submitServerTag.textContent = '● 실시간 서버';
+          el.submitServerTag.className = 'text-[10px] font-bold text-emerald-400';
+        } else {
+          el.lbStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+          el.lbStatusText.textContent = '로컬 실제 기록';
+          el.lbLocalInfoBanner.classList.remove('hidden');
+          el.submitServerTag.textContent = '로컬 기기 저장';
+          el.submitServerTag.className = 'text-[10px] font-bold text-[#8B93A1]';
+        }
+      }
+
+      async function initFirebaseBackend() {
+        let fbConfig = null;
+        let isCanvasEnv = false;
+
+        // 1. Check Canvas-injected __firebase_config first
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          try {
+            const parsed = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            if (parsed && parsed.apiKey && parsed.projectId) {
+              fbConfig = parsed;
+              isCanvasEnv = true;
+            }
+          } catch (e) {}
         }
 
-        let isNewPb = false;
-        if (runObj.cleared) {
-          if (!state.personalBest || runObj.time < state.personalBest.time) {
-            state.personalBest = {
-              time: runObj.time,
-              patternStats: runObj.patternStats
-            };
-            isNewPb = true;
-          }
+        // 2. Otherwise check user-provided CUSTOM_FIREBASE_CONFIG for GitHub Pages
+        if (!fbConfig && CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
+          fbConfig = CUSTOM_FIREBASE_CONFIG;
+        }
+
+        // If no Firebase config is configured, use localStorage real records only (ZERO fake data)
+        if (!fbConfig) {
+          loadLocalRealScores();
+          return;
         }
 
         try {
-          localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
-          if (state.personalBest) {
-            localStorage.setItem(STORAGE_KEYS.PB, JSON.stringify(state.personalBest));
-          }
-        } catch (e) {}
+          const app = initializeApp(fbConfig);
+          const auth = getAuth(app);
+          const db = getFirestore(app);
 
-        return isNewPb;
+          // Authenticate before any Firestore operation
+          if (isCanvasEnv && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            state.authUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            state.authUser = cred.user;
+          }
+
+          if (!state.authUser) {
+            loadLocalRealScores();
+            return;
+          }
+
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+          const colRef = isCanvasEnv
+            ? collection(db, 'artifacts', appId, 'public', 'data', 'split100_scores')
+            : collection(db, 'split100_scores');
+
+          state.firestoreDb = db;
+          state.firestoreColRef = colRef;
+
+          // Real-time listener (simple collection query; sort & filter in JS memory)
+          onSnapshot(
+            colRef,
+            (snapshot) => {
+              const liveRecords = [];
+              snapshot.forEach((docSnap) => {
+                const d = docSnap.data();
+                if (d && typeof d.time === 'number' && d.playerId) {
+                  liveRecords.push({
+                    id: docSnap.id,
+                    playerId: String(d.playerId),
+                    country: String(d.country || '기타'),
+                    region: String(d.region || ''),
+                    time: Number(d.time),
+                    switches: Number(d.switches || 0),
+                    maxStreak: Number(d.maxStreak || 0),
+                    createdAt: d.createdAt && typeof d.createdAt.toMillis === 'function'
+                      ? d.createdAt.toMillis()
+                      : Number(d.clientTimestamp || 0)
+                  });
+                }
+              });
+
+              state.scores = liveRecords;
+              updateLeaderboardStatusUI(true);
+
+              if (!el.leaderboardModal.classList.contains('hidden')) {
+                renderLeaderboard();
+              }
+            },
+            (err) => {
+              console.warn('Firestore realtime subscription fallback:', err);
+              loadLocalRealScores();
+            }
+          );
+        } catch (err) {
+          console.warn('Firebase init fallback to local real storage:', err);
+          loadLocalRealScores();
+        }
+      }
+
+      async function submitRealScore(playerId, country, region, runObj) {
+        const cleanId = playerId.trim().slice(0, 16);
+        const cleanRegion = region.trim().slice(0, 16) || '미지정';
+        const nowMs = Date.now();
+
+        // Save user's last-used ID/country/region for convenience
+        state.profile = { playerId: cleanId, country, region: cleanRegion };
+        state.filterCountry = country;
+        state.filterRegion = cleanRegion;
+        safeSetLocal(STORAGE_KEYS.PROFILE, state.profile);
+
+        const recordPayload = {
+          playerId: cleanId,
+          country,
+          region: cleanRegion,
+          time: runObj.time,
+          switches: runObj.patternStats.switches,
+          maxStreak: runObj.patternStats.maxStreak,
+          clientTimestamp: nowMs
+        };
+
+        if (state.firebaseConnected && state.firestoreColRef && state.authUser) {
+          await addDoc(state.firestoreColRef, {
+            ...recordPayload,
+            uid: state.authUser.uid,
+            createdAt: serverTimestamp()
+          });
+        } else {
+          const localScores = safeGetLocal(STORAGE_KEYS.LOCAL_SCORES, []);
+          localScores.push({
+            id: `local_${nowMs}_${Math.random().toString(36).slice(2, 7)}`,
+            ...recordPayload,
+            createdAt: nowMs
+          });
+          safeSetLocal(STORAGE_KEYS.LOCAL_SCORES, localScores);
+          state.scores = localScores;
+        }
       }
 
       // ==========================================
@@ -838,23 +1078,23 @@
         state.index = 0;
         state.startTime = 0;
         state.elapsedMs = 0;
+        state.currentSplits = [];
+        state.submittedCurrentRun = false;
 
-        // Reset overlays & HUD
         el.resultModal.classList.add('hidden');
         el.resultModal.classList.remove('flex');
-        el.readyHint.classList.remove('hidden');
         el.flyingLayer.innerHTML = '';
 
         el.hudRemaining.textContent = TOTAL_BLOCKS;
-        el.hudTimer.innerHTML = `0.00<span class="text-sm font-bold text-[#8E96A4] ml-0.5">초</span>`;
+        el.hudTimer.innerHTML = `0.00<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">초</span>`;
         el.hudBps.textContent = '0.0';
 
-        // Setup Ghost Pace bar if PB exists
-        if (state.personalBest) {
+        // Ghost Pace Bar setup when Personal Best exists
+        if (state.personalBest && typeof state.personalBest.time === 'number') {
           el.paceContainer.classList.remove('hidden');
-          el.pacePbLabel.textContent = `최고 기록: ${state.personalBest.time.toFixed(2)}초`;
-          el.paceDeltaLabel.textContent = '페이스 비교 대기';
-          el.paceDeltaLabel.className = 'font-mono-num text-[#8E96A4]';
+          el.pacePbLabel.textContent = `최고 기록 ${state.personalBest.time.toFixed(2)}초`;
+          el.paceDeltaLabel.textContent = '0.00초';
+          el.paceDeltaLabel.className = 'font-mono-num text-[#8B93A1]';
           el.ghostBar.style.width = '0%';
           el.playerBar.style.width = '0%';
           el.playerBar.className = 'absolute top-0 left-0 h-full bg-emerald-400 rounded-full transition-none';
@@ -865,25 +1105,17 @@
         renderQueue(false);
       }
 
+      // Render pure solid red/blue blocks with ZERO arrows and ZERO text
       function renderQueue(highlightError) {
-        // 1. Render active bottom-most target block inside target frame
         if (state.index < TOTAL_BLOCKS) {
           const activeColor = state.blocks[state.index];
           const colorClass = activeColor === RED ? 'block-red' : 'block-blue';
           const errClass = highlightError ? 'block-error' : '';
-
-          el.activeSlot.innerHTML = `
-            <div class="${colorClass} ${errClass} w-full h-full rounded-2xl flex items-center justify-center text-white font-black text-lg tracking-wider">
-              ${activeColor === RED
-                ? '<span class="flex items-center gap-2"><span class="text-base opacity-85">←</span> 빨강</span>'
-                : '<span class="flex items-center gap-2">파랑 <span class="text-base opacity-85">→</span></span>'}
-            </div>
-          `;
+          el.activeSlot.innerHTML = `<div class="${colorClass} ${errClass} w-full h-full rounded-2xl"></div>`;
         } else {
           el.activeSlot.innerHTML = '';
         }
 
-        // 2. Render next 6 upcoming blocks stacked cleanly above
         const fragment = document.createDocumentFragment();
         const remainingUpcoming = Math.min(UPCOMING_COUNT, Math.max(0, TOTAL_BLOCKS - state.index - 1));
 
@@ -895,7 +1127,7 @@
           const scale = Math.max(0.66, 0.94 - (offset - 1) * 0.052);
           const opacity = Math.max(0.24, 0.9 - (offset - 1) * 0.12);
 
-          div.className = `${colorClass} w-44 sm:w-48 h-9 sm:h-10 rounded-xl`;
+          div.className = `${colorClass} w-44 sm:w-48 h-8 sm:h-9 rounded-xl`;
           div.style.transform = `scale(${scale})`;
           div.style.opacity = opacity;
           fragment.appendChild(div);
@@ -908,44 +1140,46 @@
       function spawnFlyingBlock(color) {
         const clone = document.createElement('div');
         const colorClass = color === RED ? 'block-red fly-left' : 'block-blue fly-right';
-        clone.className = `${colorClass} absolute left-1/2 bottom-2 w-44 sm:w-48 h-[68px] sm:h-[74px] rounded-2xl pointer-events-none`;
+        clone.className = `${colorClass} absolute left-1/2 bottom-2 w-44 sm:w-48 h-[64px] sm:h-[72px] rounded-2xl pointer-events-none`;
         el.flyingLayer.appendChild(clone);
 
         setTimeout(() => {
           if (clone.parentNode) clone.parentNode.removeChild(clone);
-        }, 200);
+        }, 190);
       }
 
       function flashSide(side) {
         const zone = side === RED ? el.zoneLeft : el.zoneRight;
-        const btn = side === RED ? el.btnLeft : el.btnRight;
+        const pad = side === RED ? el.btnLeft : el.btnRight;
         zone.classList.add('active-flash');
-        btn.classList.add('pressed');
+        pad.classList.add('pressed');
         setTimeout(() => {
           zone.classList.remove('active-flash');
-          btn.classList.remove('pressed');
-        }, 70);
+          pad.classList.remove('pressed');
+        }, 65);
       }
 
       function handleInput(chosenSide) {
         if (state.status !== 'ready' && state.status !== 'playing') return;
 
+        // Ensure mobile audio is unlocked synchronously on gameplay tap
+        unlockMobileAudio();
         flashSide(chosenSide);
 
-        // Start precision timer on very first input
+        const now = performance.now();
         if (state.status === 'ready') {
           state.status = 'playing';
-          state.startTime = performance.now();
-          el.readyHint.classList.add('hidden');
+          state.startTime = now;
           state.rafId = requestAnimationFrame(updateTimerLoop);
         }
 
         const expectedSide = state.blocks[state.index];
 
         if (chosenSide === expectedSide) {
-          // Instant non-blocking advance
           spawnFlyingBlock(expectedSide);
           state.index++;
+          const splitSec = (now - state.startTime) / 1000;
+          state.currentSplits.push(splitSec);
 
           const progressRatio = state.index / TOTAL_BLOCKS;
           playTapSound(expectedSide === BLUE, progressRatio);
@@ -955,12 +1189,11 @@
           el.playerBar.style.width = `${progressRatio * 100}%`;
 
           if (state.index >= TOTAL_BLOCKS) {
-            finishGame(true);
+            finishGame(true, now);
           } else {
             renderQueue(false);
           }
         } else {
-          // Instant Game Over
           playErrorSound();
           triggerHaptic([30, 35, 30]);
           renderQueue(true);
@@ -969,7 +1202,7 @@
           void el.activeFrame.offsetWidth;
           el.activeFrame.classList.add('animate-shake');
 
-          finishGame(false);
+          finishGame(false, now);
         }
       }
 
@@ -979,21 +1212,23 @@
         state.elapsedMs = now - state.startTime;
         const sec = state.elapsedMs / 1000;
 
-        el.hudTimer.innerHTML = `${sec.toFixed(2)}<span class="text-sm font-bold text-[#8E96A4] ml-0.5">초</span>`;
-
+        el.hudTimer.innerHTML = `${sec.toFixed(2)}<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">초</span>`;
         if (sec > 0.05) {
           el.hudBps.textContent = (state.index / sec).toFixed(1);
         }
 
-        // Update Ghost Pace Bar & +/- seconds delta
+        // Split-accurate Personal Best Ghost Pace comparison
         if (state.personalBest && state.personalBest.time > 0) {
-          const pb = state.personalBest.time;
-          const ghostPct = Math.min(100, (sec / pb) * 100);
+          const pb = state.personalBest;
+          const ghostPct = Math.min(100, (sec / pb.time) * 100);
           el.ghostBar.style.width = `${ghostPct}%`;
 
-          const expectedSecAtIndex = pb * (state.index / TOTAL_BLOCKS);
-          const delta = sec - expectedSecAtIndex;
+          let targetSecAtIndex = pb.time * (state.index / TOTAL_BLOCKS);
+          if (Array.isArray(pb.splits) && state.index > 0 && pb.splits[state.index - 1] !== undefined) {
+            targetSecAtIndex = pb.splits[state.index - 1];
+          }
 
+          const delta = sec - targetSecAtIndex;
           if (delta <= -0.01) {
             el.paceDeltaLabel.textContent = `${delta.toFixed(2)}초 빠름`;
             el.paceDeltaLabel.className = 'font-mono-num text-emerald-400';
@@ -1011,35 +1246,41 @@
         state.rafId = requestAnimationFrame(updateTimerLoop);
       }
 
-      function finishGame(isClear) {
+      function finishGame(isClear, endNow) {
         if (state.rafId) {
           cancelAnimationFrame(state.rafId);
           state.rafId = null;
         }
 
-        state.elapsedMs = state.startTime ? (performance.now() - state.startTime) : 0;
+        state.elapsedMs = state.startTime ? (endNow - state.startTime) : 0;
         const finalSec = parseFloat((state.elapsedMs / 1000).toFixed(2));
         const bps = finalSec > 0 ? (state.index / finalSec).toFixed(1) : '0.0';
 
-        el.hudTimer.innerHTML = `${finalSec.toFixed(2)}<span class="text-sm font-bold text-[#8E96A4] ml-0.5">초</span>`;
+        el.hudTimer.innerHTML = `${finalSec.toFixed(2)}<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">초</span>`;
         el.hudBps.textContent = bps;
 
-        const nowDate = new Date();
-        const timeStamp = `${String(nowDate.getHours()).padStart(2, '0')}:${String(nowDate.getMinutes()).padStart(2, '0')}`;
+        let isNewPb = false;
+        if (isClear) {
+          if (!state.personalBest || finalSec < state.personalBest.time) {
+            state.personalBest = {
+              time: finalSec,
+              splits: state.currentSplits.slice(),
+              patternStats: state.patternStats
+            };
+            safeSetLocal(STORAGE_KEYS.PB, state.personalBest);
+            isNewPb = true;
+          }
+        }
 
-        const runObj = {
+        state.lastRun = {
           cleared: isClear,
           time: finalSec,
           progress: state.index,
           bps: parseFloat(bps),
-          patternStats: state.patternStats,
-          timestamp: timeStamp
+          patternStats: state.patternStats
         };
 
-        const isNewPb = recordRun(runObj);
-        state.lastRunSummary = runObj;
-
-        // Populate Pattern Luck Stats
+        // Populate Pattern Luck stats
         el.resLuckBadge.textContent = state.patternStats.label;
         el.resLuckBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold ${state.patternStats.badgeClass}`;
         el.resSwitches.textContent = `${state.patternStats.switches} / 99`;
@@ -1049,6 +1290,11 @@
         el.resProgress.textContent = `${state.index} / ${TOTAL_BLOCKS}`;
         el.resBps.textContent = `${bps}/s`;
 
+        // Reset submission UI state
+        el.submitSuccessBox.classList.add('hidden');
+        el.btnSubmitScore.disabled = false;
+        el.btnSubmitScore.textContent = '리더보드에 기록 남기기';
+
         if (isClear) {
           state.status = 'clear';
           el.activeSlot.innerHTML = '';
@@ -1056,219 +1302,285 @@
           playClearSound();
           triggerHaptic([15, 30, 25]);
 
-          el.resultBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-          el.resultBadge.textContent = isNewPb ? 'NEW PERSONAL BEST!' : '100 BLOCKS CLEAR!';
+          el.resultBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          el.resultBadge.textContent = isNewPb ? 'NEW PERSONAL BEST' : 'CLEAR';
           el.resultTitle.textContent = `${finalSec.toFixed(2)}초 완주!`;
           el.resultSubtitle.textContent = isNewPb
-            ? '최고 기록을 경신했습니다! 4단계 리더보드 순위를 확인하세요.'
-            : '100개 랜덤 블록 분류를 실수 없이 마쳤습니다.';
+            ? '개인 최고 기록을 경신했습니다.'
+            : '100개 블록을 실수 없이 분류했습니다.';
 
-          // Show country rank preview
-          const countryData = buildTierLeaderboard('country');
-          el.resRankBox.classList.remove('hidden');
-          el.resRankCountryLabel.textContent = `현재 ${state.profile.country} 순위`;
-          el.resRankText.textContent = `${countryData.myRank}위`;
-          el.resGapText.textContent = countryData.nextGapText;
+          // Show custom ID leaderboard submission form pre-filled with last used profile
+          el.submitFormSection.classList.remove('hidden');
+          el.submitPlayerId.value = state.profile.playerId || '';
+          el.submitCountry.value = state.profile.country || '대한민국';
+          el.submitRegion.value = state.profile.region || '';
         } else {
           state.status = 'gameover';
 
-          el.resultBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-rose-500/20 text-rose-300 border border-rose-500/30';
-          el.resultBadge.textContent = 'INSTANT GAME OVER';
-          el.resultTitle.textContent = `${state.index} / 100에서 종료`;
-          const expectedName = state.blocks[state.index] === RED ? '빨강(왼쪽)' : '파랑(오른쪽)';
-          el.resultSubtitle.textContent = `${state.index + 1}번째 블록은 ${expectedName}이었습니다.`;
+          el.resultBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/30';
+          el.resultBadge.textContent = 'GAME OVER';
+          el.resultTitle.textContent = 'GAME OVER';
+          el.resultSubtitle.textContent = `${state.index} / 100 완료 · ${state.index + 1}번째 블록에서 실수했습니다.`;
 
-          el.resRankBox.classList.add('hidden');
+          el.submitFormSection.classList.add('hidden');
         }
 
-        // Brief delay on error so player clearly sees the highlighted wrong block & shake
         setTimeout(() => {
           el.resultModal.classList.remove('hidden');
           el.resultModal.classList.add('flex');
-        }, isClear ? 110 : 280);
+        }, isClear ? 110 : 270);
       }
 
       // ==========================================
-      // 7. 4-TIER LEADERBOARD & HISTORY ENGINE
+      // 7. REAL-DATA-ONLY 4-TIER LEADERBOARD ENGINE
       // ==========================================
-      const BENCHMARK_RIVALS = {
-        friends: [
-          { name: '민수_KR', sub: '친구', time: 17.84 },
-          { name: '지혜⚡', sub: '친구', time: 20.12 },
-          { name: '현우99', sub: '친구', time: 22.65 },
-          { name: '서연', sub: '친구', time: 25.38 },
-          { name: '도윤', sub: '친구', time: 28.94 }
-        ],
-        region: [
-          { name: '목동번개손', sub: '', time: 15.26 },
-          { name: '출근길스프린터', sub: '', time: 16.95 },
-          { name: '카페라떼100', sub: '', time: 18.74 },
-          { name: '동네기록깨기', sub: '', time: 21.40 },
-          { name: '주말러너', sub: '', time: 24.88 }
-        ],
-        country: [
-          { name: 'KR_Flash', sub: '', time: 13.18 },
-          { name: '광클마스터', sub: '', time: 14.62 },
-          { name: 'Seouler', sub: '', time: 16.05 },
-          { name: '부산갈매기', sub: '', time: 17.89 },
-          { name: '분당타이핑', sub: '', time: 20.31 },
-          { name: '백블록도전자', sub: '', time: 23.77 }
-        ],
-        global: [
-          { name: 'Taro_JP', sub: '🇯🇵 일본', time: 11.72 },
-          { name: 'KR_Flash', sub: '🇰🇷 대한민국', time: 13.18 },
-          { name: 'SpeedyMax', sub: '🇺🇸 미국', time: 13.94 },
-          { name: 'Lukas_DE', sub: '🇩🇪 독일', time: 15.41 },
-          { name: 'Bence_HU', sub: '🇭🇺 헝가리', time: 16.82 },
-          { name: 'Chloe_UK', sub: '🇬🇧 영국', time: 18.55 },
-          { name: 'Alex_CA', sub: '🇨🇦 캐나다', time: 21.14 }
-        ]
-      };
-
-      function buildTierLeaderboard(tier) {
-        const pbTime = state.personalBest ? state.personalBest.time : null;
-        const flag = COUNTRY_FLAGS[state.profile.country] || '🌐';
-
-        const list = BENCHMARK_RIVALS[tier].map(item => ({
-          ...item,
-          sub: tier === 'region'
-            ? state.profile.region
-            : tier === 'country'
-              ? `${flag} ${state.profile.country}`
-              : item.sub,
-          isMe: false
-        }));
-
-        if (pbTime !== null) {
-          const mySub = tier === 'friends'
-            ? '나'
-            : tier === 'region'
-              ? state.profile.region
-              : `${flag} ${state.profile.country}`;
-
-          list.push({
-            name: state.profile.nickname,
-            sub: mySub,
-            time: pbTime,
-            isMe: true
-          });
-        }
-
-        // Ascending sort: faster time ranks higher
-        list.sort((a, b) => a.time - b.time);
-
-        let myRank = null;
-        let nextGapText = '100블록 완주 시 등록';
-
-        if (pbTime !== null) {
-          const idx = list.findIndex(item => item.isMe);
-          myRank = idx + 1;
-          if (idx === 0) {
-            nextGapText = '현재 1위 달성!';
-          } else {
-            const gap = (pbTime - list[idx - 1].time).toFixed(2);
-            nextGapText = `다음 순위까지 ${gap}초`;
+      function getDeduplicatedRankedList(records) {
+        // Keep each playerId's single best (fastest) record so rankings stay clean
+        const bestByPlayer = new Map();
+        records.forEach((rec) => {
+          const key = rec.playerId.trim().toLowerCase();
+          const existing = bestByPlayer.get(key);
+          if (
+            !existing ||
+            rec.time < existing.time ||
+            (rec.time === existing.time && rec.createdAt < existing.createdAt)
+          ) {
+            bestByPlayer.set(key, rec);
           }
-        }
-
-        return { list, myRank, nextGapText };
-      }
-
-      function renderLeaderboard() {
-        // Update active tab styling
-        el.lbTabs.forEach(btn => {
-          const selected = btn.dataset.tier === state.activeTier;
-          btn.className = selected
-            ? 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-white text-[#121418] shadow-sm'
-            : 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-[#252A34] text-[#8E96A4] hover:text-white';
         });
 
-        el.lbList.innerHTML = '';
+        const sorted = Array.from(bestByPlayer.values());
+        sorted.sort((a, b) => {
+          if (a.time !== b.time) return a.time - b.time;
+          return a.createdAt - b.createdAt;
+        });
+        return sorted;
+      }
 
-        // Recent Run History tab
-        if (state.activeTier === 'history') {
-          el.lbMySummary.classList.add('hidden');
-          if (state.history.length === 0) {
-            el.lbList.innerHTML = `
-              <div class="py-10 text-center text-xs text-[#8E96A4]">
-                아직 플레이 기록이 없습니다. 첫 스프린트에 도전해 보세요!
-              </div>
-            `;
-            return;
+      function getFilteredTierRecords(tier) {
+        const all = state.scores;
+
+        if (tier === 'global') {
+          return getDeduplicatedRankedList(all);
+        }
+
+        if (tier === 'country') {
+          const targetCountry = state.filterCountry || state.profile.country || '대한민국';
+          return getDeduplicatedRankedList(all.filter((r) => r.country === targetCountry));
+        }
+
+        if (tier === 'region') {
+          const targetRegion = (state.filterRegion || '').trim().toLowerCase();
+          const filtered = targetRegion
+            ? all.filter((r) => (r.region || '').trim().toLowerCase().includes(targetRegion))
+            : all;
+          return getDeduplicatedRankedList(filtered);
+        }
+
+        if (tier === 'friends') {
+          const allowed = new Set(state.friends.map((f) => f.trim().toLowerCase()));
+          if (state.profile.playerId) {
+            allowed.add(state.profile.playerId.trim().toLowerCase());
           }
+          if (allowed.size === 0) return [];
+          return getDeduplicatedRankedList(
+            all.filter((r) => allowed.has(r.playerId.trim().toLowerCase()))
+          );
+        }
 
-          state.history.forEach((run, i) => {
-            const row = document.createElement('div');
-            row.className = 'flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#121418] border border-white/10';
-            const statusPill = run.cleared
-              ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">CLEAR</span>'
-              : `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[10px] font-extrabold">${run.progress}/100</span>`;
+        return [];
+      }
 
-            row.innerHTML = `
-              <div>
-                <div class="flex items-center gap-2">
-                  ${statusPill}
-                  <span class="text-xs font-bold text-slate-200">${escapeHtml(run.patternStats.label)}</span>
-                </div>
-                <div class="text-[11px] text-[#8E96A4] mt-1 font-mono-num">
-                  전환 ${run.patternStats.switches}회 · 연속 ${run.patternStats.maxStreak}개 · ${run.timestamp}
-                </div>
-              </div>
-              <div class="text-right">
-                <div class="font-mono-num text-sm font-black ${run.cleared ? 'text-white' : 'text-slate-400'}">${run.time.toFixed(2)}초</div>
-                <div class="font-mono-num text-[11px] text-[#8E96A4]">${run.bps.toFixed(1)}/s</div>
-              </div>
-            `;
-            el.lbList.appendChild(row);
+      function findMyRankInList(list, targetPlayerId) {
+        const key = (targetPlayerId || '').trim().toLowerCase();
+        if (!key) return { rank: null, nextGap: null };
+        const idx = list.findIndex((r) => r.playerId.trim().toLowerCase() === key);
+        if (idx === -1) return { rank: null, nextGap: null };
+
+        let nextGap = '현재 1위';
+        if (idx > 0) {
+          const diff = (list[idx].time - list[idx - 1].time).toFixed(2);
+          nextGap = `다음 순위까지 ${diff}초`;
+        }
+        return { rank: idx + 1, nextGap };
+      }
+
+      function renderFilterBar() {
+        el.lbFilterBar.innerHTML = '';
+
+        if (state.activeTier === 'global') {
+          el.lbFilterBar.classList.add('hidden');
+          return;
+        }
+
+        el.lbFilterBar.classList.remove('hidden');
+
+        if (state.activeTier === 'country') {
+          const options = Object.keys(COUNTRY_FLAGS).map((c) => {
+            const selected = c === state.filterCountry ? 'selected' : '';
+            return `<option value="${c}" ${selected}>${COUNTRY_FLAGS[c]} ${c}</option>`;
+          }).join('');
+
+          el.lbFilterBar.innerHTML = `
+            <div class="flex items-center justify-between gap-2 bg-[#111317] rounded-xl px-3 py-2 border border-white/10">
+              <span class="text-[11px] font-bold text-[#8B93A1]">국가 선택</span>
+              <select id="lbCountrySelect" class="bg-[#1A1D24] text-white text-xs font-bold px-2.5 py-1 rounded-lg border border-white/15 focus:outline-none">
+                ${options}
+              </select>
+            </div>
+          `;
+
+          document.getElementById('lbCountrySelect').addEventListener('change', (e) => {
+            state.filterCountry = e.target.value;
+            renderLeaderboard();
           });
           return;
         }
 
-        // 4-Tier Leaderboard tabs
-        el.lbMySummary.classList.remove('hidden');
-        const { list, myRank, nextGapText } = buildTierLeaderboard(state.activeTier);
+        if (state.activeTier === 'region') {
+          el.lbFilterBar.innerHTML = `
+            <div class="flex items-center gap-2 bg-[#111317] rounded-xl px-3 py-2 border border-white/10">
+              <span class="text-[11px] font-bold text-[#8B93A1] shrink-0">지역 필터</span>
+              <input id="lbRegionInput" type="text" value="${escapeHtml(state.filterRegion)}" placeholder="전체 지역 (예: 서울, 부다페스트)"
+                class="flex-1 bg-[#1A1D24] text-white text-xs font-bold px-2.5 py-1 rounded-lg border border-white/15 placeholder-slate-500 focus:outline-none" />
+            </div>
+          `;
 
-        el.lbMyRank.textContent = myRank ? `${myRank}위` : '기록 없음';
-        el.lbNextGap.textContent = nextGapText;
+          document.getElementById('lbRegionInput').addEventListener('input', (e) => {
+            state.filterRegion = e.target.value;
+            renderLeaderboardListOnly();
+          });
+          return;
+        }
 
-        if (state.personalBest) {
-          el.btnLbCopyShare.classList.remove('hidden');
-        } else {
-          el.btnLbCopyShare.classList.add('hidden');
+        if (state.activeTier === 'friends') {
+          const chipsHtml = state.friends.map((fid) => `
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#232833] text-xs font-bold text-slate-200 border border-white/10">
+              <span>${escapeHtml(fid)}</span>
+              <button type="button" data-remove-friend="${escapeHtml(fid)}" class="text-slate-400 hover:text-rose-400 ml-0.5 font-black">×</button>
+            </span>
+          `).join('');
+
+          el.lbFilterBar.innerHTML = `
+            <div class="bg-[#111317] rounded-xl p-2.5 border border-white/10 space-y-2">
+              <div class="flex gap-1.5">
+                <input id="lbFriendInput" type="text" maxlength="16" placeholder="친구 아이디 입력 후 추가"
+                  class="flex-1 bg-[#1A1D24] text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-white/15 placeholder-slate-500 focus:outline-none" />
+                <button id="btnAddFriend" type="button"
+                  class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-200 text-[#111317] text-xs font-extrabold transition-colors">
+                  추가
+                </button>
+              </div>
+              ${state.friends.length > 0 ? `<div class="flex flex-wrap gap-1.5">${chipsHtml}</div>` : '<div class="text-[11px] text-[#8B93A1]">친구의 아이디를 추가하면 나와 친구들의 실제 기록만 모아 비교합니다.</div>'}
+            </div>
+          `;
+
+          const addFriendAction = () => {
+            const inp = document.getElementById('lbFriendInput');
+            const val = inp.value.trim().slice(0, 16);
+            if (!val) return;
+            const exists = state.friends.some((f) => f.toLowerCase() === val.toLowerCase());
+            if (exists) {
+              showToast('이미 추가된 친구 아이디입니다.');
+              return;
+            }
+            state.friends.push(val);
+            safeSetLocal(STORAGE_KEYS.FRIENDS, state.friends);
+            renderLeaderboard();
+          };
+
+          document.getElementById('btnAddFriend').addEventListener('click', addFriendAction);
+          document.getElementById('lbFriendInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              addFriendAction();
+            }
+          });
+
+          el.lbFilterBar.querySelectorAll('[data-remove-friend]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.getAttribute('data-remove-friend');
+              state.friends = state.friends.filter((f) => f !== target);
+              safeSetLocal(STORAGE_KEYS.FRIENDS, state.friends);
+              renderLeaderboard();
+            });
+          });
+        }
+      }
+
+      function renderLeaderboardListOnly() {
+        const list = getFilteredTierRecords(state.activeTier);
+        const myKey = (state.profile.playerId || '').trim().toLowerCase();
+        const myInfo = findMyRankInList(list, state.profile.playerId);
+
+        el.lbMyRank.textContent = myInfo.rank ? `${myInfo.rank}위` : '미등록';
+        el.lbNextGap.textContent = myInfo.rank ? myInfo.nextGap : '100블록 완주 후 등록';
+
+        el.lbList.innerHTML = '';
+
+        if (list.length === 0) {
+          const emptyMsg = state.activeTier === 'friends'
+            ? '등록된 친구 기록이 없습니다. 친구 아이디를 추가하거나 100개를 완주해 첫 기록을 남겨보세요!'
+            : '아직 등록된 기록이 없습니다. 100개를 완주해 첫 기록을 남겨보세요!';
+
+          el.lbList.innerHTML = `
+            <div class="py-10 px-4 text-center rounded-2xl bg-[#111317] border border-white/5">
+              <div class="text-xs font-semibold text-[#8B93A1] leading-relaxed">${emptyMsg}</div>
+            </div>
+          `;
+          return;
         }
 
         list.forEach((entry, i) => {
           const rank = i + 1;
+          const isMe = myKey && entry.playerId.trim().toLowerCase() === myKey;
+          const flag = COUNTRY_FLAGS[entry.country] || '🌐';
+          const regionText = entry.region && entry.region !== '미지정' ? ` · ${entry.region}` : '';
+
           const row = document.createElement('div');
-          row.className = entry.isMe
-            ? 'flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#3A7BF7]/15 border border-[#3A7BF7] shadow-sm'
-            : 'flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#121418] border border-white/5';
+          row.className = isMe
+            ? 'flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#3676F5]/15 border border-[#3676F5]'
+            : 'flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#111317] border border-white/5';
 
           const rankBadge = rank === 1
-            ? 'bg-amber-400 text-[#121418]'
+            ? 'bg-amber-400 text-[#111317]'
             : rank === 2
-              ? 'bg-slate-300 text-[#121418]'
+              ? 'bg-slate-300 text-[#111317]'
               : rank === 3
                 ? 'bg-amber-700 text-white'
-                : 'bg-[#252A34] text-[#8E96A4]';
+                : 'bg-[#232833] text-[#8B93A1]';
 
           row.innerHTML = `
-            <div class="flex items-center gap-3">
-              <span class="w-6 h-6 rounded-lg ${rankBadge} font-mono-num text-xs font-black flex items-center justify-center">${rank}</span>
-              <div>
-                <div class="text-sm font-extrabold text-white flex items-center gap-1.5">
-                  <span>${escapeHtml(entry.name)}</span>
-                  ${entry.isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#3A7BF7] text-white font-bold">ME</span>' : ''}
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-6 h-6 shrink-0 rounded-lg ${rankBadge} font-mono-num text-xs font-black flex items-center justify-center">${rank}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-white flex items-center gap-1.5 truncate">
+                  <span class="truncate">${escapeHtml(entry.playerId)}</span>
+                  ${isMe ? '<span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-[#3676F5] text-white font-bold">ME</span>' : ''}
                 </div>
-                <div class="text-[11px] font-medium text-[#8E96A4]">${escapeHtml(entry.sub)}</div>
+                <div class="text-[11px] font-medium text-[#8B93A1] truncate">
+                  ${flag} ${escapeHtml(entry.country)}${escapeHtml(regionText)}
+                </div>
               </div>
             </div>
-            <div class="font-mono-num text-sm sm:text-base font-black ${entry.isMe ? 'text-[#6BA0FF]' : 'text-slate-200'}">
+            <div class="font-mono-num text-sm sm:text-base font-black shrink-0 ml-2 ${isMe ? 'text-[#6FA1FF]' : 'text-slate-100'}">
               ${entry.time.toFixed(2)}초
             </div>
           `;
           el.lbList.appendChild(row);
         });
+      }
+
+      function renderLeaderboard() {
+        el.lbTabs.forEach((btn) => {
+          const selected = btn.dataset.tier === state.activeTier;
+          btn.className = selected
+            ? 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-white text-[#111317] shadow-sm'
+            : 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-[#232833] text-[#8B93A1] hover:text-white';
+        });
+
+        renderFilterBar();
+        renderLeaderboardListOnly();
       }
 
       function escapeHtml(str) {
@@ -1294,29 +1606,19 @@
         }, 2100);
       }
 
-      function copyShareSummary(usePersonalBest) {
-        let summaryText = '';
-
-        if (usePersonalBest && state.personalBest) {
-          const countryRank = buildTierLeaderboard('country').myRank;
-          const ps = state.personalBest.patternStats;
-          summaryText = `[SPLIT 100] 🟥🟦 100 블록 스프린트\n최고 기록: ${state.personalBest.time.toFixed(2)}초 (${state.profile.country} ${countryRank}위)\n패턴: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)\n내 기록 깰 수 있어?`;
-        } else if (state.lastRunSummary) {
-          const run = state.lastRunSummary;
-          const ps = run.patternStats;
-          if (run.cleared) {
-            const countryRank = buildTierLeaderboard('country').myRank;
-            summaryText = `[SPLIT 100] 🟥🟦 100 블록 스프린트 완주!\n기록: ${run.time.toFixed(2)}초 (${state.profile.country} ${countryRank}위)\n패턴: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)\n내 기록 깰 수 있어?`;
-          } else {
-            summaryText = `[SPLIT 100] 🟥🟦 100 블록 스프린트 도전\n진행: ${run.progress}/100 (${run.time.toFixed(2)}초 탈락)\n패턴: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)`;
-          }
-        } else {
+      function copyShareSummary() {
+        if (!state.lastRun) {
           showToast('복사할 기록이 없습니다.');
           return;
         }
+        const run = state.lastRun;
+        const ps = run.patternStats;
+        const text = run.cleared
+          ? `[SPLIT 100] 🟥🟦 100 블록 완주!\n기록: ${run.time.toFixed(2)}초 (${run.bps.toFixed(1)}/s)\n이번 판 패턴 운: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)`
+          : `[SPLIT 100] 🟥🟦 ${run.progress}/100 (${run.time.toFixed(2)}초)\n이번 판 패턴 운: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)`;
 
         const textarea = document.createElement('textarea');
-        textarea.value = summaryText;
+        textarea.value = text;
         textarea.style.position = 'fixed';
         textarea.style.opacity = '0';
         document.body.appendChild(textarea);
@@ -1324,7 +1626,7 @@
 
         try {
           document.execCommand('copy');
-          showToast('기록이 클립보드에 복사되었습니다!');
+          showToast('기록이 클립보드에 복사되었습니다.');
         } catch (e) {
           showToast('복사에 실패했습니다.');
         }
@@ -1355,7 +1657,7 @@
         el.leaderboardModal.classList.remove('flex');
       }
 
-      // Zero-latency pointerdown events (prevent double-trigger via stopPropagation on buttons)
+      // Zero-latency pointerdown controls
       el.zoneLeft.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         handleInput(RED);
@@ -1378,13 +1680,12 @@
         handleInput(BLUE);
       });
 
-      // Keyboard controls (Left/A = Red, Right/D = Blue, Space/Enter = Instant Restart)
+      // Keyboard controls (ignored while typing in any input/select)
       window.addEventListener('keydown', (e) => {
         if (e.repeat) return;
 
-        // Ignore shortcuts while typing in inputs
         const activeTag = document.activeElement ? document.activeElement.tagName : '';
-        if (activeTag === 'INPUT' || activeTag === 'SELECT') return;
+        if (activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA') return;
 
         if (!el.leaderboardModal.classList.contains('hidden')) {
           if (e.key === 'Escape') closeLeaderboard();
@@ -1407,27 +1708,81 @@
         }
       });
 
-      // Header & Modal Controls
+      // Custom ID Score Submission (Clear modal)
+      el.btnSubmitScore.addEventListener('click', async () => {
+        if (state.submittedCurrentRun || !state.lastRun || !state.lastRun.cleared) return;
+
+        const rawId = el.submitPlayerId.value.trim();
+        if (!rawId) {
+          showToast('등록할 아이디를 입력해 주세요.');
+          el.submitPlayerId.focus();
+          return;
+        }
+
+        const country = el.submitCountry.value || '대한민국';
+        const region = el.submitRegion.value.trim() || '미지정';
+
+        el.btnSubmitScore.disabled = true;
+        el.btnSubmitScore.textContent = '등록 중...';
+
+        try {
+          await submitRealScore(rawId, country, region, state.lastRun);
+          state.submittedCurrentRun = true;
+
+          // Compute live rank immediately (if Firestore snapshot hasn't echoed back yet, include current run locally for display)
+          const previewPool = state.scores.some(
+            (s) => s.playerId.toLowerCase() === rawId.toLowerCase() && s.time === state.lastRun.time
+          )
+            ? state.scores
+            : [
+                ...state.scores,
+                {
+                  playerId: rawId,
+                  country,
+                  region,
+                  time: state.lastRun.time,
+                  createdAt: Date.now()
+                }
+              ];
+
+          const globalList = getDeduplicatedRankedList(previewPool);
+          const countryList = getDeduplicatedRankedList(previewPool.filter((r) => r.country === country));
+          const globalRank = findMyRankInList(globalList, rawId).rank;
+          const countryRank = findMyRankInList(countryList, rawId).rank;
+
+          el.submitFormSection.classList.add('hidden');
+          el.submitSuccessBox.classList.remove('hidden');
+          el.submitSuccessRank.textContent = `${rawId} · 글로벌 ${globalRank}위 / ${country} ${countryRank}위`;
+          showToast('리더보드에 기록이 등록되었습니다!');
+        } catch (err) {
+          console.error('Score submit error:', err);
+          el.btnSubmitScore.disabled = false;
+          el.btnSubmitScore.textContent = '리더보드에 기록 남기기';
+          showToast('등록 중 오류가 발생했습니다. 다시 시도해 주세요.');
+        }
+      });
+
+      // Header & Modal Buttons
       el.btnQuickReset.addEventListener('click', initRound);
 
       el.btnToggleSound.addEventListener('click', () => {
+        unlockMobileAudio();
         state.soundEnabled = !state.soundEnabled;
         try {
           localStorage.setItem(STORAGE_KEYS.SOUND, String(state.soundEnabled));
         } catch (e) {}
         updateSoundUI();
+        if (state.soundEnabled) playTapSound(true, 0.3);
       });
 
       el.btnRestart.addEventListener('click', initRound);
-      el.btnShareCopy.addEventListener('click', () => copyShareSummary(false));
-      el.btnLbCopyShare.addEventListener('click', () => copyShareSummary(true));
+      el.btnShareCopy.addEventListener('click', copyShareSummary);
       el.btnResultOpenRank.addEventListener('click', openLeaderboard);
-      el.btnResultToLeaderboard.addEventListener('click', openLeaderboard);
+      el.btnSuccessOpenLb.addEventListener('click', openLeaderboard);
       el.btnOpenLeaderboard.addEventListener('click', openLeaderboard);
       el.btnCloseLeaderboard.addEventListener('click', closeLeaderboard);
-      el.btnSaveProfile.addEventListener('click', saveProfile);
 
-      el.lbTabs.forEach(tab => {
+      el.lbTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           state.activeTier = tab.dataset.tier;
           renderLeaderboard();
@@ -1439,8 +1794,9 @@
       });
 
       // Boot sequence
-      loadStorage();
+      loadLocalPreferences();
       initRound();
+      initFirebaseBackend();
     })();
   </script>
 </body>
