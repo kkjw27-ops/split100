@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0e0f12" />
+  <meta name="theme-color" content="#111214" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SPLIT 100</title>
+  <title>SPLIT</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,15 +18,15 @@
 
   <style>
     :root {
-      --bg-main: #0e0f12;
-      --bg-surface: #16181d;
-      --bg-elevated: #1e2128;
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --bg-main: #111214;
+      --bg-surface: #191B1F;
+      --bg-elevated: #22252B;
+      --border-subtle: #262930;
       --text-primary: #F3F4F6;
       --text-muted: #8B93A1;
-      --red-block: #E04646;
+      --red-block: #E04F4F;
       --red-shadow: #9A2525;
-      --blue-block: #3676F5;
+      --blue-block: #3B82F6;
       --blue-shadow: #1D4DB0;
     }
 
@@ -57,11 +57,11 @@
     }
 
     .safe-top {
-      padding-top: max(0.65rem, env(safe-area-inset-top));
+      padding-top: max(0.6rem, env(safe-area-inset-top));
     }
 
     .safe-bottom {
-      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      padding-bottom: max(0.9rem, env(safe-area-inset-bottom));
     }
 
     .font-mono-num {
@@ -72,12 +72,12 @@
     /* Matte minimalist solid Red & Blue blocks (NO arrows, NO text, NO icons) */
     .block-red {
       background-color: var(--red-block);
-      box-shadow: 0 5px 0 var(--red-shadow), 0 10px 22px rgba(224, 70, 70, 0.16);
+      box-shadow: 0 5px 0 var(--red-shadow), 0 10px 22px rgba(224, 79, 79, 0.14);
     }
 
     .block-blue {
       background-color: var(--blue-block);
-      box-shadow: 0 5px 0 var(--blue-shadow), 0 10px 22px rgba(54, 118, 245, 0.16);
+      box-shadow: 0 5px 0 var(--blue-shadow), 0 10px 22px rgba(59, 130, 246, 0.14);
     }
 
     .block-error {
@@ -88,6 +88,7 @@
     /* Minimal frame highlighting active bottom target block */
     .target-frame {
       position: relative;
+      z-index: 20;
       padding: 7px;
       border-radius: 22px;
       background: rgba(255, 255, 255, 0.03);
@@ -95,35 +96,35 @@
       box-shadow: 0 0 32px rgba(0, 0, 0, 0.55);
     }
 
-    /* Non-blocking flying animation for cleared blocks */
+    /* Lightweight, unobstructed directional slide-out ghost/afterimage */
     @keyframes flyLeft {
       0% {
-        transform: translate(-50%, 0) scale(1) rotate(0deg);
-        opacity: 1;
+        transform: translate(-50%, 0) scale(0.98);
+        opacity: 0.72;
       }
       100% {
-        transform: translate(calc(-50% - 210px), -18px) scale(0.72) rotate(-13deg);
+        transform: translate(calc(-50% - 175px), 0) scale(0.84);
         opacity: 0;
       }
     }
 
     @keyframes flyRight {
       0% {
-        transform: translate(-50%, 0) scale(1) rotate(0deg);
-        opacity: 1;
+        transform: translate(-50%, 0) scale(0.98);
+        opacity: 0.72;
       }
       100% {
-        transform: translate(calc(-50% + 210px), -18px) scale(0.72) rotate(13deg);
+        transform: translate(calc(-50% + 175px), 0) scale(0.84);
         opacity: 0;
       }
     }
 
     .fly-left {
-      animation: flyLeft 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: flyLeft 0.13s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .fly-right {
-      animation: flyRight 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: flyRight 0.13s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Instant mistake shake */
@@ -139,18 +140,7 @@
       animation: errorShake 0.24s ease-in-out;
     }
 
-    /* Side touch zone visual feedback */
-    .side-zone {
-      transition: background-color 0.07s ease-out;
-    }
-    .side-zone-left.active-flash {
-      background-color: rgba(224, 70, 70, 0.11);
-    }
-    .side-zone-right.active-flash {
-      background-color: rgba(54, 118, 245, 0.11);
-    }
-
-    /* Bottom tactile control pads */
+    /* Bottom tactile control pads (NO screen-wide flash) */
     .pad-red {
       background-color: var(--red-block);
       box-shadow: 0 4px 0 var(--red-shadow);
@@ -159,7 +149,7 @@
     .pad-red:active, .pad-red.pressed {
       transform: translateY(3px);
       box-shadow: 0 1px 0 var(--red-shadow);
-      filter: brightness(1.08);
+      filter: brightness(1.06);
     }
 
     .pad-blue {
@@ -170,7 +160,7 @@
     .pad-blue:active, .pad-blue.pressed {
       transform: translateY(3px);
       box-shadow: 0 1px 0 var(--blue-shadow);
-      filter: brightness(1.08);
+      filter: brightness(1.06);
     }
 
     /* ==================== ANIMAL RANK METALLIC & JEWEL BORDERS ==================== */
@@ -251,7 +241,7 @@
       box-shadow: 0 0 18px rgba(244, 63, 94, 0.44), inset 0 1px 1.5px rgba(255, 228, 230, 0.75);
     }
 
-    /* 1. Cheetah — Diamond (Prismatic iridescent border + shimmer sweep + sparkling aura) */
+    /* 1. Cheetah — Diamond */
     @keyframes diamondPulse {
       0%, 100% {
         box-shadow:
@@ -331,36 +321,42 @@
     src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA"></audio>
 
   <!-- ==================== TOP HUD BAR ==================== -->
-  <header class="relative z-30 w-full bg-[#16181d]/95 backdrop-blur-md border-b border-white/[0.08] px-4 pb-2.5 sm:px-6 safe-top">
+  <header class="relative z-30 w-full bg-[#191B1F]/95 backdrop-blur-md border-b border-[#262930] px-3.5 pb-2.5 sm:px-6 safe-top">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-      <!-- Brand -->
-      <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1">
-          <span class="w-2.5 h-2.5 rounded-[3px] bg-[#E04646] inline-block"></span>
-          <span class="w-2.5 h-2.5 rounded-[3px] bg-[#3676F5] inline-block"></span>
+      <!-- Brand + Mode Badge -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-[3px] bg-[#E04F4F] inline-block"></span>
+          <span class="w-2.5 h-2.5 rounded-[3px] bg-[#3B82F6] inline-block"></span>
         </div>
-        <h1 class="font-black text-base sm:text-lg tracking-tight text-white">SPLIT 100</h1>
+        <h1 class="font-black text-base sm:text-lg tracking-tight text-white">SPLIT</h1>
       </div>
 
-      <!-- Actions: Reset, Leaderboard, Sound Toggle -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="btnQuickReset" type="button" title="새도전"
-          class="p-2 rounded-xl bg-[#1e2128] hover:bg-[#272b34] text-slate-300 border border-white/[0.08] transition-colors">
+      <!-- Actions: KO|EN Toggle, Reset, Leaderboard, Sound -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Language Switcher (KO | EN) -->
+        <div class="inline-flex items-center p-0.5 rounded-xl bg-[#111214] border border-[#262930]" role="group" aria-label="Language">
+          <button id="btnLangKo" type="button" class="px-2 py-1 rounded-[9px] text-[11px] font-extrabold transition-all">KO</button>
+          <button id="btnLangEn" type="button" class="px-2 py-1 rounded-[9px] text-[11px] font-extrabold transition-all">EN</button>
+        </div>
+
+        <button id="btnQuickReset" type="button"
+          class="p-2 rounded-xl bg-[#22252B] hover:bg-[#2B2F37] text-slate-300 border border-[#262930] transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
         </button>
 
         <button id="btnOpenLeaderboard" type="button"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-[#0e0f12] hover:bg-slate-200 text-xs font-extrabold transition-colors shadow-sm">
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white text-[#111214] hover:bg-slate-200 text-xs font-extrabold transition-colors shadow-sm">
           <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
           </svg>
-          <span>랭킹</span>
+          <span id="txtHeaderRank">랭킹</span>
         </button>
 
-        <button id="btnToggleSound" type="button" title="사운드 켜기/끄기"
-          class="p-2 rounded-xl bg-[#1e2128] hover:bg-[#272b34] text-slate-200 border border-white/[0.08] transition-colors">
+        <button id="btnToggleSound" type="button"
+          class="p-2 rounded-xl bg-[#22252B] hover:bg-[#2B2F37] text-slate-200 border border-[#262930] transition-colors">
           <svg id="iconSoundOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
           </svg>
@@ -372,27 +368,34 @@
       </div>
     </div>
 
+    <!-- 3 Block-Count Mode Selector (30 / 50 / 100) -->
+    <div id="modeSelectorRow" class="max-w-xs mx-auto mt-2.5 grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#111214] border border-[#262930]">
+      <button type="button" data-mode="30" class="mode-btn py-1.5 rounded-xl text-xs font-extrabold transition-all">30개</button>
+      <button type="button" data-mode="50" class="mode-btn py-1.5 rounded-xl text-xs font-extrabold transition-all">50개</button>
+      <button type="button" data-mode="100" class="mode-btn py-1.5 rounded-xl text-xs font-extrabold transition-all">100개</button>
+    </div>
+
     <!-- Live Telemetry: Remaining / Timer / Speed -->
-    <div class="max-w-3xl mx-auto mt-2.5 pt-2 border-t border-white/[0.08] grid grid-cols-3 items-center text-center">
+    <div class="max-w-3xl mx-auto mt-2 pt-2 border-t border-[#262930] grid grid-cols-3 items-center text-center">
       <div>
-        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8B93A1]">남은 블록</div>
+        <div id="lblHudRemaining" class="text-[10px] font-bold uppercase tracking-wider text-[#8B93A1]">남은 블록</div>
         <div id="hudRemaining" class="font-mono-num text-xl sm:text-2xl font-extrabold text-white mt-0.5">100</div>
       </div>
       <div>
-        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8B93A1]">기록</div>
+        <div id="lblHudTimer" class="text-[10px] font-bold uppercase tracking-wider text-[#8B93A1]">기록</div>
         <div id="hudTimer" class="font-mono-num text-2xl sm:text-3xl font-extrabold text-white mt-0.5">0.00<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">초</span></div>
       </div>
       <div>
-        <div class="text-[10px] font-bold uppercase tracking-wider text-[#8B93A1]">속도</div>
+        <div id="lblHudSpeed" class="text-[10px] font-bold uppercase tracking-wider text-[#8B93A1]">속도</div>
         <div id="hudBps" class="font-mono-num text-xl sm:text-2xl font-extrabold text-slate-300 mt-0.5">0.0</div>
       </div>
     </div>
 
-    <!-- Real-Time Ghost Pace Bar (Personal Best Comparison) -->
+    <!-- Real-Time Ghost Pace Bar (Per-Mode Personal Best Comparison) -->
     <div id="paceContainer" class="max-w-xl mx-auto mt-2 hidden">
       <div class="flex justify-between items-center text-[11px] font-bold mb-1">
-        <span id="pacePbLabel" class="font-mono-num text-[#8B93A1]">최고 기록 --.--초</span>
-        <span id="paceDeltaLabel" class="font-mono-num text-slate-300">0.00초</span>
+        <span id="pacePbLabel" class="font-mono-num text-[#8B93A1]"></span>
+        <span id="paceDeltaLabel" class="font-mono-num text-slate-300"></span>
       </div>
       <div class="relative w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
         <div id="ghostBar" class="absolute top-0 left-0 h-full bg-white/25 transition-none" style="width: 0%;"></div>
@@ -404,17 +407,17 @@
   <!-- ==================== MAIN PLAYFIELD ==================== -->
   <main id="playfield" class="relative flex-1 w-full flex flex-col justify-between overflow-hidden">
 
-    <!-- Full-Height Zero-Latency Left / Right Touch Zones -->
-    <div id="zoneLeft" class="side-zone side-zone-left absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer"></div>
-    <div id="zoneRight" class="side-zone side-zone-right absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer"></div>
+    <!-- Full-Height Zero-Latency Left / Right Touch Zones (NO screen-wide color flash) -->
+    <div id="zoneLeft" class="absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer"></div>
+    <div id="zoneRight" class="absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer"></div>
 
     <!-- Center Vertical Block Queue (Minimalist Solid Blocks ONLY) -->
     <div id="queueWrapper" class="relative z-20 pointer-events-none flex-1 flex flex-col items-center justify-end pb-5 sm:pb-7">
-      <!-- Non-blocking Flying Clones Layer -->
-      <div id="flyingLayer" class="absolute inset-x-0 bottom-5 sm:bottom-7 h-24 pointer-events-none overflow-visible"></div>
+      <!-- Non-blocking Flying Afterimage Layer (behind active target block) -->
+      <div id="flyingLayer" class="absolute inset-x-0 bottom-5 sm:bottom-7 h-24 z-10 pointer-events-none overflow-visible"></div>
 
       <!-- Upcoming 6 Solid Blocks -->
-      <div id="upcomingStack" class="flex flex-col items-center justify-end gap-1.5 sm:gap-2 mb-2.5 w-full max-w-[220px]"></div>
+      <div id="upcomingStack" class="relative z-20 flex flex-col items-center justify-end gap-1.5 sm:gap-2 mb-2.5 w-full max-w-[220px]"></div>
 
       <!-- Active Bottom Target Block -->
       <div id="activeFrame" class="target-frame flex items-center justify-center">
@@ -424,11 +427,11 @@
 
     <!-- Tactile Bottom Left (Red) / Right (Blue) Pads -->
     <div class="relative z-20 w-full max-w-2xl mx-auto px-4 safe-bottom grid grid-cols-2 gap-3 sm:gap-5 pointer-events-none">
-      <button id="btnLeft" type="button" aria-label="왼쪽 빨강"
+      <button id="btnLeft" type="button" aria-label="Left Red"
         class="pointer-events-auto pad-red rounded-2xl h-16 sm:h-[70px] flex items-center justify-center">
         <span class="text-white/95 font-black text-sm sm:text-base tracking-widest">RED</span>
       </button>
-      <button id="btnRight" type="button" aria-label="오른쪽 파랑"
+      <button id="btnRight" type="button" aria-label="Right Blue"
         class="pointer-events-auto pad-blue rounded-2xl h-16 sm:h-[70px] flex items-center justify-center">
         <span class="text-white/95 font-black text-sm sm:text-base tracking-widest">BLUE</span>
       </button>
@@ -437,10 +440,10 @@
 
   <!-- ==================== RESULT MODAL (CLEAR / GAME OVER) ==================== -->
   <div id="resultModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3.5 sm:p-4 overflow-y-auto">
-    <div class="w-full max-w-md bg-[#16181d] rounded-3xl shadow-2xl border border-white/[0.08] overflow-hidden my-auto">
+    <div class="w-full max-w-md bg-[#191B1F] rounded-3xl shadow-2xl border border-[#262930] overflow-hidden my-auto">
 
       <!-- Result Header -->
-      <div class="px-5 pt-5 pb-4 text-center border-b border-white/[0.08]">
+      <div class="px-5 pt-5 pb-4 text-center border-b border-[#262930]">
         <!-- Earned Animal Rank Showcase (Visible on CLEAR) -->
         <div id="resultRankShowcase" class="hidden flex-col items-center mb-2">
           <div id="resultAnimalBadge" class="mb-2.5"></div>
@@ -452,100 +455,77 @@
 
         <h2 id="resultTitle" class="text-2xl sm:text-3xl font-black text-white tracking-tight"></h2>
         <p id="resultSubtitle" class="text-xs sm:text-sm font-medium text-[#8B93A1] mt-1"></p>
-        <p id="resultNextTierHint" class="hidden text-xs font-bold mt-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.07] inline-block"></p>
+        <p id="resultNextTierHint" class="hidden text-xs font-bold mt-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] inline-block"></p>
       </div>
 
       <!-- Result Body -->
       <div class="p-4 sm:p-5 space-y-3">
         <!-- Core Telemetry Stats -->
         <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-[#0e0f12] rounded-2xl p-2.5 border border-white/[0.07]">
-            <div class="text-[11px] font-bold text-[#8B93A1]">기록</div>
+          <div class="bg-[#111214] rounded-2xl p-2.5 border border-[#262930]">
+            <div id="lblResTime" class="text-[11px] font-bold text-[#8B93A1]">기록</div>
             <div id="resTime" class="font-mono-num text-base sm:text-lg font-black text-white mt-0.5">0.00초</div>
           </div>
-          <div class="bg-[#0e0f12] rounded-2xl p-2.5 border border-white/[0.07]">
-            <div class="text-[11px] font-bold text-[#8B93A1]">진행도</div>
+          <div class="bg-[#111214] rounded-2xl p-2.5 border border-[#262930]">
+            <div id="lblResProgress" class="text-[11px] font-bold text-[#8B93A1]">진행도</div>
             <div id="resProgress" class="font-mono-num text-base sm:text-lg font-black text-white mt-0.5">0/100</div>
           </div>
-          <div class="bg-[#0e0f12] rounded-2xl p-2.5 border border-white/[0.07]">
-            <div class="text-[11px] font-bold text-[#8B93A1]">속도</div>
+          <div class="bg-[#111214] rounded-2xl p-2.5 border border-[#262930]">
+            <div id="lblResSpeed" class="text-[11px] font-bold text-[#8B93A1]">속도</div>
             <div id="resBps" class="font-mono-num text-base sm:text-lg font-black text-white mt-0.5">0.0/s</div>
           </div>
         </div>
 
-        <!-- Pattern Luck Card (Strictly titled "이번 판 패턴 운") -->
-        <div class="bg-[#0e0f12] rounded-2xl p-3.5 border border-white/[0.07]">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-extrabold text-slate-200">이번 판 패턴 운</span>
-            <span id="resLuckBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold">균형 패턴</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="bg-[#16181d] rounded-xl px-3 py-2 flex items-center justify-between border border-white/[0.05]">
-              <span class="text-[#8B93A1] font-medium">색 전환</span>
-              <span id="resSwitches" class="font-mono-num font-extrabold text-white">0 / 99</span>
-            </div>
-            <div class="bg-[#16181d] rounded-xl px-3 py-2 flex items-center justify-between border border-white/[0.05]">
-              <span class="text-[#8B93A1] font-medium">최대 연속</span>
-              <span id="resMaxStreak" class="font-mono-num font-extrabold text-white">0개</span>
-            </div>
-          </div>
+        <!-- Simplified Pattern Luck Card (ONLY Title + Luck Badge, NO switches / NO max streak) -->
+        <div class="bg-[#111214] rounded-2xl px-4 py-3 border border-[#262930] flex items-center justify-between gap-2">
+          <span id="lblPatternLuck" class="text-xs font-extrabold text-slate-200">이번 판 패턴 운</span>
+          <span id="resLuckBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold"></span>
         </div>
 
-        <!-- Clear-Only Leaderboard Registration Form (Custom ID + Country ONLY, NO Region) -->
-        <div id="submitFormSection" class="hidden bg-[#0e0f12] rounded-2xl p-3.5 border border-white/[0.07] space-y-2.5">
+        <!-- Clear-Only Leaderboard Registration Form (Custom ID + Country ONLY) -->
+        <div id="submitFormSection" class="hidden bg-[#111214] rounded-2xl p-3.5 border border-[#262930] space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-white">리더보드 기록 등록</span>
+            <span id="lblSubmitTitle" class="text-xs font-extrabold text-white">리더보드 기록 등록</span>
             <span id="submitServerTag" class="text-[10px] font-bold text-[#8B93A1]"></span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input id="submitPlayerId" type="text" maxlength="16" placeholder="원하는 아이디 (최대 16자)"
-              class="w-full px-3 py-2.5 rounded-xl bg-[#16181d] border border-white/15 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:border-white/40" />
+              class="w-full px-3 py-2.5 rounded-xl bg-[#191B1F] border border-white/15 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:border-white/40" />
 
-            <select id="submitCountry" aria-label="국가 선택"
-              class="w-full px-3 py-2.5 rounded-xl bg-[#16181d] border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-white/40">
-              <option value="대한민국">🇰🇷 대한민국</option>
-              <option value="일본">🇯🇵 일본</option>
-              <option value="미국">🇺🇸 미국</option>
-              <option value="헝가리">🇭🇺 헝가리</option>
-              <option value="독일">🇩🇪 독일</option>
-              <option value="영국">🇬🇧 영국</option>
-              <option value="프랑스">🇫🇷 프랑스</option>
-              <option value="캐나다">🇨🇦 캐나다</option>
-              <option value="호주">🇦🇺 호주</option>
-              <option value="기타">🌐 기타</option>
-            </select>
+            <select id="submitCountry" aria-label="Country"
+              class="w-full px-3 py-2.5 rounded-xl bg-[#191B1F] border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-white/40"></select>
           </div>
 
           <button id="btnSubmitScore" type="button"
-            class="w-full py-2.5 rounded-xl bg-[#3676F5] hover:bg-[#2A66DF] active:scale-[0.99] text-white font-extrabold text-xs transition-all">
+            class="w-full py-2.5 rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] active:scale-[0.99] text-white font-extrabold text-xs transition-all">
             리더보드에 기록 남기기
           </button>
         </div>
 
         <!-- Post-Submission Confirmation -->
         <div id="submitSuccessBox" class="hidden bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3.5 text-center space-y-1.5">
-          <div class="text-xs font-extrabold text-emerald-300">기록이 등록되었습니다</div>
+          <div id="lblSubmitSuccessTitle" class="text-xs font-extrabold text-emerald-300">기록이 등록되었습니다</div>
           <div id="submitSuccessRank" class="text-sm font-black text-white"></div>
           <button id="btnSuccessOpenLb" type="button" class="text-xs underline text-emerald-300 hover:text-emerald-200 font-bold">
             리더보드에서 바로 확인하기
           </button>
         </div>
 
-        <!-- Primary Actions (Restart strictly labeled "새도전") -->
+        <!-- Primary Actions -->
         <div class="flex flex-col gap-2 pt-0.5">
           <button id="btnRestart" type="button"
-            class="w-full py-3.5 rounded-2xl bg-white hover:bg-slate-200 active:scale-[0.99] text-[#0e0f12] font-black text-base transition-all shadow-md">
+            class="w-full py-3.5 rounded-2xl bg-white hover:bg-slate-200 active:scale-[0.99] text-[#111214] font-black text-base transition-all shadow-md">
             새도전
           </button>
 
           <div class="grid grid-cols-2 gap-2">
             <button id="btnShareCopy" type="button"
-              class="py-2.5 rounded-2xl bg-[#1e2128] hover:bg-[#272b34] text-white border border-white/[0.08] font-bold text-xs transition-colors">
+              class="py-2.5 rounded-2xl bg-[#22252B] hover:bg-[#2B2F37] text-white border border-[#262930] font-bold text-xs transition-colors">
               기록 복사
             </button>
             <button id="btnResultOpenRank" type="button"
-              class="py-2.5 rounded-2xl bg-[#1e2128] hover:bg-[#272b34] text-white border border-white/[0.08] font-bold text-xs transition-colors">
+              class="py-2.5 rounded-2xl bg-[#22252B] hover:bg-[#2B2F37] text-white border border-[#262930] font-bold text-xs transition-colors">
               리더보드
             </button>
           </div>
@@ -556,25 +536,24 @@
 
   <!-- ==================== REAL-DATA LEADERBOARD & RANK TABLE MODAL ==================== -->
   <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/82 backdrop-blur-sm p-3 sm:p-4">
-    <div class="w-full max-w-lg bg-[#16181d] rounded-3xl shadow-2xl border border-white/[0.08] flex flex-col max-h-[88dvh] overflow-hidden">
+    <div class="w-full max-w-lg bg-[#191B1F] rounded-3xl shadow-2xl border border-[#262930] flex flex-col max-h-[88dvh] overflow-hidden">
 
       <!-- Modal Header -->
-      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-2">
+      <div class="px-5 py-4 border-b border-[#262930] flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h2 class="text-lg font-black text-white">리더보드</h2>
+            <h2 id="lblLbTitle" class="text-lg font-black text-white">리더보드</h2>
             <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/[0.04] text-[#8B93A1] border border-white/[0.08]">
               <span id="lbStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
               <span id="lbStatusText">로컬 실제 기록</span>
             </span>
           </div>
-          <p class="text-[11px] text-[#8B93A1] mt-0.5 truncate">실제 플레이어가 완주해 등록한 기록만 표시됩니다</p>
+          <p id="lblLbSubtitle" class="text-[11px] text-[#8B93A1] mt-0.5 truncate">실제 플레이어가 완주해 등록한 기록만 표시됩니다</p>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <!-- Rank Guide Toggle Button -->
           <button id="btnToggleRankGuide" type="button"
-            class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-white/15 bg-[#1e2128] text-slate-200 hover:bg-[#272b34] transition-colors">
+            class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-white/15 bg-[#22252B] text-slate-200 hover:bg-[#2B2F37] transition-colors">
             랭크표
           </button>
           <button id="btnCloseLeaderboard" type="button" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
@@ -585,13 +564,20 @@
         </div>
       </div>
 
-      <!-- Unobtrusive Local Fallback Banner -->
-      <div id="lbLocalInfoBanner" class="hidden mx-5 mt-3 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07] text-[11px] text-[#8B93A1] leading-relaxed">
-        현재 이 기기에서 등록된 실제 기록만 표시됩니다. 코드 상단의 <span class="font-mono-num text-slate-300">CUSTOM_FIREBASE_CONFIG</span>를 연결하면 실시간 글로벌·친구 랭킹이 동기화됩니다.
+      <!-- Mode Selector Tabs inside Leaderboard (30 / 50 / 100) -->
+      <div class="px-5 pt-3">
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#111214] border border-[#262930]">
+          <button type="button" data-lb-mode="30" class="lb-mode-tab py-1.5 rounded-xl text-xs font-extrabold transition-all">30개</button>
+          <button type="button" data-lb-mode="50" class="lb-mode-tab py-1.5 rounded-xl text-xs font-extrabold transition-all">50개</button>
+          <button type="button" data-lb-mode="100" class="lb-mode-tab py-1.5 rounded-xl text-xs font-extrabold transition-all">100개</button>
+        </div>
       </div>
 
-      <!-- 3 Leaderboard Tabs ONLY: 글로벌 / 국가 / 친구 -->
-      <div id="lbTabsWrap" class="px-5 pt-3 pb-2 grid grid-cols-3 gap-2">
+      <!-- Unobtrusive Local Fallback Banner -->
+      <div id="lbLocalInfoBanner" class="hidden mx-5 mt-2.5 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07] text-[11px] text-[#8B93A1] leading-relaxed"></div>
+
+      <!-- 3 Scope Tabs: Global / Country / Friends -->
+      <div id="lbTabsWrap" class="px-5 pt-2.5 pb-2 grid grid-cols-3 gap-2">
         <button data-tier="global" type="button" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">글로벌</button>
         <button data-tier="country" type="button" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">국가</button>
         <button data-tier="friends" type="button" class="lb-tab py-2 rounded-xl text-xs font-extrabold transition-all">친구</button>
@@ -601,9 +587,9 @@
       <div id="lbFilterBar" class="hidden px-5 pb-2"></div>
 
       <!-- My Rank Summary Banner -->
-      <div id="lbMySummary" class="mx-5 mb-2 p-3 rounded-2xl bg-[#0e0f12] border border-white/[0.07] flex items-center justify-between text-xs">
+      <div id="lbMySummary" class="mx-5 mb-2 p-3 rounded-2xl bg-[#111214] border border-[#262930] flex items-center justify-between text-xs">
         <div>
-          <span class="text-[#8B93A1] font-semibold">내 순위: </span>
+          <span id="lblMyRankPrefix" class="text-[#8B93A1] font-semibold">내 순위: </span>
           <span id="lbMyRank" class="font-black text-sm text-white">-</span>
         </div>
         <div id="lbNextGap" class="font-mono-num font-bold text-amber-400 text-[11px]"></div>
@@ -612,14 +598,14 @@
       <!-- Real Records List -->
       <div id="lbList" class="flex-1 overflow-y-auto custom-scroll px-5 pb-5 space-y-1.5"></div>
 
-      <!-- 7-Tier Animal Rank Guide View (Toggled via "랭크표") -->
-      <div id="rankGuidePanel" class="hidden flex-1 overflow-y-auto custom-scroll px-5 py-4 space-y-2.5">
+      <!-- 7-Tier Animal Rank Guide View (Dynamically scaled to selected lbMode 30/50/100) -->
+      <div id="rankGuidePanel" class="hidden flex-1 overflow-y-auto custom-scroll px-5 py-3.5 space-y-2.5">
         <div class="flex items-center justify-between mb-1">
           <div>
-            <h3 class="text-sm font-black text-white">동물 스피드 랭크표</h3>
-            <p class="text-[11px] text-[#8B93A1]">100블록 완주 기록에 따라 전용 동물 아이콘과 테두리가 부여됩니다</p>
+            <h3 id="lblRankGuideTitle" class="text-sm font-black text-white">동물 스피드 랭크표</h3>
+            <p id="lblRankGuideSub" class="text-[11px] text-[#8B93A1]"></p>
           </div>
-          <button id="btnBackToRankList" type="button" class="text-xs font-bold text-[#6FA1FF] hover:underline shrink-0 ml-2">
+          <button id="btnBackToRankList" type="button" class="text-xs font-bold text-[#60A5FA] hover:underline shrink-0 ml-2">
             랭킹 보기
           </button>
         </div>
@@ -629,21 +615,21 @@
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-white text-[#0e0f12] text-xs font-extrabold shadow-xl">
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-white text-[#111214] text-xs font-extrabold shadow-xl">
     알림
   </div>
 
   <script type="module">
     /**
-     * SPLIT 100 — 100 블록 스프린트
-     * - 100% crypto.getRandomValues random blocks per round (minimalist solid blocks)
-     * - Mobile-safe iOS Safari & Android Chrome Web Audio unlock
-     * - 7-Tier Time-Based Animal Rank System with custom flat-editorial SVGs & metallic/diamond borders
-     * - Country-only real-data leaderboard (Firebase Firestore realtime + localStorage fallback)
+     * SPLIT — Minimalist Reflex Arcade (30 / 50 / 100 Modes)
+     * - Zero-obstruction visual feedback (no screen flash; subtle horizontal slide-out ghost)
+     * - 7-Tier custom SVG animal speed ranks with floor-scaled thresholds per mode
+     * - Full KO / EN bilingual support
+     * - Real-data-only Firebase Firestore (scores_30, scores_50, scores_100) + localStorage fallback
      */
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/10.10.0/firebase-auth.js';
+    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.10.0/firebase-firestore.js';
 
     // =========================================================================
     // [GitHub Pages 배포용 Firebase 실시간 리더보드 설정]
@@ -664,41 +650,215 @@
       'use strict';
 
       // ==========================================
-      // 1. CONSTANTS, COUNTRIES & 7 ANIMAL RANKS
+      // 1. CONSTANTS, MODES, COUNTRIES & I18N
       // ==========================================
-      const TOTAL_BLOCKS = 100;
+      const MODES = [30, 50, 100];
       const UPCOMING_COUNT = 6;
       const RED = 0;  // Left
       const BLUE = 1; // Right
 
-      const COUNTRY_FLAGS = {
-        '대한민국': '🇰🇷',
-        '일본': '🇯🇵',
-        '미국': '🇺🇸',
-        '헝가리': '🇭🇺',
-        '독일': '🇩🇪',
-        '영국': '🇬🇧',
-        '프랑스': '🇫🇷',
-        '캐나다': '🇨🇦',
-        '호주': '🇦🇺',
-        '기타': '🌐'
-      };
+      const COUNTRIES = [
+        { code: 'KR', flag: '🇰🇷', ko: '대한민국', en: 'South Korea' },
+        { code: 'JP', flag: '🇯🇵', ko: '일본', en: 'Japan' },
+        { code: 'US', flag: '🇺🇸', ko: '미국', en: 'United States' },
+        { code: 'HU', flag: '🇭🇺', ko: '헝가리', en: 'Hungary' },
+        { code: 'DE', flag: '🇩🇪', ko: '독일', en: 'Germany' },
+        { code: 'GB', flag: '🇬🇧', ko: '영국', en: 'United Kingdom' },
+        { code: 'FR', flag: '🇫🇷', ko: '프랑스', en: 'France' },
+        { code: 'CA', flag: '🇨🇦', ko: '캐나다', en: 'Canada' },
+        { code: 'AU', flag: '🇦🇺', ko: '호주', en: 'Australia' },
+        { code: 'OTHER', flag: '🌐', ko: '기타', en: 'Other' }
+      ];
+
+      // Normalize legacy Korean country names or ISO codes to canonical country code
+      function normalizeCountryCode(val) {
+        if (!val) return 'KR';
+        const upper = String(val).trim().toUpperCase();
+        const byCode = COUNTRIES.find((c) => c.code === upper);
+        if (byCode) return byCode.code;
+        const byName = COUNTRIES.find((c) => c.ko === val || c.en.toLowerCase() === String(val).toLowerCase());
+        return byName ? byName.code : 'OTHER';
+      }
+
+      function getCountryDisplay(code, lang) {
+        const c = COUNTRIES.find((item) => item.code === code) || COUNTRIES[COUNTRIES.length - 1];
+        return { flag: c.flag, name: lang === 'en' ? c.en : c.ko };
+      }
 
       const STORAGE_KEYS = {
-        PROFILE: 'split100_v4_profile',
-        PB: 'split100_v4_pb',
-        SOUND: 'split100_v4_sound',
-        LOCAL_SCORES: 'split100_v4_real_scores',
-        LEGACY_SCORES: 'split100_v3_real_scores',
-        LEGACY_PB: 'split100_v3_pb',
-        LEGACY_PROFILE: 'split100_v3_profile',
-        FRIENDS: 'split100_v4_friends',
-        LEGACY_FRIENDS: 'split100_v3_friends'
+        LANG: 'split_v5_lang',
+        MODE: 'split_v5_mode',
+        PROFILE: 'split_v5_profile',
+        SOUND: 'split_v5_sound',
+        FRIENDS: 'split_v5_friends',
+        PB_PREFIX: 'split_v5_pb_',
+        LOCAL_SCORES_PREFIX: 'split_local_scores_'
       };
 
-      /**
-       * 7 Custom Minimalist Editorial Animal Character SVGs (viewBox 0 0 64 64)
-       */
+      const I18N = {
+        ko: {
+          unitSec: '초',
+          modeLabel: (m) => `${m}개`,
+          headerRank: '랭킹',
+          resetTitle: '새도전',
+          soundTitle: '사운드 켜기/끄기',
+          hudRemaining: '남은 블록',
+          hudTimer: '기록',
+          hudSpeed: '속도',
+          pacePb: (t) => `최고 기록 ${t.toFixed(2)}초`,
+          paceFaster: (d) => `${d.toFixed(2)}초 빠름`,
+          paceSlower: (d) => `+${d.toFixed(2)}초 느림`,
+          paceTie: '0.00초 동률',
+          resTime: '기록',
+          resProgress: '진행도',
+          resSpeed: '속도',
+          patternLuckTitle: '이번 판 패턴 운',
+          luckLucky: '역대급 꿀패턴 🔥',
+          luckBalanced: '균형 패턴 ⚖️',
+          luckHell: '지옥의 지그재그 ⚡',
+          newBestSubtitle: '신기록! 개인 최고 기록을 경신했습니다.',
+          clearSubtitle: (m) => `${m}개 블록을 실수 없이 완주했습니다.`,
+          gameOverSubtitle: (done, total) => `${done} / ${total} 완료 · ${done + 1}번째 블록에서 실수했습니다.`,
+          maxRankAchieved: '최고 랭크 달성!',
+          nextRankHint: (animal, tier, diff) => `다음 랭크 <span class="text-white font-extrabold">${animal}(${tier})</span>까지 <span class="font-mono-num text-amber-300 font-extrabold">${diff}초</span> 단축`,
+          submitTitle: '리더보드 기록 등록',
+          submitIdPlaceholder: '원하는 아이디 (최대 16자)',
+          submitBtn: '리더보드에 기록 남기기',
+          submittingBtn: '등록 중...',
+          submitSuccessTitle: '기록이 등록되었습니다',
+          submitSuccessView: '리더보드에서 바로 확인하기',
+          submitRankSummary: (id, gRank, countryName, cRank) => `${id} · 글로벌 ${gRank}위 / ${countryName} ${cRank}위`,
+          retryBtn: '새도전',
+          shareBtn: '기록 복사',
+          leaderboardBtn: '리더보드',
+          lbTitle: '리더보드',
+          lbSubtitle: '실제 플레이어가 완주해 등록한 기록만 표시됩니다',
+          lbStatusLive: '실시간 서버 연결됨',
+          lbStatusLocal: '로컬 실제 기록',
+          submitTagLive: '● 실시간 서버',
+          submitTagLocal: '로컬 기기 저장',
+          lbLocalBanner: '현재 이 기기에서 등록된 실제 기록만 표시됩니다. 코드 상단의 <span class="font-mono-num text-slate-300">CUSTOM_FIREBASE_CONFIG</span>를 연결하면 실시간 글로벌·친구 랭킹이 동기화됩니다.',
+          tabGlobal: '글로벌',
+          tabCountry: '국가',
+          tabFriends: '친구',
+          countryFilterLabel: '국가 선택',
+          friendPlaceholder: '친구 아이디 입력 후 추가',
+          friendAddBtn: '추가',
+          friendHint: '친구의 아이디를 추가하면 나와 친구들의 실제 기록만 모아 비교합니다.',
+          myRankPrefix: '내 순위: ',
+          rankSuffix: (n) => `${n}위`,
+          unranked: '미등록',
+          rankTop1: '현재 1위',
+          nextGap: (diff) => `다음 순위까지 ${diff}초`,
+          completeToRegister: (m) => `${m}블록 완주 후 등록`,
+          emptyFriends: (m) => `등록된 친구 기록이 없습니다. 친구 아이디를 추가하거나 ${m}개를 완주해 첫 기록을 남겨보세요!`,
+          emptyGlobal: (m) => `아직 등록된 실제 기록이 없습니다. ${m}개를 완주해 첫 기록을 남겨보세요!`,
+          rankGuideBtn: '랭크표',
+          rankGuideTitle: (m) => `${m}블록 동물 스피드 랭크표`,
+          rankGuideSub: (m) => `${m}블록 완주 기록에 따라 전용 동물 아이콘과 테두리가 부여됩니다`,
+          rankGuideRowSub: (m) => `${m}블록 완주 기준`,
+          backToRankList: '랭킹 보기',
+          rangeUnder: (max) => `${max.toFixed(2)}초 이하`,
+          rangeBetween: (min, max) => `${(min + 0.01).toFixed(2)} ~ ${max.toFixed(2)}초`,
+          rangeOver: (min) => `${min.toFixed(2)}초 초과`,
+          toastNoRecord: '복사할 기록이 없습니다.',
+          toastCopied: '기록이 클립보드에 복사되었습니다.',
+          toastCopyFail: '복사에 실패했습니다.',
+          toastEnterId: '등록할 아이디를 입력해 주세요.',
+          toastSubmitted: '리더보드에 기록이 등록되었습니다!',
+          toastSubmitErr: '등록 중 오류가 발생했습니다. 다시 시도해 주세요.',
+          toastFriendExists: '이미 추가된 친구 아이디입니다.',
+          shareClear: (m, time, animal, tier, bps, luck) =>
+            `[SPLIT ${m}] ${m}블록 완주!\n기록: ${time}초 (${animal} · ${tier}) · ${bps}/s\n이번 판 패턴 운: ${luck}`,
+          shareFail: (m, done, time, luck) =>
+            `[SPLIT ${m}] GAME OVER · ${done}/${m} (${time}초)\n이번 판 패턴 운: ${luck}`
+        },
+        en: {
+          unitSec: 's',
+          modeLabel: (m) => `${m}`,
+          headerRank: 'Rank',
+          resetTitle: 'Try Again',
+          soundTitle: 'Toggle Sound',
+          hudRemaining: 'LEFT',
+          hudTimer: 'TIME',
+          hudSpeed: 'SPEED',
+          pacePb: (t) => `BEST ${t.toFixed(2)}s`,
+          paceFaster: (d) => `${d.toFixed(2)}s faster`,
+          paceSlower: (d) => `+${d.toFixed(2)}s slower`,
+          paceTie: '0.00s even',
+          resTime: 'TIME',
+          resProgress: 'BLOCKS',
+          resSpeed: 'SPEED',
+          patternLuckTitle: 'Pattern Luck',
+          luckLucky: 'Lucky Pattern 🔥',
+          luckBalanced: 'Balanced Pattern ⚖️',
+          luckHell: 'Zigzag Hell ⚡',
+          newBestSubtitle: 'NEW BEST! You beat your personal record.',
+          clearSubtitle: (m) => `Cleared all ${m} blocks with zero mistakes.`,
+          gameOverSubtitle: (done, total) => `${done} / ${total} cleared · Missed on block #${done + 1}.`,
+          maxRankAchieved: 'Max Rank Achieved!',
+          nextRankHint: (animal, tier, diff) => `<span class="font-mono-num text-amber-300 font-extrabold">${diff}s</span> faster for <span class="text-white font-extrabold">${animal} (${tier})</span>`,
+          submitTitle: 'Submit to Leaderboard',
+          submitIdPlaceholder: 'Player ID (max 16 chars)',
+          submitBtn: 'Submit Score',
+          submittingBtn: 'Submitting...',
+          submitSuccessTitle: 'Score Registered',
+          submitSuccessView: 'View on Leaderboard',
+          submitRankSummary: (id, gRank, countryName, cRank) => `${id} · Global #${gRank} / ${countryName} #${cRank}`,
+          retryBtn: 'Try Again',
+          shareBtn: 'Copy Result',
+          leaderboardBtn: 'Leaderboard',
+          lbTitle: 'Leaderboard',
+          lbSubtitle: 'Only real verified player completions are shown',
+          lbStatusLive: 'Live Server',
+          lbStatusLocal: 'Local Records',
+          submitTagLive: '● Live Server',
+          submitTagLocal: 'Local Storage',
+          lbLocalBanner: 'Showing real records saved on this device. Add your keys to <span class="font-mono-num text-slate-300">CUSTOM_FIREBASE_CONFIG</span> for live global & friend rankings.',
+          tabGlobal: 'Global',
+          tabCountry: 'Country',
+          tabFriends: 'Friends',
+          countryFilterLabel: 'Country',
+          friendPlaceholder: 'Add friend ID',
+          friendAddBtn: 'Add',
+          friendHint: 'Add friend IDs to compare real scores with your friends.',
+          myRankPrefix: 'My Rank: ',
+          rankSuffix: (n) => `#${n}`,
+          unranked: 'Unranked',
+          rankTop1: 'Currently #1',
+          nextGap: (diff) => `${diff}s to next rank`,
+          completeToRegister: (m) => `Clear ${m} blocks to rank`,
+          emptyFriends: (m) => `No friend scores yet. Add a friend ID or clear ${m} blocks to set the first record!`,
+          emptyGlobal: (m) => `No scores submitted yet. Clear ${m} blocks to claim #1!`,
+          rankGuideBtn: 'Ranks',
+          rankGuideTitle: (m) => `${m}-Block Animal Ranks`,
+          rankGuideSub: (m) => `Earn custom animal badges & frames based on your ${m}-block clear time`,
+          rankGuideRowSub: (m) => `${m}-block clear time`,
+          backToRankList: 'Back to Ranks',
+          rangeUnder: (max) => `≤ ${max.toFixed(2)}s`,
+          rangeBetween: (min, max) => `${(min + 0.01).toFixed(2)} – ${max.toFixed(2)}s`,
+          rangeOver: (min) => `> ${min.toFixed(2)}s`,
+          toastNoRecord: 'No result to copy yet.',
+          toastCopied: 'Result copied to clipboard.',
+          toastCopyFail: 'Failed to copy result.',
+          toastEnterId: 'Please enter a Player ID.',
+          toastSubmitted: 'Score submitted to leaderboard!',
+          toastSubmitErr: 'Submission failed. Please try again.',
+          toastFriendExists: 'Friend ID already added.',
+          shareClear: (m, time, animal, tier, bps, luck) =>
+            `[SPLIT ${m}] Cleared ${m} blocks!\nTime: ${time}s (${animal} · ${tier}) · ${bps}/s\nPattern Luck: ${luck}`,
+          shareFail: (m, done, time, luck) =>
+            `[SPLIT ${m}] GAME OVER · ${done}/${m} (${time}s)\nPattern Luck: ${luck}`
+        }
+      };
+
+      function t() {
+        return I18N[state.lang] || I18N.ko;
+      }
+
+      // ==========================================
+      // 2. 7 CUSTOM FLAT SVG ANIMAL RANKS (FLOOR-SCALED PER MODE)
+      // ==========================================
       const ANIMAL_SVGS = {
         cheetah: `
           <svg viewBox="0 0 64 64" class="w-[74%] h-[74%]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -815,16 +975,16 @@
         `
       };
 
-      /**
-       * 7 Time-Based Animal Rank Tiers (ordered fastest -> slowest)
-       */
-      const ANIMAL_RANKS = [
+      // Base thresholds for 100 blocks; scaled by Math.floor(baseMax * mode / 100)
+      // 100: 13, 17, 22, 30, 40, 60, Infinity
+      //  50:  6,  8, 11, 15, 20, 30, Infinity
+      //  30:  3,  5,  6,  9, 12, 18, Infinity
+      const ANIMAL_RANKS_BASE = [
         {
           id: 'cheetah',
-          animal: '치타',
-          tier: '다이아몬드',
-          maxTime: 13.00,
-          rangeText: '13.00초 이하',
+          animal: { ko: '치타', en: 'Cheetah' },
+          tier: { ko: '다이아몬드', en: 'Diamond' },
+          baseMax: 13,
           ringClass: 'tier-diamond',
           pillClass: 'bg-sky-400/15 text-sky-200 border-sky-300/40',
           accentText: 'text-sky-300',
@@ -832,10 +992,9 @@
         },
         {
           id: 'panther',
-          animal: '흑표범',
-          tier: '루비',
-          maxTime: 17.00,
-          rangeText: '13.01 ~ 17.00초',
+          animal: { ko: '흑표범', en: 'Black Panther' },
+          tier: { ko: '루비', en: 'Ruby' },
+          baseMax: 17,
           ringClass: 'tier-ruby',
           pillClass: 'bg-rose-500/15 text-rose-300 border-rose-400/40',
           accentText: 'text-rose-300',
@@ -843,10 +1002,9 @@
         },
         {
           id: 'wolf',
-          animal: '늑대',
-          tier: '에메랄드',
-          maxTime: 22.00,
-          rangeText: '17.01 ~ 22.00초',
+          animal: { ko: '늑대', en: 'Wolf' },
+          tier: { ko: '에메랄드', en: 'Emerald' },
+          baseMax: 22,
           ringClass: 'tier-emerald',
           pillClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40',
           accentText: 'text-emerald-300',
@@ -854,10 +1012,9 @@
         },
         {
           id: 'fox',
-          animal: '여우',
-          tier: '플래티넘',
-          maxTime: 30.00,
-          rangeText: '22.01 ~ 30.00초',
+          animal: { ko: '여우', en: 'Fox' },
+          tier: { ko: '플래티넘', en: 'Platinum' },
+          baseMax: 30,
           ringClass: 'tier-platinum',
           pillClass: 'bg-slate-200/15 text-slate-200 border-slate-300/40',
           accentText: 'text-slate-200',
@@ -865,10 +1022,9 @@
         },
         {
           id: 'rabbit',
-          animal: '토끼',
-          tier: '골드',
-          maxTime: 40.00,
-          rangeText: '30.01 ~ 40.00초',
+          animal: { ko: '토끼', en: 'Rabbit' },
+          tier: { ko: '골드', en: 'Gold' },
+          baseMax: 40,
           ringClass: 'tier-gold',
           pillClass: 'bg-amber-400/15 text-amber-300 border-amber-400/40',
           accentText: 'text-amber-300',
@@ -876,10 +1032,9 @@
         },
         {
           id: 'turtle',
-          animal: '거북이',
-          tier: '실버',
-          maxTime: 60.00,
-          rangeText: '40.01 ~ 60.00초',
+          animal: { ko: '거북이', en: 'Turtle' },
+          tier: { ko: '실버', en: 'Silver' },
+          baseMax: 60,
           ringClass: 'tier-silver',
           pillClass: 'bg-zinc-400/15 text-zinc-200 border-zinc-400/40',
           accentText: 'text-zinc-300',
@@ -887,10 +1042,9 @@
         },
         {
           id: 'sloth',
-          animal: '나무늘보',
-          tier: '브론즈',
-          maxTime: Infinity,
-          rangeText: '60.00초 초과',
+          animal: { ko: '나무늘보', en: 'Sloth' },
+          tier: { ko: '브론즈', en: 'Bronze' },
+          baseMax: Infinity,
           ringClass: 'tier-bronze',
           pillClass: 'bg-orange-700/20 text-amber-200 border-orange-500/40',
           accentText: 'text-amber-300',
@@ -898,14 +1052,40 @@
         }
       ];
 
-      function getAnimalRankForTime(sec) {
-        for (let i = 0; i < ANIMAL_RANKS.length; i++) {
-          if (sec <= ANIMAL_RANKS[i].maxTime) {
-            return { rank: ANIMAL_RANKS[i], index: i };
+      function getRanksForMode(mode) {
+        const dict = t();
+        let prevMax = 0;
+        return ANIMAL_RANKS_BASE.map((r, idx) => {
+          const maxTime = r.baseMax === Infinity ? Infinity : Math.floor((r.baseMax * mode) / 100);
+          let rangeText = '';
+          if (idx === 0) {
+            rangeText = dict.rangeUnder(maxTime);
+          } else if (maxTime === Infinity) {
+            rangeText = dict.rangeOver(prevMax);
+          } else {
+            rangeText = dict.rangeBetween(prevMax, maxTime);
+          }
+          prevMax = maxTime;
+
+          return {
+            ...r,
+            animalName: r.animal[state.lang] || r.animal.ko,
+            tierName: r.tier[state.lang] || r.tier.ko,
+            maxTime,
+            rangeText
+          };
+        });
+      }
+
+      function getAnimalRankForTime(sec, mode) {
+        const ranks = getRanksForMode(mode);
+        for (let i = 0; i < ranks.length; i++) {
+          if (sec <= ranks[i].maxTime) {
+            return { rank: ranks[i], index: i, all: ranks };
           }
         }
-        const lastIdx = ANIMAL_RANKS.length - 1;
-        return { rank: ANIMAL_RANKS[lastIdx], index: lastIdx };
+        const lastIdx = ranks.length - 1;
+        return { rank: ranks[lastIdx], index: lastIdx, all: ranks };
       }
 
       function renderAnimalBadgeHtml(rankObj, sizeClass = 'rank-badge-sm') {
@@ -917,7 +1097,7 @@
           : '';
 
         return `
-          <div class="rank-badge-ring ${sizeClass} ${rankObj.ringClass}" title="${rankObj.animal} · ${rankObj.tier}">
+          <div class="rank-badge-ring ${sizeClass} ${rankObj.ringClass}" title="${rankObj.animalName} · ${rankObj.tierName}">
             ${diamondSparkle}
             <div class="rank-badge-core">
               ${svg}
@@ -927,45 +1107,66 @@
       }
 
       // ==========================================
-      // 2. APP STATE & DOM REFERENCES
+      // 3. APP STATE & DOM REFERENCES
       // ==========================================
       const state = {
+        lang: 'ko', // 'ko' | 'en'
+        mode: 100,  // 30 | 50 | 100
         status: 'ready', // 'ready' | 'playing' | 'gameover' | 'clear'
         blocks: [],
-        patternStats: { switches: 0, maxStreak: 0, label: '균형 패턴', badgeClass: '' },
+        patternLuckKey: 'balanced', // 'lucky' | 'balanced' | 'hell'
         index: 0,
         startTime: 0,
         elapsedMs: 0,
         currentSplits: [],
         rafId: null,
         soundEnabled: true,
+
+        // Leaderboard view state
+        lbMode: 100,
         activeTier: 'global', // 'global' | 'country' | 'friends'
         showingRankGuide: false,
-        filterCountry: '대한민국',
+        filterCountry: 'KR',
+
         profile: {
           playerId: '',
-          country: '대한민국'
+          country: 'KR'
         },
-        personalBest: null,
+        personalBests: {
+          30: null,
+          50: null,
+          100: null
+        },
         friends: [],
         lastRun: null,
         submittedCurrentRun: false,
 
-        // Real leaderboard backend state
+        // Real leaderboard backend state (separated by mode 30/50/100)
         firebaseConnected: false,
         firestoreDb: null,
-        firestoreColRef: null,
+        firestoreColRefs: { 30: null, 50: null, 100: null },
         authUser: null,
-        scores: [] // Real records ONLY
+        scoresByMode: {
+          30: [],
+          50: [],
+          100: []
+        }
       };
 
       const el = {
         silentAudioUnlock: document.getElementById('silentAudioUnlock'),
+        btnLangKo: document.getElementById('btnLangKo'),
+        btnLangEn: document.getElementById('btnLangEn'),
         btnQuickReset: document.getElementById('btnQuickReset'),
         btnOpenLeaderboard: document.getElementById('btnOpenLeaderboard'),
+        txtHeaderRank: document.getElementById('txtHeaderRank'),
         btnToggleSound: document.getElementById('btnToggleSound'),
         iconSoundOn: document.getElementById('iconSoundOn'),
         iconSoundOff: document.getElementById('iconSoundOff'),
+        modeBtns: document.querySelectorAll('.mode-btn'),
+        lblHudRemaining: document.getElementById('lblHudRemaining'),
+        lblHudTimer: document.getElementById('lblHudTimer'),
+        lblHudSpeed: document.getElementById('lblHudSpeed'),
         hudRemaining: document.getElementById('hudRemaining'),
         hudTimer: document.getElementById('hudTimer'),
         hudBps: document.getElementById('hudBps'),
@@ -992,18 +1193,22 @@
         resultTitle: document.getElementById('resultTitle'),
         resultSubtitle: document.getElementById('resultSubtitle'),
         resultNextTierHint: document.getElementById('resultNextTierHint'),
+        lblResTime: document.getElementById('lblResTime'),
+        lblResProgress: document.getElementById('lblResProgress'),
+        lblResSpeed: document.getElementById('lblResSpeed'),
         resTime: document.getElementById('resTime'),
         resProgress: document.getElementById('resProgress'),
         resBps: document.getElementById('resBps'),
+        lblPatternLuck: document.getElementById('lblPatternLuck'),
         resLuckBadge: document.getElementById('resLuckBadge'),
-        resSwitches: document.getElementById('resSwitches'),
-        resMaxStreak: document.getElementById('resMaxStreak'),
         submitFormSection: document.getElementById('submitFormSection'),
+        lblSubmitTitle: document.getElementById('lblSubmitTitle'),
         submitServerTag: document.getElementById('submitServerTag'),
         submitPlayerId: document.getElementById('submitPlayerId'),
         submitCountry: document.getElementById('submitCountry'),
         btnSubmitScore: document.getElementById('btnSubmitScore'),
         submitSuccessBox: document.getElementById('submitSuccessBox'),
+        lblSubmitSuccessTitle: document.getElementById('lblSubmitSuccessTitle'),
         submitSuccessRank: document.getElementById('submitSuccessRank'),
         btnSuccessOpenLb: document.getElementById('btnSuccessOpenLb'),
         btnRestart: document.getElementById('btnRestart'),
@@ -1012,9 +1217,12 @@
 
         // Leaderboard modal
         leaderboardModal: document.getElementById('leaderboardModal'),
+        lblLbTitle: document.getElementById('lblLbTitle'),
+        lblLbSubtitle: document.getElementById('lblLbSubtitle'),
         btnToggleRankGuide: document.getElementById('btnToggleRankGuide'),
         btnBackToRankList: document.getElementById('btnBackToRankList'),
         btnCloseLeaderboard: document.getElementById('btnCloseLeaderboard'),
+        lbModeTabs: document.querySelectorAll('.lb-mode-tab'),
         lbStatusDot: document.getElementById('lbStatusDot'),
         lbStatusText: document.getElementById('lbStatusText'),
         lbLocalInfoBanner: document.getElementById('lbLocalInfoBanner'),
@@ -1022,16 +1230,19 @@
         lbTabs: document.querySelectorAll('.lb-tab'),
         lbFilterBar: document.getElementById('lbFilterBar'),
         lbMySummary: document.getElementById('lbMySummary'),
+        lblMyRankPrefix: document.getElementById('lblMyRankPrefix'),
         lbMyRank: document.getElementById('lbMyRank'),
         lbNextGap: document.getElementById('lbNextGap'),
         lbList: document.getElementById('lbList'),
         rankGuidePanel: document.getElementById('rankGuidePanel'),
+        lblRankGuideTitle: document.getElementById('lblRankGuideTitle'),
+        lblRankGuideSub: document.getElementById('lblRankGuideSub'),
         rankGuideList: document.getElementById('rankGuideList'),
         toast: document.getElementById('toast')
       };
 
       // ==========================================
-      // 3. MOBILE-SAFE WEB AUDIO ENGINE
+      // 4. MOBILE-SAFE WEB AUDIO ENGINE
       // ==========================================
       let audioCtx = null;
       let audioUnlocked = false;
@@ -1054,7 +1265,6 @@
         return audioCtx;
       }
 
-      // Synchronous unlock on first touchstart / pointerdown / click
       function unlockMobileAudio() {
         configureAudioSession();
         const ctx = getSharedAudioContext();
@@ -1179,55 +1389,57 @@
       }
 
       // ==========================================
-      // 4. RANDOM SEQUENCE & PATTERN LUCK
+      // 5. RANDOM SEQUENCE & SCALED PATTERN LUCK
       // ==========================================
-      function generateRandomBlocks() {
-        const blocks = new Array(TOTAL_BLOCKS);
+      function generateRandomBlocks(count) {
+        const blocks = new Array(count);
         if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
-          const randBytes = new Uint8Array(TOTAL_BLOCKS);
+          const randBytes = new Uint8Array(count);
           window.crypto.getRandomValues(randBytes);
-          for (let i = 0; i < TOTAL_BLOCKS; i++) {
+          for (let i = 0; i < count; i++) {
             blocks[i] = (randBytes[i] & 1) === 0 ? RED : BLUE;
           }
         } else {
-          for (let i = 0; i < TOTAL_BLOCKS; i++) {
+          for (let i = 0; i < count; i++) {
             blocks[i] = Math.random() < 0.5 ? RED : BLUE;
           }
         }
         return blocks;
       }
 
-      function analyzePattern(blocks) {
+      function analyzePatternLuck(blocks) {
         let switches = 0;
-        let currentStreak = 1;
-        let maxStreak = 1;
-
         for (let i = 1; i < blocks.length; i++) {
-          if (blocks[i] !== blocks[i - 1]) {
-            switches++;
-            currentStreak = 1;
-          } else {
-            currentStreak++;
-            if (currentStreak > maxStreak) maxStreak = currentStreak;
-          }
+          if (blocks[i] !== blocks[i - 1]) switches++;
         }
+        const ratio = blocks.length > 1 ? switches / (blocks.length - 1) : 0.5;
+        if (ratio < 0.42) return 'lucky';
+        if (ratio > 0.58) return 'hell';
+        return 'balanced';
+      }
 
-        let label = '균형 패턴';
-        let badgeClass = 'bg-slate-700/70 text-slate-200 border border-white/10';
-
-        if (switches <= 43 || maxStreak >= 9) {
-          label = '역대급 꿀패턴';
-          badgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-        } else if (switches >= 56) {
-          label = '지옥의 지그재그';
-          badgeClass = 'bg-rose-500/20 text-rose-300 border border-rose-500/30';
+      function getPatternLuckDisplay(luckKey) {
+        const dict = t();
+        if (luckKey === 'lucky') {
+          return {
+            label: dict.luckLucky,
+            badgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+          };
         }
-
-        return { switches, maxStreak, label, badgeClass };
+        if (luckKey === 'hell') {
+          return {
+            label: dict.luckHell,
+            badgeClass: 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+          };
+        }
+        return {
+          label: dict.luckBalanced,
+          badgeClass: 'bg-slate-700/70 text-slate-200 border border-white/10'
+        };
       }
 
       // ==========================================
-      // 5. STORAGE & FIREBASE REALTIME ENGINE
+      // 6. STORAGE & FIREBASE REALTIME ENGINE
       // ==========================================
       function safeGetLocal(key, fallback) {
         try {
@@ -1244,74 +1456,75 @@
         } catch (e) {}
       }
 
-      function sanitizeCountry(c) {
-        return COUNTRY_FLAGS[c] ? c : '기타';
-      }
-
       function loadLocalPreferences() {
-        const prof = safeGetLocal(STORAGE_KEYS.PROFILE, null) || safeGetLocal(STORAGE_KEYS.LEGACY_PROFILE, null);
-        if (prof) {
-          state.profile = {
-            playerId: String(prof.playerId || ''),
-            country: sanitizeCountry(prof.country || '대한민국')
-          };
-        }
-        state.filterCountry = state.profile.country || '대한민국';
-
-        const pb = safeGetLocal(STORAGE_KEYS.PB, null) || safeGetLocal(STORAGE_KEYS.LEGACY_PB, null);
-        if (pb && typeof pb.time === 'number') {
-          state.personalBest = pb;
-        }
-
-        const friends = safeGetLocal(STORAGE_KEYS.FRIENDS, null) || safeGetLocal(STORAGE_KEYS.LEGACY_FRIENDS, []);
-        if (Array.isArray(friends)) {
-          state.friends = friends;
-        }
-
         try {
+          const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+          if (savedLang === 'ko' || savedLang === 'en') state.lang = savedLang;
+
+          const savedMode = Number(localStorage.getItem(STORAGE_KEYS.MODE));
+          if (MODES.includes(savedMode)) {
+            state.mode = savedMode;
+            state.lbMode = savedMode;
+          }
+
           const snd = localStorage.getItem(STORAGE_KEYS.SOUND);
           if (snd !== null) state.soundEnabled = snd === 'true';
         } catch (e) {}
+
+        const prof = safeGetLocal(STORAGE_KEYS.PROFILE, null);
+        if (prof) {
+          state.profile = {
+            playerId: String(prof.playerId || ''),
+            country: normalizeCountryCode(prof.country || 'KR')
+          };
+        }
+        state.filterCountry = state.profile.country || 'KR';
+
+        MODES.forEach((m) => {
+          const pb = safeGetLocal(STORAGE_KEYS.PB_PREFIX + m, null);
+          if (pb && typeof pb.time === 'number') {
+            state.personalBests[m] = pb;
+          }
+        });
+
+        const friends = safeGetLocal(STORAGE_KEYS.FRIENDS, []);
+        if (Array.isArray(friends)) state.friends = friends;
 
         updateSoundUI();
       }
 
       function loadLocalRealScores() {
-        let saved = safeGetLocal(STORAGE_KEYS.LOCAL_SCORES, null);
-        if (!Array.isArray(saved)) {
-          // Gently migrate real records from v3 (stripping region)
-          const legacy = safeGetLocal(STORAGE_KEYS.LEGACY_SCORES, []);
-          saved = Array.isArray(legacy)
-            ? legacy.map((r) => ({
+        MODES.forEach((m) => {
+          const saved = safeGetLocal(STORAGE_KEYS.LOCAL_SCORES_PREFIX + m, []);
+          state.scoresByMode[m] = Array.isArray(saved)
+            ? saved.map((r) => ({
                 id: r.id || `local_${r.createdAt || Date.now()}`,
                 playerId: String(r.playerId || ''),
-                country: sanitizeCountry(r.country || '기타'),
+                country: normalizeCountryCode(r.country || 'OTHER'),
                 time: Number(r.time),
-                switches: Number(r.switches || 0),
-                maxStreak: Number(r.maxStreak || 0),
                 createdAt: Number(r.createdAt || 0)
               })).filter((r) => r.playerId && !Number.isNaN(r.time))
             : [];
-        }
-        state.scores = saved;
+        });
         updateLeaderboardStatusUI(false);
       }
 
       function updateLeaderboardStatusUI(isRealtime) {
         state.firebaseConnected = isRealtime;
+        const dict = t();
         if (isRealtime) {
           el.lbStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-          el.lbStatusText.textContent = '실시간 서버 연결됨';
+          el.lbStatusText.textContent = dict.lbStatusLive;
           el.lbLocalInfoBanner.classList.add('hidden');
-          el.submitServerTag.textContent = '● 실시간 서버';
+          el.submitServerTag.textContent = dict.submitTagLive;
           el.submitServerTag.className = 'text-[10px] font-bold text-emerald-400';
         } else {
           el.lbStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
-          el.lbStatusText.textContent = '로컬 실제 기록';
+          el.lbStatusText.textContent = dict.lbStatusLocal;
           if (!state.showingRankGuide) {
             el.lbLocalInfoBanner.classList.remove('hidden');
           }
-          el.submitServerTag.textContent = '로컬 기기 저장';
+          el.submitServerTag.textContent = dict.submitTagLocal;
           el.submitServerTag.className = 'text-[10px] font-bold text-[#8B93A1]';
         }
       }
@@ -1344,71 +1557,78 @@
           const auth = getAuth(app);
           const db = getFirestore(app);
 
-          if (isCanvasEnv && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            state.authUser = cred.user;
-          } else {
-            const cred = await signInAnonymously(auth);
-            state.authUser = cred.user;
-          }
-
-          if (!state.authUser) {
-            loadLocalRealScores();
-            return;
+          try {
+            if (isCanvasEnv && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              const cred = await signInWithCustomToken(auth, __initial_auth_token);
+              state.authUser = cred.user;
+            } else {
+              const cred = await signInAnonymously(auth);
+              state.authUser = cred.user;
+            }
+          } catch (authErr) {
+            // Non-blocking fallback if anonymous auth is disabled on user's Firebase project
+            console.warn('Anonymous auth skipped:', authErr);
           }
 
           const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-          const colRef = isCanvasEnv
-            ? collection(db, 'artifacts', appId, 'public', 'data', 'split100_scores')
-            : collection(db, 'split100_scores');
-
           state.firestoreDb = db;
-          state.firestoreColRef = colRef;
 
-          // Simple collection subscription (sorting & filtering done in JS memory)
-          onSnapshot(
-            colRef,
-            (snapshot) => {
-              const liveRecords = [];
-              snapshot.forEach((docSnap) => {
-                const d = docSnap.data();
-                if (d && typeof d.time === 'number' && d.playerId) {
-                  liveRecords.push({
-                    id: docSnap.id,
-                    playerId: String(d.playerId),
-                    country: sanitizeCountry(d.country || '기타'),
-                    time: Number(d.time),
-                    switches: Number(d.switches || 0),
-                    maxStreak: Number(d.maxStreak || 0),
-                    createdAt: d.createdAt && typeof d.createdAt.toMillis === 'function'
-                      ? d.createdAt.toMillis()
-                      : Number(d.clientTimestamp || 0)
-                  });
+          MODES.forEach((mode) => {
+            const colName = `scores_${mode}`;
+            const colRef = isCanvasEnv
+              ? collection(db, 'artifacts', appId, 'public', 'data', colName)
+              : collection(db, colName);
+
+            state.firestoreColRefs[mode] = colRef;
+
+            // Simple collection listener (sorted & deduplicated in JS memory — zero index required)
+            onSnapshot(
+              colRef,
+              (snapshot) => {
+                const liveRecords = [];
+                snapshot.forEach((docSnap) => {
+                  const d = docSnap.data();
+                  const parsedTime = typeof d.time === 'number'
+                    ? d.time
+                    : (typeof d.timeMs === 'number' ? parseFloat((d.timeMs / 1000).toFixed(2)) : NaN);
+
+                  if (d && !Number.isNaN(parsedTime) && d.playerId) {
+                    liveRecords.push({
+                      id: docSnap.id,
+                      playerId: String(d.playerId),
+                      country: normalizeCountryCode(d.country || 'OTHER'),
+                      time: parsedTime,
+                      createdAt: d.createdAt && typeof d.createdAt.toMillis === 'function'
+                        ? d.createdAt.toMillis()
+                        : Number(d.clientTimestamp || 0)
+                    });
+                  }
+                });
+
+                state.scoresByMode[mode] = liveRecords;
+                updateLeaderboardStatusUI(true);
+
+                if (!el.leaderboardModal.classList.contains('hidden') && !state.showingRankGuide && state.lbMode === mode) {
+                  renderLeaderboard();
                 }
-              });
-
-              state.scores = liveRecords;
-              updateLeaderboardStatusUI(true);
-
-              if (!el.leaderboardModal.classList.contains('hidden') && !state.showingRankGuide) {
-                renderLeaderboard();
+              },
+              (err) => {
+                console.warn(`Firestore listener fallback (scores_${mode}):`, err);
+                loadLocalRealScores();
               }
-            },
-            (err) => {
-              console.warn('Firestore realtime fallback:', err);
-              loadLocalRealScores();
-            }
-          );
+            );
+          });
         } catch (err) {
           console.warn('Firebase init fallback:', err);
           loadLocalRealScores();
         }
       }
 
-      async function submitRealScore(playerId, country, runObj) {
+      async function submitRealScore(playerId, countryCode, runObj) {
         const cleanId = playerId.trim().slice(0, 16);
-        const cleanCountry = sanitizeCountry(country);
+        const cleanCountry = normalizeCountryCode(countryCode);
         const nowMs = Date.now();
+        const mode = runObj.mode;
 
         state.profile = { playerId: cleanId, country: cleanCountry };
         state.filterCountry = cleanCountry;
@@ -1417,42 +1637,168 @@
         const recordPayload = {
           playerId: cleanId,
           country: cleanCountry,
+          mode,
           time: runObj.time,
-          switches: runObj.patternStats.switches,
-          maxStreak: runObj.patternStats.maxStreak,
+          timeMs: Math.round(runObj.time * 1000),
           clientTimestamp: nowMs
         };
 
-        if (state.firebaseConnected && state.firestoreColRef && state.authUser) {
-          await addDoc(state.firestoreColRef, {
+        const colRef = state.firestoreColRefs[mode];
+        if (state.firebaseConnected && colRef) {
+          await addDoc(colRef, {
             ...recordPayload,
-            uid: state.authUser.uid,
+            uid: state.authUser ? state.authUser.uid : 'anon',
             createdAt: serverTimestamp()
           });
         } else {
-          const localScores = Array.isArray(state.scores) ? state.scores.slice() : [];
+          const localScores = Array.isArray(state.scoresByMode[mode]) ? state.scoresByMode[mode].slice() : [];
           localScores.push({
             id: `local_${nowMs}_${Math.random().toString(36).slice(2, 7)}`,
             ...recordPayload,
             createdAt: nowMs
           });
-          safeSetLocal(STORAGE_KEYS.LOCAL_SCORES, localScores);
-          state.scores = localScores;
+          safeSetLocal(STORAGE_KEYS.LOCAL_SCORES_PREFIX + mode, localScores);
+          state.scoresByMode[mode] = localScores;
         }
       }
 
       // ==========================================
-      // 6. CORE GAME ENGINE
+      // 7. BILINGUAL UI SYNCHRONIZATION
       // ==========================================
+      function populateCountrySelect() {
+        const currentVal = normalizeCountryCode(el.submitCountry.value || state.profile.country || 'KR');
+        el.submitCountry.innerHTML = COUNTRIES.map((c) => {
+          const label = state.lang === 'en' ? c.en : c.ko;
+          return `<option value="${c.code}">${c.flag} ${label}</option>`;
+        }).join('');
+        el.submitCountry.value = currentVal;
+      }
+
+      function applyLanguage() {
+        const dict = t();
+        document.documentElement.lang = state.lang;
+
+        // Language toggle buttons
+        el.btnLangKo.className = state.lang === 'ko'
+          ? 'px-2 py-1 rounded-[9px] text-[11px] font-extrabold bg-white text-[#111214] transition-all'
+          : 'px-2 py-1 rounded-[9px] text-[11px] font-extrabold text-[#8B93A1] hover:text-white transition-all';
+        el.btnLangEn.className = state.lang === 'en'
+          ? 'px-2 py-1 rounded-[9px] text-[11px] font-extrabold bg-white text-[#111214] transition-all'
+          : 'px-2 py-1 rounded-[9px] text-[11px] font-extrabold text-[#8B93A1] hover:text-white transition-all';
+
+        // Header & HUD
+        el.txtHeaderRank.textContent = dict.headerRank;
+        el.btnQuickReset.title = dict.resetTitle;
+        el.btnToggleSound.title = dict.soundTitle;
+        el.lblHudRemaining.textContent = dict.hudRemaining;
+        el.lblHudTimer.textContent = dict.hudTimer;
+        el.lblHudSpeed.textContent = dict.hudSpeed;
+
+        // Mode buttons (HUD + Leaderboard)
+        el.modeBtns.forEach((btn) => {
+          const m = Number(btn.dataset.mode);
+          btn.textContent = dict.modeLabel(m);
+        });
+        el.lbModeTabs.forEach((btn) => {
+          const m = Number(btn.dataset.lbMode);
+          btn.textContent = dict.modeLabel(m);
+        });
+
+        // Timer display unit update
+        const curSec = (state.elapsedMs / 1000).toFixed(2);
+        el.hudTimer.innerHTML = `${curSec}<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">${dict.unitSec}</span>`;
+
+        // Pace bar
+        const pb = state.personalBests[state.mode];
+        if (pb && typeof pb.time === 'number') {
+          el.pacePbLabel.textContent = dict.pacePb(pb.time);
+          if (state.status === 'ready') {
+            el.paceDeltaLabel.textContent = dict.paceTie;
+          }
+        }
+
+        // Result modal static labels
+        el.lblResTime.textContent = dict.resTime;
+        el.lblResProgress.textContent = dict.resProgress;
+        el.lblResSpeed.textContent = dict.resSpeed;
+        el.lblPatternLuck.textContent = dict.patternLuckTitle;
+        el.lblSubmitTitle.textContent = dict.submitTitle;
+        el.submitPlayerId.placeholder = dict.submitIdPlaceholder;
+        if (!el.btnSubmitScore.disabled) {
+          el.btnSubmitScore.textContent = dict.submitBtn;
+        }
+        el.lblSubmitSuccessTitle.textContent = dict.submitSuccessTitle;
+        el.btnSuccessOpenLb.textContent = dict.submitSuccessView;
+        el.btnRestart.textContent = dict.retryBtn;
+        el.btnShareCopy.textContent = dict.shareBtn;
+        el.btnResultOpenRank.textContent = dict.leaderboardBtn;
+        populateCountrySelect();
+
+        // Leaderboard modal static labels
+        el.lblLbTitle.textContent = dict.lbTitle;
+        el.lblLbSubtitle.textContent = dict.lbSubtitle;
+        el.lbLocalInfoBanner.innerHTML = dict.lbLocalBanner;
+        el.btnToggleRankGuide.textContent = dict.rankGuideBtn;
+        el.btnBackToRankList.textContent = dict.backToRankList;
+        el.lblMyRankPrefix.textContent = dict.myRankPrefix;
+
+        el.lbTabs.forEach((btn) => {
+          const tier = btn.dataset.tier;
+          if (tier === 'global') btn.textContent = dict.tabGlobal;
+          if (tier === 'country') btn.textContent = dict.tabCountry;
+          if (tier === 'friends') btn.textContent = dict.tabFriends;
+        });
+
+        updateLeaderboardStatusUI(state.firebaseConnected);
+        updateModeButtonsUI();
+
+        // Re-render open modals dynamically
+        if (!el.resultModal.classList.contains('hidden') && state.lastRun) {
+          renderResultModalContent(state.lastRun);
+        }
+        if (!el.leaderboardModal.classList.contains('hidden')) {
+          if (state.showingRankGuide) {
+            renderRankGuide();
+          } else {
+            renderLeaderboard();
+          }
+        }
+      }
+
+      function updateModeButtonsUI() {
+        el.modeBtns.forEach((btn) => {
+          const m = Number(btn.dataset.mode);
+          const active = m === state.mode;
+          btn.className = active
+            ? 'mode-btn py-1.5 rounded-xl text-xs font-extrabold transition-all bg-white text-[#111214] shadow-sm'
+            : 'mode-btn py-1.5 rounded-xl text-xs font-extrabold transition-all text-[#8B93A1] hover:text-white';
+        });
+      }
+
+      // ==========================================
+      // 8. CORE GAME ENGINE
+      // ==========================================
+      function setGameMode(newMode) {
+        if (!MODES.includes(newMode)) return;
+        state.mode = newMode;
+        state.lbMode = newMode;
+        try {
+          localStorage.setItem(STORAGE_KEYS.MODE, String(newMode));
+        } catch (e) {}
+        updateModeButtonsUI();
+        initRound();
+      }
+
       function initRound() {
         if (state.rafId) {
           cancelAnimationFrame(state.rafId);
           state.rafId = null;
         }
 
+        const dict = t();
         state.status = 'ready';
-        state.blocks = generateRandomBlocks();
-        state.patternStats = analyzePattern(state.blocks);
+        state.blocks = generateRandomBlocks(state.mode);
+        state.patternLuckKey = analyzePatternLuck(state.blocks);
         state.index = 0;
         state.startTime = 0;
         state.elapsedMs = 0;
@@ -1463,14 +1809,15 @@
         el.resultModal.classList.remove('flex');
         el.flyingLayer.innerHTML = '';
 
-        el.hudRemaining.textContent = TOTAL_BLOCKS;
-        el.hudTimer.innerHTML = `0.00<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">초</span>`;
+        el.hudRemaining.textContent = state.mode;
+        el.hudTimer.innerHTML = `0.00<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">${dict.unitSec}</span>`;
         el.hudBps.textContent = '0.0';
 
-        if (state.personalBest && typeof state.personalBest.time === 'number') {
+        const pb = state.personalBests[state.mode];
+        if (pb && typeof pb.time === 'number') {
           el.paceContainer.classList.remove('hidden');
-          el.pacePbLabel.textContent = `최고 기록 ${state.personalBest.time.toFixed(2)}초`;
-          el.paceDeltaLabel.textContent = '0.00초';
+          el.pacePbLabel.textContent = dict.pacePb(pb.time);
+          el.paceDeltaLabel.textContent = dict.paceTie;
           el.paceDeltaLabel.className = 'font-mono-num text-[#8B93A1]';
           el.ghostBar.style.width = '0%';
           el.playerBar.style.width = '0%';
@@ -1484,7 +1831,7 @@
 
       // Pure solid minimalist red/blue blocks — ZERO arrows, letters, or icons inside
       function renderQueue(highlightError) {
-        if (state.index < TOTAL_BLOCKS) {
+        if (state.index < state.mode) {
           const activeColor = state.blocks[state.index];
           const colorClass = activeColor === RED ? 'block-red' : 'block-blue';
           const errClass = highlightError ? 'block-error' : '';
@@ -1494,7 +1841,7 @@
         }
 
         const fragment = document.createDocumentFragment();
-        const remainingUpcoming = Math.min(UPCOMING_COUNT, Math.max(0, TOTAL_BLOCKS - state.index - 1));
+        const remainingUpcoming = Math.min(UPCOMING_COUNT, Math.max(0, state.mode - state.index - 1));
 
         for (let offset = remainingUpcoming; offset >= 1; offset--) {
           const blockColor = state.blocks[state.index + offset];
@@ -1514,6 +1861,7 @@
         el.upcomingStack.appendChild(fragment);
       }
 
+      // Subtle directional slide-out ghost/afterimage only (no screen flash)
       function spawnFlyingBlock(color) {
         const clone = document.createElement('div');
         const colorClass = color === RED ? 'block-red fly-left' : 'block-blue fly-right';
@@ -1522,25 +1870,22 @@
 
         setTimeout(() => {
           if (clone.parentNode) clone.parentNode.removeChild(clone);
-        }, 180);
+        }, 150);
       }
 
-      function flashSide(side) {
-        const zone = side === RED ? el.zoneLeft : el.zoneRight;
+      function pressPadVisual(side) {
         const pad = side === RED ? el.btnLeft : el.btnRight;
-        zone.classList.add('active-flash');
         pad.classList.add('pressed');
         setTimeout(() => {
-          zone.classList.remove('active-flash');
           pad.classList.remove('pressed');
-        }, 65);
+        }, 55);
       }
 
       function handleInput(chosenSide) {
         if (state.status !== 'ready' && state.status !== 'playing') return;
 
         unlockMobileAudio();
-        flashSide(chosenSide);
+        pressPadVisual(chosenSide);
 
         const now = performance.now();
         if (state.status === 'ready') {
@@ -1557,14 +1902,14 @@
           const splitSec = (now - state.startTime) / 1000;
           state.currentSplits.push(splitSec);
 
-          const progressRatio = state.index / TOTAL_BLOCKS;
+          const progressRatio = state.index / state.mode;
           playTapSound(expectedSide === BLUE, progressRatio);
           triggerHaptic(10);
 
-          el.hudRemaining.textContent = TOTAL_BLOCKS - state.index;
+          el.hudRemaining.textContent = state.mode - state.index;
           el.playerBar.style.width = `${progressRatio * 100}%`;
 
-          if (state.index >= TOTAL_BLOCKS) {
+          if (state.index >= state.mode) {
             finishGame(true, now);
           } else {
             renderQueue(false);
@@ -1585,35 +1930,36 @@
       function updateTimerLoop(now) {
         if (state.status !== 'playing') return;
 
+        const dict = t();
         state.elapsedMs = now - state.startTime;
         const sec = state.elapsedMs / 1000;
 
-        el.hudTimer.innerHTML = `${sec.toFixed(2)}<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">초</span>`;
+        el.hudTimer.innerHTML = `${sec.toFixed(2)}<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">${dict.unitSec}</span>`;
         if (sec > 0.05) {
           el.hudBps.textContent = (state.index / sec).toFixed(1);
         }
 
-        if (state.personalBest && state.personalBest.time > 0) {
-          const pb = state.personalBest;
+        const pb = state.personalBests[state.mode];
+        if (pb && pb.time > 0) {
           const ghostPct = Math.min(100, (sec / pb.time) * 100);
           el.ghostBar.style.width = `${ghostPct}%`;
 
-          let targetSecAtIndex = pb.time * (state.index / TOTAL_BLOCKS);
+          let targetSecAtIndex = pb.time * (state.index / state.mode);
           if (Array.isArray(pb.splits) && state.index > 0 && pb.splits[state.index - 1] !== undefined) {
             targetSecAtIndex = pb.splits[state.index - 1];
           }
 
           const delta = sec - targetSecAtIndex;
           if (delta <= -0.01) {
-            el.paceDeltaLabel.textContent = `${delta.toFixed(2)}초 빠름`;
+            el.paceDeltaLabel.textContent = dict.paceFaster(delta);
             el.paceDeltaLabel.className = 'font-mono-num text-emerald-400';
             el.playerBar.className = 'absolute top-0 left-0 h-full bg-emerald-400 rounded-full transition-none';
           } else if (delta >= 0.01) {
-            el.paceDeltaLabel.textContent = `+${delta.toFixed(2)}초 느림`;
+            el.paceDeltaLabel.textContent = dict.paceSlower(delta);
             el.paceDeltaLabel.className = 'font-mono-num text-rose-400';
             el.playerBar.className = 'absolute top-0 left-0 h-full bg-rose-400 rounded-full transition-none';
           } else {
-            el.paceDeltaLabel.textContent = '0.00초 동률';
+            el.paceDeltaLabel.textContent = dict.paceTie;
             el.paceDeltaLabel.className = 'font-mono-num text-slate-300';
           }
         }
@@ -1621,100 +1967,51 @@
         state.rafId = requestAnimationFrame(updateTimerLoop);
       }
 
-      function finishGame(isClear, endNow) {
-        if (state.rafId) {
-          cancelAnimationFrame(state.rafId);
-          state.rafId = null;
-        }
+      function renderResultModalContent(run) {
+        const dict = t();
+        const luckDisplay = getPatternLuckDisplay(run.patternLuckKey);
 
-        state.elapsedMs = state.startTime ? (endNow - state.startTime) : 0;
-        const finalSec = parseFloat((state.elapsedMs / 1000).toFixed(2));
-        const bps = finalSec > 0 ? (state.index / finalSec).toFixed(1) : '0.0';
+        el.resLuckBadge.textContent = luckDisplay.label;
+        el.resLuckBadge.className = `px-2.5 py-1 rounded-full text-xs font-extrabold ${luckDisplay.badgeClass}`;
 
-        el.hudTimer.innerHTML = `${finalSec.toFixed(2)}<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">초</span>`;
-        el.hudBps.textContent = bps;
+        el.resTime.textContent = `${run.time.toFixed(2)}${dict.unitSec}`;
+        el.resProgress.textContent = `${run.progress} / ${run.mode}`;
+        el.resBps.textContent = `${run.bps.toFixed(1)}/s`;
 
-        let isNewPb = false;
-        if (isClear) {
-          if (!state.personalBest || finalSec < state.personalBest.time) {
-            state.personalBest = {
-              time: finalSec,
-              splits: state.currentSplits.slice(),
-              patternStats: state.patternStats
-            };
-            safeSetLocal(STORAGE_KEYS.PB, state.personalBest);
-            isNewPb = true;
-          }
-        }
+        if (run.cleared) {
+          const { rank: rankObj, index: rankIndex, all: allRanks } = getAnimalRankForTime(run.time, run.mode);
 
-        const earned = isClear ? getAnimalRankForTime(finalSec) : null;
-
-        state.lastRun = {
-          cleared: isClear,
-          time: finalSec,
-          progress: state.index,
-          bps: parseFloat(bps),
-          patternStats: state.patternStats,
-          animalRank: earned ? earned.rank : null
-        };
-
-        // Pattern luck stats
-        el.resLuckBadge.textContent = state.patternStats.label;
-        el.resLuckBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold ${state.patternStats.badgeClass}`;
-        el.resSwitches.textContent = `${state.patternStats.switches} / 99`;
-        el.resMaxStreak.textContent = `${state.patternStats.maxStreak}개`;
-
-        el.resTime.textContent = `${finalSec.toFixed(2)}초`;
-        el.resProgress.textContent = `${state.index} / ${TOTAL_BLOCKS}`;
-        el.resBps.textContent = `${bps}/s`;
-
-        // Reset registration UI
-        el.submitSuccessBox.classList.add('hidden');
-        el.btnSubmitScore.disabled = false;
-        el.btnSubmitScore.textContent = '리더보드에 기록 남기기';
-
-        if (isClear) {
-          state.status = 'clear';
-          el.activeSlot.innerHTML = '';
-          el.upcomingStack.innerHTML = '';
-          playClearSound();
-          triggerHaptic([15, 30, 25]);
-
-          const rankObj = earned.rank;
-          const rankIndex = earned.index;
-
-          // Showcase large circular Animal Rank Badge + Metallic/Diamond border
           el.resultRankShowcase.classList.remove('hidden');
           el.resultRankShowcase.classList.add('flex');
           el.resultAnimalBadge.innerHTML = renderAnimalBadgeHtml(rankObj, 'rank-badge-lg');
           el.resultRankPill.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border mb-1 ${rankObj.pillClass}`;
-          el.resultRankPill.textContent = `${rankObj.animal} · ${rankObj.tier}`;
+          el.resultRankPill.textContent = `${rankObj.animalName} · ${rankObj.tierName}`;
 
           el.resultBadge.classList.add('hidden');
-          el.resultTitle.textContent = `${finalSec.toFixed(2)}초`;
-          el.resultSubtitle.textContent = isNewPb
-            ? '개인 최고 기록을 경신했습니다!'
-            : '100개 블록을 실수 없이 완주했습니다.';
+          el.resultTitle.textContent = `${run.time.toFixed(2)}${dict.unitSec}`;
+          el.resultSubtitle.textContent = run.isNewPb
+            ? dict.newBestSubtitle
+            : dict.clearSubtitle(run.mode);
 
-          // Motivating delta to next animal rank
           el.resultNextTierHint.classList.remove('hidden');
           if (rankIndex === 0) {
             el.resultNextTierHint.className = 'text-xs font-extrabold mt-2 px-3 py-1.5 rounded-xl bg-sky-400/10 border border-sky-300/30 text-sky-200 inline-block';
-            el.resultNextTierHint.textContent = '최고 랭크 달성!';
+            el.resultNextTierHint.textContent = dict.maxRankAchieved;
           } else {
-            const nextRank = ANIMAL_RANKS[rankIndex - 1];
-            const diff = Math.max(0.01, finalSec - nextRank.maxTime).toFixed(2);
+            const nextRank = allRanks[rankIndex - 1];
+            const diff = Math.max(0.01, run.time - nextRank.maxTime).toFixed(2);
             el.resultNextTierHint.className = 'text-xs font-bold mt-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 inline-block';
-            el.resultNextTierHint.innerHTML = `다음 랭크 <span class="text-white font-extrabold">${nextRank.animal}(${nextRank.tier})</span>까지 <span class="font-mono-num text-amber-300 font-extrabold">${diff}초</span> 단축`;
+            el.resultNextTierHint.innerHTML = dict.nextRankHint(nextRank.animalName, nextRank.tierName, diff);
           }
 
-          // Show registration form (Custom ID + Country ONLY)
-          el.submitFormSection.classList.remove('hidden');
-          el.submitPlayerId.value = state.profile.playerId || '';
-          el.submitCountry.value = state.profile.country || '대한민국';
+          if (state.submittedCurrentRun) {
+            el.submitFormSection.classList.add('hidden');
+            el.submitSuccessBox.classList.remove('hidden');
+          } else {
+            el.submitFormSection.classList.remove('hidden');
+            el.submitSuccessBox.classList.add('hidden');
+          }
         } else {
-          state.status = 'gameover';
-
           el.resultRankShowcase.classList.add('hidden');
           el.resultRankShowcase.classList.remove('flex');
           el.resultNextTierHint.classList.add('hidden');
@@ -1723,19 +2020,75 @@
           el.resultBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/30';
           el.resultBadge.textContent = 'GAME OVER';
           el.resultTitle.textContent = 'GAME OVER';
-          el.resultSubtitle.textContent = `${state.index} / 100 완료 · ${state.index + 1}번째 블록에서 실수했습니다.`;
+          el.resultSubtitle.textContent = dict.gameOverSubtitle(run.progress, run.mode);
 
           el.submitFormSection.classList.add('hidden');
+          el.submitSuccessBox.classList.add('hidden');
         }
+      }
+
+      function finishGame(isClear, endNow) {
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+
+        const dict = t();
+        state.elapsedMs = state.startTime ? (endNow - state.startTime) : 0;
+        const finalSec = parseFloat((state.elapsedMs / 1000).toFixed(2));
+        const bps = finalSec > 0 ? parseFloat((state.index / finalSec).toFixed(1)) : 0;
+
+        el.hudTimer.innerHTML = `${finalSec.toFixed(2)}<span class="text-xs sm:text-sm font-bold text-[#8B93A1] ml-0.5">${dict.unitSec}</span>`;
+        el.hudBps.textContent = bps.toFixed(1);
+
+        let isNewPb = false;
+        if (isClear) {
+          const curPb = state.personalBests[state.mode];
+          if (!curPb || finalSec < curPb.time) {
+            state.personalBests[state.mode] = {
+              time: finalSec,
+              splits: state.currentSplits.slice()
+            };
+            safeSetLocal(STORAGE_KEYS.PB_PREFIX + state.mode, state.personalBests[state.mode]);
+            isNewPb = true;
+          }
+        }
+
+        state.lastRun = {
+          cleared: isClear,
+          mode: state.mode,
+          time: finalSec,
+          progress: state.index,
+          bps,
+          isNewPb,
+          patternLuckKey: state.patternLuckKey
+        };
+
+        el.btnSubmitScore.disabled = false;
+        el.btnSubmitScore.textContent = dict.submitBtn;
+        el.submitPlayerId.value = state.profile.playerId || '';
+        el.submitCountry.value = state.profile.country || 'KR';
+
+        if (isClear) {
+          state.status = 'clear';
+          el.activeSlot.innerHTML = '';
+          el.upcomingStack.innerHTML = '';
+          playClearSound();
+          triggerHaptic([15, 30, 25]);
+        } else {
+          state.status = 'gameover';
+        }
+
+        renderResultModalContent(state.lastRun);
 
         setTimeout(() => {
           el.resultModal.classList.remove('hidden');
           el.resultModal.classList.add('flex');
-        }, isClear ? 110 : 270);
+        }, isClear ? 110 : 260);
       }
 
       // ==========================================
-      // 7. REAL-DATA LEADERBOARD (GLOBAL / COUNTRY / FRIENDS) & RANK GUIDE
+      // 9. REAL-DATA LEADERBOARD (PER-MODE 30/50/100) & RANK GUIDE
       // ==========================================
       function getDeduplicatedRankedList(records) {
         const bestByPlayer = new Map();
@@ -1759,15 +2112,15 @@
         return sorted;
       }
 
-      function getFilteredTierRecords(tier) {
-        const all = state.scores;
+      function getFilteredTierRecords(mode, tier) {
+        const all = state.scoresByMode[mode] || [];
 
         if (tier === 'global') {
           return getDeduplicatedRankedList(all);
         }
 
         if (tier === 'country') {
-          const targetCountry = state.filterCountry || state.profile.country || '대한민국';
+          const targetCountry = state.filterCountry || state.profile.country || 'KR';
           return getDeduplicatedRankedList(all.filter((r) => r.country === targetCountry));
         }
 
@@ -1786,20 +2139,22 @@
       }
 
       function findMyRankInList(list, targetPlayerId) {
+        const dict = t();
         const key = (targetPlayerId || '').trim().toLowerCase();
         if (!key) return { rank: null, nextGap: null };
         const idx = list.findIndex((r) => r.playerId.trim().toLowerCase() === key);
         if (idx === -1) return { rank: null, nextGap: null };
 
-        let nextGap = '현재 1위';
+        let nextGap = dict.rankTop1;
         if (idx > 0) {
           const diff = (list[idx].time - list[idx - 1].time).toFixed(2);
-          nextGap = `다음 순위까지 ${diff}초`;
+          nextGap = dict.nextGap(diff);
         }
         return { rank: idx + 1, nextGap };
       }
 
       function renderFilterBar() {
+        const dict = t();
         el.lbFilterBar.innerHTML = '';
 
         if (state.activeTier === 'global') {
@@ -1810,15 +2165,16 @@
         el.lbFilterBar.classList.remove('hidden');
 
         if (state.activeTier === 'country') {
-          const options = Object.keys(COUNTRY_FLAGS).map((c) => {
-            const selected = c === state.filterCountry ? 'selected' : '';
-            return `<option value="${c}" ${selected}>${COUNTRY_FLAGS[c]} ${c}</option>`;
+          const options = COUNTRIES.map((c) => {
+            const label = state.lang === 'en' ? c.en : c.ko;
+            const selected = c.code === state.filterCountry ? 'selected' : '';
+            return `<option value="${c.code}" ${selected}>${c.flag} ${label}</option>`;
           }).join('');
 
           el.lbFilterBar.innerHTML = `
-            <div class="flex items-center justify-between gap-2 bg-[#0e0f12] rounded-xl px-3 py-2 border border-white/[0.08]">
-              <span class="text-[11px] font-bold text-[#8B93A1]">국가 선택</span>
-              <select id="lbCountrySelect" class="bg-[#16181d] text-white text-xs font-bold px-2.5 py-1 rounded-lg border border-white/15 focus:outline-none">
+            <div class="flex items-center justify-between gap-2 bg-[#111214] rounded-xl px-3 py-2 border border-[#262930]">
+              <span class="text-[11px] font-bold text-[#8B93A1]">${dict.countryFilterLabel}</span>
+              <select id="lbCountrySelect" class="bg-[#191B1F] text-white text-xs font-bold px-2.5 py-1 rounded-lg border border-white/15 focus:outline-none">
                 ${options}
               </select>
             </div>
@@ -1833,25 +2189,25 @@
 
         if (state.activeTier === 'friends') {
           const chipsHtml = state.friends.map((fid) => `
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1e2128] text-xs font-bold text-slate-200 border border-white/10">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#22252B] text-xs font-bold text-slate-200 border border-white/10">
               <span>${escapeHtml(fid)}</span>
               <button type="button" data-remove-friend="${escapeHtml(fid)}" class="text-slate-400 hover:text-rose-400 ml-0.5 font-black">×</button>
             </span>
           `).join('');
 
           el.lbFilterBar.innerHTML = `
-            <div class="bg-[#0e0f12] rounded-xl p-2.5 border border-white/[0.08] space-y-2">
+            <div class="bg-[#111214] rounded-xl p-2.5 border border-[#262930] space-y-2">
               <div class="flex gap-1.5">
-                <input id="lbFriendInput" type="text" maxlength="16" placeholder="친구 아이디 입력 후 추가"
-                  class="flex-1 bg-[#16181d] text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-white/15 placeholder-slate-500 focus:outline-none" />
+                <input id="lbFriendInput" type="text" maxlength="16" placeholder="${dict.friendPlaceholder}"
+                  class="flex-1 bg-[#191B1F] text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-white/15 placeholder-slate-500 focus:outline-none" />
                 <button id="btnAddFriend" type="button"
-                  class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-200 text-[#0e0f12] text-xs font-extrabold transition-colors">
-                  추가
+                  class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-200 text-[#111214] text-xs font-extrabold transition-colors">
+                  ${dict.friendAddBtn}
                 </button>
               </div>
               ${state.friends.length > 0
                 ? `<div class="flex flex-wrap gap-1.5">${chipsHtml}</div>`
-                : '<div class="text-[11px] text-[#8B93A1]">친구의 아이디를 추가하면 나와 친구들의 실제 기록만 모아 비교합니다.</div>'}
+                : `<div class="text-[11px] text-[#8B93A1]">${dict.friendHint}</div>`}
             </div>
           `;
 
@@ -1861,7 +2217,7 @@
             if (!val) return;
             const exists = state.friends.some((f) => f.toLowerCase() === val.toLowerCase());
             if (exists) {
-              showToast('이미 추가된 친구 아이디입니다.');
+              showToast(t().toastFriendExists);
               return;
             }
             state.friends.push(val);
@@ -1889,22 +2245,23 @@
       }
 
       function renderLeaderboardListOnly() {
-        const list = getFilteredTierRecords(state.activeTier);
+        const dict = t();
+        const list = getFilteredTierRecords(state.lbMode, state.activeTier);
         const myKey = (state.profile.playerId || '').trim().toLowerCase();
         const myInfo = findMyRankInList(list, state.profile.playerId);
 
-        el.lbMyRank.textContent = myInfo.rank ? `${myInfo.rank}위` : '미등록';
-        el.lbNextGap.textContent = myInfo.rank ? myInfo.nextGap : '100블록 완주 후 등록';
+        el.lbMyRank.textContent = myInfo.rank ? dict.rankSuffix(myInfo.rank) : dict.unranked;
+        el.lbNextGap.textContent = myInfo.rank ? myInfo.nextGap : dict.completeToRegister(state.lbMode);
 
         el.lbList.innerHTML = '';
 
         if (list.length === 0) {
           const emptyMsg = state.activeTier === 'friends'
-            ? '등록된 친구 기록이 없습니다. 친구 아이디를 추가하거나 100개를 완주해 첫 기록을 남겨보세요!'
-            : '아직 등록된 실제 기록이 없습니다. 100개를 완주해 첫 기록을 남겨보세요!';
+            ? dict.emptyFriends(state.lbMode)
+            : dict.emptyGlobal(state.lbMode);
 
           el.lbList.innerHTML = `
-            <div class="py-10 px-4 text-center rounded-2xl bg-[#0e0f12] border border-white/[0.06]">
+            <div class="py-10 px-4 text-center rounded-2xl bg-[#111214] border border-[#262930]">
               <div class="text-xs font-semibold text-[#8B93A1] leading-relaxed">${emptyMsg}</div>
             </div>
           `;
@@ -1914,13 +2271,13 @@
         list.forEach((entry, i) => {
           const rank = i + 1;
           const isMe = myKey && entry.playerId.trim().toLowerCase() === myKey;
-          const flag = COUNTRY_FLAGS[entry.country] || '🌐';
-          const { rank: animalRank } = getAnimalRankForTime(entry.time);
+          const cDisp = getCountryDisplay(entry.country, state.lang);
+          const { rank: animalRank } = getAnimalRankForTime(entry.time, state.lbMode);
 
           const row = document.createElement('div');
           row.className = isMe
-            ? 'flex items-center justify-between px-3 py-2.5 rounded-2xl bg-[#3676F5]/15 border border-[#3676F5]'
-            : 'flex items-center justify-between px-3 py-2.5 rounded-2xl bg-[#0e0f12] border border-white/[0.06]';
+            ? 'flex items-center justify-between px-3 py-2.5 rounded-2xl bg-[#3B82F6]/15 border border-[#3B82F6]'
+            : 'flex items-center justify-between px-3 py-2.5 rounded-2xl bg-[#111214] border border-[#262930]';
 
           const rankNumColor = rank === 1
             ? 'text-amber-300'
@@ -1937,17 +2294,17 @@
               <div class="min-w-0">
                 <div class="text-sm font-extrabold text-white flex items-center gap-1.5 truncate">
                   <span class="truncate">${escapeHtml(entry.playerId)}</span>
-                  ${isMe ? '<span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-[#3676F5] text-white font-bold">ME</span>' : ''}
+                  ${isMe ? '<span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-[#3B82F6] text-white font-bold">ME</span>' : ''}
                 </div>
                 <div class="text-[11px] font-medium text-[#8B93A1] truncate flex items-center gap-1">
-                  <span>${flag} ${escapeHtml(entry.country)}</span>
+                  <span>${cDisp.flag} ${escapeHtml(cDisp.name)}</span>
                   <span class="opacity-40">·</span>
-                  <span class="${animalRank.accentText} font-semibold">${animalRank.animal}</span>
+                  <span class="${animalRank.accentText} font-semibold">${animalRank.animalName}</span>
                 </div>
               </div>
             </div>
-            <div class="font-mono-num text-sm sm:text-base font-black shrink-0 ml-2 ${isMe ? 'text-[#6FA1FF]' : 'text-slate-100'}">
-              ${entry.time.toFixed(2)}초
+            <div class="font-mono-num text-sm sm:text-base font-black shrink-0 ml-2 ${isMe ? 'text-[#60A5FA]' : 'text-slate-100'}">
+              ${entry.time.toFixed(2)}${dict.unitSec}
             </div>
           `;
           el.lbList.appendChild(row);
@@ -1955,16 +2312,21 @@
       }
 
       function renderRankGuide() {
-        el.rankGuideList.innerHTML = ANIMAL_RANKS.map((r) => `
-          <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-[#0e0f12] border border-white/[0.07]">
+        const dict = t();
+        const ranks = getRanksForMode(state.lbMode);
+        el.lblRankGuideTitle.textContent = dict.rankGuideTitle(state.lbMode);
+        el.lblRankGuideSub.textContent = dict.rankGuideSub(state.lbMode);
+
+        el.rankGuideList.innerHTML = ranks.map((r) => `
+          <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-[#111214] border border-[#262930]">
             <div class="flex items-center gap-3 min-w-0">
               ${renderAnimalBadgeHtml(r, 'rank-badge-md')}
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-sm font-black text-white">${r.animal}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${r.pillClass}">${r.tier}</span>
+                  <span class="text-sm font-black text-white">${r.animalName}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${r.pillClass}">${r.tierName}</span>
                 </div>
-                <div class="text-[11px] text-[#8B93A1] font-medium mt-0.5">100블록 완주 기준</div>
+                <div class="text-[11px] text-[#8B93A1] font-medium mt-0.5">${dict.rankGuideRowSub(state.lbMode)}</div>
               </div>
             </div>
             <div class="font-mono-num text-xs sm:text-sm font-extrabold ${r.accentText} shrink-0">
@@ -1974,11 +2336,22 @@
         `).join('');
       }
 
+      function updateLbModeTabsUI() {
+        el.lbModeTabs.forEach((btn) => {
+          const m = Number(btn.dataset.lbMode);
+          const selected = m === state.lbMode;
+          btn.className = selected
+            ? 'lb-mode-tab py-1.5 rounded-xl text-xs font-extrabold transition-all bg-white text-[#111214] shadow-sm'
+            : 'lb-mode-tab py-1.5 rounded-xl text-xs font-extrabold transition-all text-[#8B93A1] hover:text-white';
+        });
+      }
+
       function setRankGuideMode(show) {
         state.showingRankGuide = show;
+        updateLbModeTabsUI();
 
         if (show) {
-          el.btnToggleRankGuide.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold border border-white bg-white text-[#0e0f12] transition-colors';
+          el.btnToggleRankGuide.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold border border-white bg-white text-[#111214] transition-colors';
           el.lbLocalInfoBanner.classList.add('hidden');
           el.lbTabsWrap.classList.add('hidden');
           el.lbFilterBar.classList.add('hidden');
@@ -1987,7 +2360,7 @@
           el.rankGuidePanel.classList.remove('hidden');
           renderRankGuide();
         } else {
-          el.btnToggleRankGuide.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold border border-white/15 bg-[#1e2128] text-slate-200 hover:bg-[#272b34] transition-colors';
+          el.btnToggleRankGuide.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold border border-white/15 bg-[#22252B] text-slate-200 hover:bg-[#2B2F37] transition-colors';
           el.rankGuidePanel.classList.add('hidden');
           el.lbTabsWrap.classList.remove('hidden');
           el.lbMySummary.classList.remove('hidden');
@@ -2000,11 +2373,12 @@
       }
 
       function renderLeaderboard() {
+        updateLbModeTabsUI();
         el.lbTabs.forEach((btn) => {
           const selected = btn.dataset.tier === state.activeTier;
           btn.className = selected
-            ? 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-white text-[#0e0f12] shadow-sm'
-            : 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-[#1e2128] text-[#8B93A1] hover:text-white';
+            ? 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-white text-[#111214] shadow-sm'
+            : 'lb-tab py-2 rounded-xl text-xs font-extrabold transition-all bg-[#22252B] text-[#8B93A1] hover:text-white';
         });
 
         renderFilterBar();
@@ -2020,7 +2394,7 @@
       }
 
       // ==========================================
-      // 8. CLIPBOARD SHARE & TOAST (NO ALERT)
+      // 10. CLIPBOARD SHARE & TOAST (NO ALERT)
       // ==========================================
       let toastTimer = null;
       function showToast(msg) {
@@ -2035,16 +2409,21 @@
       }
 
       function copyShareSummary() {
+        const dict = t();
         if (!state.lastRun) {
-          showToast('복사할 기록이 없습니다.');
+          showToast(dict.toastNoRecord);
           return;
         }
         const run = state.lastRun;
-        const ps = run.patternStats;
-        const rankText = run.animalRank ? ` (${run.animalRank.animal} · ${run.animalRank.tier})` : '';
-        const text = run.cleared
-          ? `[SPLIT 100] 100 블록 완주!\n기록: ${run.time.toFixed(2)}초${rankText} · ${run.bps.toFixed(1)}/s\n이번 판 패턴 운: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)`
-          : `[SPLIT 100] GAME OVER · ${run.progress}/100 (${run.time.toFixed(2)}초)\n이번 판 패턴 운: ${ps.label} (색 전환 ${ps.switches}회 / 최대 연속 ${ps.maxStreak}개)`;
+        const luckLabel = getPatternLuckDisplay(run.patternLuckKey).label;
+        let text = '';
+
+        if (run.cleared) {
+          const { rank } = getAnimalRankForTime(run.time, run.mode);
+          text = dict.shareClear(run.mode, run.time.toFixed(2), rank.animalName, rank.tierName, run.bps.toFixed(1), luckLabel);
+        } else {
+          text = dict.shareFail(run.mode, run.progress, run.time.toFixed(2), luckLabel);
+        }
 
         const textarea = document.createElement('textarea');
         textarea.value = text;
@@ -2055,15 +2434,15 @@
 
         try {
           document.execCommand('copy');
-          showToast('기록이 클립보드에 복사되었습니다.');
+          showToast(dict.toastCopied);
         } catch (e) {
-          showToast('복사에 실패했습니다.');
+          showToast(dict.toastCopyFail);
         }
         document.body.removeChild(textarea);
       }
 
       // ==========================================
-      // 9. EVENT BINDINGS
+      // 11. EVENT BINDINGS
       // ==========================================
       function updateSoundUI() {
         if (state.soundEnabled) {
@@ -2076,6 +2455,7 @@
       }
 
       function openLeaderboard() {
+        state.lbMode = state.mode;
         setRankGuideMode(false);
         el.leaderboardModal.classList.remove('hidden');
         el.leaderboardModal.classList.add('flex');
@@ -2085,6 +2465,42 @@
         el.leaderboardModal.classList.add('hidden');
         el.leaderboardModal.classList.remove('flex');
       }
+
+      // Language Switcher
+      el.btnLangKo.addEventListener('click', () => {
+        state.lang = 'ko';
+        try { localStorage.setItem(STORAGE_KEYS.LANG, 'ko'); } catch (e) {}
+        applyLanguage();
+      });
+
+      el.btnLangEn.addEventListener('click', () => {
+        state.lang = 'en';
+        try { localStorage.setItem(STORAGE_KEYS.LANG, 'en'); } catch (e) {}
+        applyLanguage();
+      });
+
+      // Block-Count Mode Selector (30 / 50 / 100)
+      el.modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = Number(btn.dataset.mode);
+          if (m !== state.mode) {
+            setGameMode(m);
+          }
+        });
+      });
+
+      // Leaderboard Mode Tabs (30 / 50 / 100)
+      el.lbModeTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.lbMode = Number(btn.dataset.lbMode);
+          if (state.showingRankGuide) {
+            updateLbModeTabsUI();
+            renderRankGuide();
+          } else {
+            renderLeaderboard();
+          }
+        });
+      });
 
       // Zero-latency pointerdown gameplay inputs
       el.zoneLeft.addEventListener('pointerdown', (e) => {
@@ -2139,52 +2555,55 @@
 
       // Clear Screen Custom ID & Country Registration
       el.btnSubmitScore.addEventListener('click', async () => {
+        const dict = t();
         if (state.submittedCurrentRun || !state.lastRun || !state.lastRun.cleared) return;
 
         const rawId = el.submitPlayerId.value.trim();
         if (!rawId) {
-          showToast('등록할 아이디를 입력해 주세요.');
+          showToast(dict.toastEnterId);
           el.submitPlayerId.focus();
           return;
         }
 
-        const country = sanitizeCountry(el.submitCountry.value || '대한민국');
+        const countryCode = normalizeCountryCode(el.submitCountry.value || 'KR');
 
         el.btnSubmitScore.disabled = true;
-        el.btnSubmitScore.textContent = '등록 중...';
+        el.btnSubmitScore.textContent = dict.submittingBtn;
 
         try {
-          await submitRealScore(rawId, country, state.lastRun);
+          await submitRealScore(rawId, countryCode, state.lastRun);
           state.submittedCurrentRun = true;
 
-          const previewPool = state.scores.some(
+          const modePool = state.scoresByMode[state.lastRun.mode] || [];
+          const previewPool = modePool.some(
             (s) => s.playerId.toLowerCase() === rawId.toLowerCase() && s.time === state.lastRun.time
           )
-            ? state.scores
+            ? modePool
             : [
-                ...state.scores,
+                ...modePool,
                 {
                   playerId: rawId,
-                  country,
+                  country: countryCode,
                   time: state.lastRun.time,
                   createdAt: Date.now()
                 }
               ];
 
           const globalList = getDeduplicatedRankedList(previewPool);
-          const countryList = getDeduplicatedRankedList(previewPool.filter((r) => r.country === country));
+          const countryList = getDeduplicatedRankedList(previewPool.filter((r) => r.country === countryCode));
           const globalRank = findMyRankInList(globalList, rawId).rank;
           const countryRank = findMyRankInList(countryList, rawId).rank;
+          const countryName = getCountryDisplay(countryCode, state.lang).name;
 
           el.submitFormSection.classList.add('hidden');
           el.submitSuccessBox.classList.remove('hidden');
-          el.submitSuccessRank.textContent = `${rawId} · 글로벌 ${globalRank}위 / ${country} ${countryRank}위`;
-          showToast('리더보드에 기록이 등록되었습니다!');
+          el.submitSuccessRank.textContent = dict.submitRankSummary(rawId, globalRank, countryName, countryRank);
+          showToast(dict.toastSubmitted);
         } catch (err) {
           console.error('Score submit error:', err);
           el.btnSubmitScore.disabled = false;
-          el.btnSubmitScore.textContent = '리더보드에 기록 남기기';
-          showToast('등록 중 오류가 발생했습니다. 다시 시도해 주세요.');
+          el.btnSubmitScore.textContent = dict.submitBtn;
+          showToast(dict.toastSubmitErr);
         }
       });
 
@@ -2229,6 +2648,7 @@
 
       // Boot sequence
       loadLocalPreferences();
+      applyLanguage();
       initRound();
       initFirebaseBackend();
     })();
