@@ -14,9 +14,9 @@
   <style>
     :root {
       --bg-main: #0d0f14;
-      --bg-card: #151922;
-      --bg-elev: #1e2330;
-      --border-sub: #262c3a;
+      --bg-card: #161a23;
+      --bg-elev: #1f2533;
+      --border-sub: #272e3e;
       --text-main: #f3f4f6;
       --text-muted: #8b93a7;
       --red: #ef4444;
@@ -24,20 +24,32 @@
       --blue: #3b82f6;
       --blue-dark: #1d4ed8;
     }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
     }
-    input { user-select: text; -webkit-user-select: text; }
+
+    input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%;
-      overflow: hidden; overscroll-behavior: none;
-      background: var(--bg-main); color: var(--text-main);
-      font-family: 'Noto Sans KR', 'Inter', -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       touch-action: manipulation;
     }
+
     .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
     .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
@@ -46,33 +58,52 @@
     /* Kinetic Title Background & Hero */
     .kinetic-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .hero-stage {
-      position: relative; width: 100%; max-width: 310px; height: 128px; margin: 0 auto;
-      overflow: hidden; border-radius: 22px; pointer-events: none;
-      background: radial-gradient(circle at 50% 65%, rgba(255,255,255,0.04) 0%, rgba(13,15,20,0.96) 75%);
-      border: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+      width: 100%;
+      max-width: 312px;
+      height: 128px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 22px;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 65%, rgba(255,255,255,0.045) 0%, rgba(13,15,20,0.97) 75%);
+      border: 1px solid rgba(255,255,255,0.08);
     }
     .hero-divider {
-      position: absolute; left: 50%; top: 14%; bottom: 14%; width: 2px; transform: translateX(-50%);
-      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.45), transparent);
+      position: absolute;
+      left: 50%;
+      top: 12%;
+      bottom: 12%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.55), transparent);
+      box-shadow: 0 0 12px rgba(255,255,255,0.35);
     }
     .hero-node {
-      position: absolute; left: 50%; top: 64%; width: 10px; height: 10px;
-      transform: translate(-50%,-50%) rotate(45deg); background: #fff; border-radius: 2px;
-      box-shadow: 0 0 14px rgba(255,255,255,0.75); z-index: 4;
+      position: absolute;
+      left: 50%;
+      top: 64%;
+      width: 10px;
+      height: 10px;
+      transform: translate(-50%,-50%) rotate(45deg);
+      background: #ffffff;
+      border-radius: 2px;
+      box-shadow: 0 0 16px rgba(255,255,255,0.85);
+      z-index: 4;
     }
     @keyframes kLeft {
       0% { transform: translate(-50%,-24px) scale(0.75); opacity: 0; }
       18% { transform: translate(-50%,14px) scale(0.92); opacity: 0.95; }
       45% { transform: translate(-50%,70px) scale(1); opacity: 1; }
-      78% { transform: translate(calc(-50% - 120px),70px) scale(0.86); opacity: 0.75; }
-      100% { transform: translate(calc(-50% - 160px),70px) scale(0.74); opacity: 0; }
+      78% { transform: translate(calc(-50% - 122px),70px) scale(0.86); opacity: 0.78; }
+      100% { transform: translate(calc(-50% - 164px),70px) scale(0.74); opacity: 0; }
     }
     @keyframes kRight {
       0% { transform: translate(-50%,-24px) scale(0.75); opacity: 0; }
       18% { transform: translate(-50%,14px) scale(0.92); opacity: 0.95; }
       45% { transform: translate(-50%,70px) scale(1); opacity: 1; }
-      78% { transform: translate(calc(-50% + 120px),70px) scale(0.86); opacity: 0.75; }
-      100% { transform: translate(calc(-50% + 160px),70px) scale(0.74); opacity: 0; }
+      78% { transform: translate(calc(-50% + 122px),70px) scale(0.86); opacity: 0.78; }
+      100% { transform: translate(calc(-50% + 164px),70px) scale(0.74); opacity: 0; }
     }
     .k-block { position: absolute; left: 50%; top: 0; width: 56px; height: 22px; border-radius: 7px; z-index: 3; }
     .k-red { background: var(--red); box-shadow: 0 3px 0 var(--red-dark); animation: kLeft 2.4s cubic-bezier(0.32,0,0.2,1) infinite; }
@@ -83,8 +114,12 @@
     .block-blue { background: var(--blue); box-shadow: 0 7px 0 var(--blue-dark), 0 12px 26px rgba(59,130,246,0.22); }
     .block-error { outline: 3px solid #fbbf24; box-shadow: 0 0 0 6px rgba(251,191,36,0.25), 0 7px 0 #92400e !important; }
     .target-frame {
-      position: relative; z-index: 20; padding: 8px; border-radius: 28px;
-      background: rgba(255,255,255,0.03); border: 1.5px solid rgba(255,255,255,0.2);
+      position: relative;
+      z-index: 20;
+      padding: 8px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.03);
+      border: 1.5px solid rgba(255,255,255,0.2);
       box-shadow: 0 0 32px rgba(0,0,0,0.55);
     }
     .active-block-size {
@@ -92,6 +127,7 @@
       height: clamp(88px, 13vh, 114px);
       border-radius: 22px;
     }
+
     @keyframes flyL {
       0% { transform: translate(-50%,0) scale(0.96); opacity: 0.62; }
       100% { transform: translate(calc(-50% - 190px),0) scale(0.8); opacity: 0; }
@@ -102,6 +138,7 @@
     }
     .fly-left { animation: flyL 0.13s cubic-bezier(0.22,1,0.36,1) forwards; }
     .fly-right { animation: flyR 0.13s cubic-bezier(0.22,1,0.36,1) forwards; }
+
     @keyframes shake {
       0%,100% { transform: translateX(0); }
       20% { transform: translateX(-10px); }
@@ -124,10 +161,10 @@
       display: flex; align-items: center; justify-content: center;
       box-shadow: inset 0 1px 2px rgba(255,255,255,0.16), inset 0 -2px 5px rgba(0,0,0,0.65);
     }
-    .badge-xs { width: 30px; height: 30px; padding: 2px; }
-    .badge-sm { width: 38px; height: 38px; padding: 2.5px; }
-    .badge-md { width: 46px; height: 46px; padding: 3px; }
-    .badge-lg { width: 84px; height: 84px; padding: 4px; }
+    .badge-xs { width: 32px; height: 32px; padding: 2px; }
+    .badge-sm { width: 40px; height: 40px; padding: 2.5px; }
+    .badge-md { width: 48px; height: 48px; padding: 3px; }
+    .badge-lg { width: 86px; height: 86px; padding: 4px; }
 
     .tier-bronze { background: linear-gradient(135deg,#f0be8e,#a5602d 38%,#e2a26b 58%,#6d3a15 84%,#c98149); box-shadow: 0 2px 10px rgba(180,102,46,0.3); }
     .tier-silver { background: linear-gradient(135deg,#f8fafc,#9ca3af 38%,#e5e7eb 58%,#64748b 84%,#d1d5db); box-shadow: 0 2px 10px rgba(203,213,225,0.25); }
@@ -135,9 +172,10 @@
     .tier-platinum { background: linear-gradient(135deg,#ffffff,#94a3b8 32%,#e2e8f0 52%,#475569 78%,#f1f5f9); box-shadow: 0 0 14px rgba(226,232,240,0.35); }
     .tier-emerald { background: linear-gradient(135deg,#a7f3d0,#059669 32%,#34d399 54%,#064e3b 82%,#6ee7b7); box-shadow: 0 0 15px rgba(16,185,129,0.38); }
     .tier-ruby { background: linear-gradient(135deg,#fda4af,#e11d48 30%,#ff4d6d 52%,#881337 82%,#fb7185); box-shadow: 0 0 17px rgba(244,63,94,0.44); }
+
     @keyframes dPulse {
       0%,100% { box-shadow: 0 0 14px rgba(125,211,252,0.55), 0 0 26px rgba(165,180,252,0.32); }
-      50% { box-shadow: 0 0 20px rgba(186,230,253,0.8), 0 0 34px rgba(196,181,253,0.48); }
+      50% { box-shadow: 0 0 20px rgba(186,230,253,0.82), 0 0 34px rgba(196,181,253,0.5); }
     }
     @keyframes dSweep {
       0% { transform: translateX(-140%) rotate(25deg); }
@@ -148,14 +186,42 @@
       animation: dPulse 2.4s ease-in-out infinite;
     }
     .tier-diamond .rank-core::after {
-      content: ''; position: absolute; inset: -40%; width: 48%; pointer-events: none;
+      content: '';
+      position: absolute;
+      inset: -40%;
+      width: 48%;
+      pointer-events: none;
       background: linear-gradient(90deg,transparent,rgba(224,242,254,0.45),transparent);
       animation: dSweep 2.6s ease-in-out infinite;
     }
 
+    /* Reliable Rank List Container Sizing for iOS KakaoTalk & Safari WebViews */
+    .rank-list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-height: 240px;
+      max-height: 52vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .loader-spin {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 2.5px solid rgba(255,255,255,0.16);
+      border-top-color: #ffffff;
+      animation: spin 0.75s linear infinite;
+    }
+
     .custom-scroll::-webkit-scrollbar { width: 5px; }
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #33394a; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #333b4d; border-radius: 9999px; }
   </style>
 </head>
 <body class="h-[100dvh] w-full overflow-hidden bg-[#0d0f14] text-[#f3f4f6]">
@@ -168,7 +234,7 @@
     </div>
 
     <!-- Saved Player Pill -->
-    <div id="mainUserPill" class="hidden absolute top-4 safe-top z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151922] border border-[#262c3a] shadow-lg">
+    <div id="mainUserPill" class="hidden absolute top-4 safe-top z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161a23] border border-[#272e3e] shadow-lg">
       <span id="mainUserText" class="text-xs font-extrabold text-white"></span>
       <span class="text-slate-600 text-xs">·</span>
       <button id="btnMainChangeProfile" type="button" class="text-[11px] font-bold text-slate-400 hover:text-white transition-colors">변경</button>
@@ -191,7 +257,7 @@
         <span class="text-5xl sm:text-6xl font-black font-mono-num bg-gradient-to-r from-[#ef4444] via-white to-[#3b82f6] bg-clip-text text-transparent">100</span>
       </div>
 
-      <div class="mt-2.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151922] border border-[#262c3a]">
+      <div class="mt-2.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161a23] border border-[#272e3e]">
         <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
         <span id="txtMainSubtitle" class="text-xs font-extrabold tracking-wide text-slate-300">빨강 왼쪽 · 파랑 오른쪽</span>
         <span class="w-2 h-2 rounded-full bg-[#3b82f6]"></span>
@@ -204,7 +270,7 @@
           게임 시작
         </button>
         <button id="btnMainSettings" type="button"
-          class="w-full py-3.5 rounded-2xl bg-[#151922] hover:bg-[#1e2330] active:scale-[0.985] text-white border border-[#262c3a] font-extrabold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
+          class="w-full py-3.5 rounded-2xl bg-[#161a23] hover:bg-[#1f2533] active:scale-[0.985] text-white border border-[#272e3e] font-extrabold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -212,7 +278,7 @@
           <span id="txtMainSettings">설정</span>
         </button>
         <button id="btnMainRank" type="button"
-          class="w-full py-3.5 rounded-2xl bg-[#151922] hover:bg-[#1e2330] active:scale-[0.985] text-white border border-[#262c3a] font-extrabold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
+          class="w-full py-3.5 rounded-2xl bg-[#161a23] hover:bg-[#1f2533] active:scale-[0.985] text-white border border-[#272e3e] font-extrabold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
           <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
           </svg>
@@ -224,15 +290,15 @@
 
   <!-- ==================== 2. MODE SELECTION SCREEN ==================== -->
   <section id="screenModeSelect" class="hidden h-full w-full flex flex-col bg-[#0d0f14]">
-    <header class="w-full bg-[#151922]/95 border-b border-[#262c3a] px-4 pb-3 safe-top">
+    <header class="w-full bg-[#161a23]/95 border-b border-[#272e3e] px-4 pb-3 safe-top">
       <div class="max-w-md mx-auto flex items-center justify-between gap-2">
         <button id="btnModeBackMain" type="button"
-          class="px-3 py-1.5 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-xs font-extrabold text-slate-200 transition-colors">
+          class="px-3 py-1.5 rounded-xl bg-[#1f2533] hover:bg-[#2a3140] border border-[#272e3e] text-xs font-extrabold text-slate-200 transition-colors">
           ← 메인
         </button>
-        <h2 id="txtModeSelectTitle" class="text-sm sm:text-base font-black text-white">블록 수 선택</h2>
+        <h2 id="txtModeSelectTitle" class="text-sm sm:text-base font-black text-white">블록 선택</h2>
         <button id="modeUserBadge" type="button"
-          class="px-2.5 py-1 rounded-xl bg-[#0d0f14] hover:bg-[#1e2330] border border-[#262c3a] text-xs font-extrabold text-white truncate max-w-[140px] transition-colors">
+          class="px-2.5 py-1 rounded-xl bg-[#0d0f14] hover:bg-[#1f2533] border border-[#272e3e] text-xs font-extrabold text-white truncate max-w-[140px] transition-colors">
         </button>
       </div>
     </header>
@@ -246,20 +312,20 @@
 
   <!-- ==================== 3. GAMEPLAY SCREEN ==================== -->
   <section id="screenPlay" class="hidden h-full w-full flex flex-col overflow-hidden bg-[#0d0f14]">
-    <header class="relative z-30 w-full bg-[#151922]/95 border-b border-[#262c3a] px-3.5 pb-2 sm:px-6 safe-top">
+    <header class="relative z-30 w-full bg-[#161a23]/95 border-b border-[#272e3e] px-3.5 pb-2 sm:px-6 safe-top">
       <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
         <button id="btnPlayBackMode" type="button"
-          class="px-2.5 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-xs font-extrabold text-slate-200">
+          class="px-2.5 py-1 rounded-xl bg-[#1f2533] hover:bg-[#2a3140] border border-[#272e3e] text-xs font-extrabold text-slate-200">
           ← 모드
         </button>
         <div class="flex items-center gap-3">
           <div id="txtPlayCounter" class="font-mono-num text-sm font-extrabold text-slate-200">0 / 100</div>
-          <div class="h-4 w-px bg-[#262c3a]"></div>
+          <div class="h-4 w-px bg-[#272e3e]"></div>
           <div class="text-right min-w-[74px]">
             <div id="txtPlayTimer" class="font-mono-num text-xl sm:text-2xl font-black text-white leading-none">0.00</div>
           </div>
         </div>
-        <div id="txtGhostPace" class="font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] text-slate-400 min-w-[66px] text-center">
+        <div id="txtGhostPace" class="font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0d0f14] border border-[#272e3e] text-slate-400 min-w-[66px] text-center">
           --
         </div>
       </div>
@@ -274,7 +340,7 @@
       <div id="arenaTouchLeft" class="absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer"></div>
       <div id="arenaTouchRight" class="absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer"></div>
 
-      <!-- Flying Trail Container (subtle block afterimage only, NO full-screen flash) -->
+      <!-- Flying Trail Container (light fly-away ghost block only, NO full-screen flash) -->
       <div id="trailLayer" class="pointer-events-none absolute inset-0 z-20 overflow-hidden"></div>
 
       <!-- Block Queue Stack -->
@@ -287,7 +353,7 @@
     </div>
 
     <!-- Bottom Split Control Pads -->
-    <div class="relative z-30 w-full px-4 pb-2.5 safe-bottom bg-[#151922]/90 border-t border-[#262c3a]">
+    <div class="relative z-30 w-full px-4 pb-2.5 safe-bottom bg-[#161a23]/90 border-t border-[#272e3e]">
       <div class="max-w-md mx-auto grid grid-cols-2 gap-3 pt-2.5">
         <button id="btnPadLeft" type="button"
           class="pad-red h-14 sm:h-16 rounded-2xl flex items-center justify-center text-white font-black text-base sm:text-lg tracking-wider">
@@ -303,7 +369,7 @@
 
   <!-- ==================== 4. RESULT OVERLAY (CLEAR / GAME OVER) ==================== -->
   <div id="overlayResult" class="hidden fixed inset-0 z-40 bg-[#0d0f14]/92 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-sm bg-[#151922] border border-[#262c3a] rounded-3xl p-5 shadow-2xl my-auto">
+    <div class="w-full max-w-sm bg-[#161a23] border border-[#272e3e] rounded-3xl p-5 shadow-2xl my-auto">
       <!-- Clear View -->
       <div id="resultClearView" class="hidden flex flex-col items-center text-center">
         <div id="resClearModeTag" class="text-[11px] font-black tracking-widest uppercase text-slate-400 mb-2">SPLIT 100 · 100개</div>
@@ -313,15 +379,15 @@
 
         <div id="resClearTime" class="font-mono-num text-5xl font-black text-white tracking-tight">0.00s</div>
         <div class="mt-2 flex items-center justify-center gap-3 text-xs font-bold text-slate-300">
-          <span id="resClearSpeed" class="font-mono-num px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a]">0.0/s</span>
-          <span id="resGlobalRank" class="font-mono-num px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] text-amber-300">#1</span>
+          <span id="resClearSpeed" class="font-mono-num px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#272e3e]">0.0/s</span>
+          <span id="resGlobalRank" class="font-mono-num px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#272e3e] text-amber-300">#1</span>
         </div>
 
         <!-- Locked Player Info (Country + ID ONLY) -->
-        <div id="resLockedPlayer" class="mt-3 px-3.5 py-1.5 rounded-full bg-[#0d0f14] border border-[#262c3a] text-xs font-extrabold text-slate-200"></div>
+        <div id="resLockedPlayer" class="mt-3 px-3.5 py-1.5 rounded-full bg-[#0d0f14] border border-[#272e3e] text-xs font-extrabold text-slate-200"></div>
 
         <!-- Pattern Luck Box (Badge ONLY) -->
-        <div class="w-full mt-3.5 p-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a]">
+        <div class="w-full mt-3.5 p-3 rounded-2xl bg-[#0d0f14] border border-[#272e3e]">
           <div id="txtResLuckLabel" class="text-[11px] font-bold text-[#8b93a7] mb-1">이번 판 패턴 운</div>
           <div id="resClearLuckBadge" class="text-sm font-black text-white"></div>
         </div>
@@ -336,7 +402,7 @@
             새도전
           </button>
           <button id="btnResClearRank" type="button"
-            class="py-3 rounded-2xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-white font-extrabold text-sm">
+            class="py-3 rounded-2xl bg-[#1f2533] hover:bg-[#2a3140] border border-[#272e3e] text-white font-extrabold text-sm">
             랭크
           </button>
         </div>
@@ -347,7 +413,7 @@
         <div class="text-3xl font-black text-[#ef4444] tracking-tight">GAME OVER</div>
         <div id="resFailProgress" class="font-mono-num text-2xl font-black text-white mt-2">0 / 100</div>
 
-        <div class="w-full mt-4 p-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a]">
+        <div class="w-full mt-4 p-3 rounded-2xl bg-[#0d0f14] border border-[#272e3e]">
           <div id="txtFailLuckLabel" class="text-[11px] font-bold text-[#8b93a7] mb-1">이번 판 패턴 운</div>
           <div id="resFailLuckBadge" class="text-sm font-black text-white"></div>
         </div>
@@ -358,7 +424,7 @@
             새도전
           </button>
           <button id="btnResFailHome" type="button"
-            class="py-3.5 rounded-2xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-white font-extrabold text-sm">
+            class="py-3.5 rounded-2xl bg-[#1f2533] hover:bg-[#2a3140] border border-[#272e3e] text-white font-extrabold text-sm">
             메인
           </button>
         </div>
@@ -368,11 +434,11 @@
 
   <!-- ==================== 5. PLAYER SETUP MODAL (NO PASSWORD, NO BACKDROP CLOSE) ==================== -->
   <div id="modalPlayer" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#151922] border border-[#262c3a] rounded-3xl p-5 shadow-2xl">
+    <div class="w-full max-w-sm bg-[#161a23] border border-[#272e3e] rounded-3xl p-5 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 id="txtPlayerModalTitle" class="text-base font-black text-white">플레이어 설정</h3>
         <button id="btnPlayerClose" type="button"
-          class="px-3 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
+          class="px-3 py-1 rounded-xl bg-[#1f2533] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
           닫기
         </button>
       </div>
@@ -381,20 +447,20 @@
         <div>
           <label id="txtPlayerIdLabel" class="block text-xs font-bold text-[#8b93a7] mb-1.5">아이디 (최대 10자, 공백 불가)</label>
           <input id="inputPlayerId" type="text" maxlength="10" autocomplete="off" placeholder="PlayerID"
-            class="w-full px-3.5 py-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a] focus:border-white/50 outline-none text-sm font-extrabold text-white" />
+            class="w-full px-3.5 py-3 rounded-2xl bg-[#0d0f14] border border-[#272e3e] focus:border-white/50 outline-none text-sm font-extrabold text-white" />
         </div>
 
         <!-- Custom Country Dropdown (NO native <select>) -->
         <div class="relative">
           <label id="txtPlayerCountryLabel" class="block text-xs font-bold text-[#8b93a7] mb-1.5">국가</label>
           <button id="btnCountryToggle" type="button"
-            class="w-full px-3.5 py-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a] hover:border-white/30 flex items-center justify-between text-sm font-extrabold text-white">
+            class="w-full px-3.5 py-3 rounded-2xl bg-[#0d0f14] border border-[#272e3e] hover:border-white/30 flex items-center justify-between text-sm font-extrabold text-white">
             <span id="selectedCountryDisplay">🇰🇷 대한민국</span>
             <span class="text-xs text-slate-400">▼</span>
           </button>
-          <div id="countryDropdownPanel" class="hidden mt-1.5 w-full bg-[#0d0f14] border border-[#262c3a] rounded-2xl p-2 shadow-xl">
+          <div id="countryDropdownPanel" class="hidden mt-1.5 w-full bg-[#0d0f14] border border-[#272e3e] rounded-2xl p-2 shadow-xl">
             <input id="inputCountrySearch" type="text" autocomplete="off" placeholder="국가 검색..."
-              class="w-full px-3 py-2 mb-1.5 rounded-xl bg-[#151922] border border-[#262c3a] text-xs font-bold text-white outline-none" />
+              class="w-full px-3 py-2 mb-1.5 rounded-xl bg-[#161a23] border border-[#272e3e] text-xs font-bold text-white outline-none" />
             <div id="countryListItems" class="max-h-44 overflow-y-auto custom-scroll flex flex-col gap-1"></div>
           </div>
         </div>
@@ -411,17 +477,17 @@
 
   <!-- ==================== 6. SETTINGS MODAL ==================== -->
   <div id="modalSettings" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#151922] border border-[#262c3a] rounded-3xl p-5 shadow-2xl">
+    <div class="w-full max-w-sm bg-[#161a23] border border-[#272e3e] rounded-3xl p-5 shadow-2xl">
       <div class="flex items-center justify-between mb-5">
         <h3 id="txtSettingsTitle" class="text-base font-black text-white">설정</h3>
         <button id="btnSettingsClose" type="button"
-          class="px-3 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
+          class="px-3 py-1 rounded-xl bg-[#1f2533] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
           닫기
         </button>
       </div>
 
       <div class="space-y-4">
-        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#0d0f14] border border-[#262c3a]">
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#0d0f14] border border-[#272e3e]">
           <span id="txtSettingsLang" class="text-sm font-extrabold text-white">언어</span>
           <div class="flex gap-1.5">
             <button id="btnLangKo" type="button" class="px-3 py-1.5 rounded-xl text-xs font-black">한국어</button>
@@ -429,11 +495,11 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#0d0f14] border border-[#262c3a]">
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#0d0f14] border border-[#272e3e]">
           <span id="txtSettingsSound" class="text-sm font-extrabold text-white">사운드</span>
           <div class="flex items-center gap-2">
             <button id="btnSoundTest" type="button"
-              class="px-3 py-1.5 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-xs font-extrabold text-slate-200 transition-colors">
+              class="px-3 py-1.5 rounded-xl bg-[#1f2533] hover:bg-[#2a3140] border border-[#272e3e] text-xs font-extrabold text-slate-200 transition-colors">
               사운드 테스트
             </button>
             <button id="btnSoundToggle" type="button" class="px-4 py-1.5 rounded-xl text-xs font-black">ON</button>
@@ -446,60 +512,72 @@
 
   <!-- ==================== 7. RANK / LEADERBOARD MODAL ==================== -->
   <div id="modalRank" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md max-h-[86dvh] bg-[#151922] border border-[#262c3a] rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col">
+    <div class="w-full max-w-md max-h-[86dvh] bg-[#161a23] border border-[#272e3e] rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col">
       <div class="flex items-center justify-between mb-3">
         <h3 id="txtRankModalTitle" class="text-base font-black text-white">랭크</h3>
         <div class="flex items-center gap-2">
           <button id="btnToggleRankTable" type="button"
-            class="px-3 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-xs font-bold text-amber-300">
+            class="px-3 py-1 rounded-xl bg-[#1f2533] hover:bg-[#2a3140] border border-[#272e3e] text-xs font-bold text-amber-300">
             랭크표
           </button>
           <button id="btnRankClose" type="button"
-            class="px-3 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
+            class="px-3 py-1 rounded-xl bg-[#1f2533] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
             닫기
           </button>
         </div>
       </div>
 
       <!-- Mode Switcher: 30 / 50 / 100 -->
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#0d0f14] border border-[#262c3a] mb-3">
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#0d0f14] border border-[#272e3e] mb-3 shrink-0">
         <button id="btnRankMode30" type="button" class="py-2 rounded-xl text-xs font-black">30개</button>
         <button id="btnRankMode50" type="button" class="py-2 rounded-xl text-xs font-black">50개</button>
         <button id="btnRankMode100" type="button" class="py-2 rounded-xl text-xs font-black">100개</button>
       </div>
 
       <!-- Sub-tabs -->
-      <div id="rankSubTabsWrap" class="grid grid-cols-3 gap-1.5 mb-3">
+      <div id="rankSubTabsWrap" class="grid grid-cols-3 gap-1.5 mb-3 shrink-0">
         <button id="btnRankTabGlobal" type="button" class="py-2 rounded-xl text-xs font-extrabold border">글로벌</button>
         <button id="btnRankTabCountry" type="button" class="py-2 rounded-xl text-xs font-extrabold border">국가</button>
         <button id="btnRankTabFriends" type="button" class="py-2 rounded-xl text-xs font-extrabold border">친구</button>
       </div>
 
+      <!-- Country Filter Selector (visible on Country tab even before login) -->
+      <div id="rankCountryFilterWrap" class="hidden mb-3 shrink-0 relative">
+        <button id="btnRankCountryToggle" type="button"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f14] border border-[#272e3e] hover:border-white/30 flex items-center justify-between text-xs font-extrabold text-white">
+          <span id="rankCountrySelectedDisplay">🇰🇷 대한민국</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <div id="rankCountryDropdown" class="hidden mt-1.5 w-full bg-[#0d0f14] border border-[#272e3e] rounded-2xl p-2 shadow-xl">
+          <div id="rankCountryList" class="max-h-40 overflow-y-auto custom-scroll flex flex-col gap-1"></div>
+        </div>
+      </div>
+
       <!-- Friends Filter Input -->
-      <div id="friendsFilterWrap" class="hidden mb-3 space-y-2">
+      <div id="friendsFilterWrap" class="hidden mb-3 space-y-2 shrink-0">
         <div class="flex gap-1.5">
           <input id="inputFriendId" type="text" maxlength="10" placeholder="친구 아이디 추가..."
-            class="flex-1 px-3 py-2 rounded-xl bg-[#0d0f14] border border-[#262c3a] text-xs font-bold text-white outline-none" />
+            class="flex-1 px-3 py-2 rounded-xl bg-[#0d0f14] border border-[#272e3e] text-xs font-bold text-white outline-none" />
           <button id="btnAddFriend" type="button"
             class="px-3.5 py-2 rounded-xl bg-white text-[#0d0f14] text-xs font-black">추가</button>
         </div>
         <div id="friendsChips" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- Scrollable List Container -->
-      <div id="rankListContainer" class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-0.5 min-h-[220px]"></div>
+      <!-- Scrollable List Container with Explicit Mobile WebView Sizing -->
+      <div id="rankListContainer" class="rank-list-box custom-scroll"></div>
     </div>
   </div>
 
   <!-- ==================== 8. SHARE IMAGE PREVIEW MODAL ==================== -->
   <div id="modalSharePreview" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#151922] border border-[#262c3a] rounded-3xl p-4 shadow-2xl flex flex-col items-center">
+    <div class="w-full max-w-sm bg-[#161a23] border border-[#272e3e] rounded-3xl p-4 shadow-2xl flex flex-col items-center">
       <div class="w-full flex items-center justify-between mb-3">
         <h3 id="txtSharePreviewTitle" class="text-sm font-black text-white">결과 이미지</h3>
         <button id="btnSharePreviewClose" type="button"
-          class="px-3 py-1 rounded-xl bg-[#1e2330] text-xs font-bold text-slate-300">닫기</button>
+          class="px-3 py-1 rounded-xl bg-[#1f2533] text-xs font-bold text-slate-300">닫기</button>
       </div>
-      <img id="sharePreviewImg" alt="SPLIT 100 Result" class="w-full max-h-[60dvh] object-contain rounded-2xl border border-[#262c3a] mb-3" />
+      <img id="sharePreviewImg" alt="SPLIT 100 Result" class="w-full max-h-[60dvh] object-contain rounded-2xl border border-[#272e3e] mb-3" />
       <button id="btnDownloadSharePng" type="button"
         class="w-full py-3 rounded-2xl bg-white hover:bg-slate-200 text-[#0d0f14] font-black text-sm">
         PNG 저장
@@ -520,7 +598,7 @@
       // 아래에 입력하면 전 세계·국가·친구 실시간 랭킹이 자동 활성화됩니다.
       // 비워두면 현재 기기의 실제 기록만 저장하는 로컬 모드로 안전하게 작동합니다.
       // =====================================================================
-      var CUSTOM_FIREBASE_CONFIG = {
+      const CUSTOM_FIREBASE_CONFIG = {
   apiKey: "AIzaSyCr1n5_0Q8ahDweb-W5wy3IA0TKsSE2UBE",
   authDomain: "split100-4378c.firebaseapp.com",
   projectId: "split100-4378c",
@@ -529,7 +607,12 @@
   appId: "1:619054950902:web:5fbf2d1f376bb6e5077fd7"
       };
 
-      // -------------------- SAFE STORAGE (IFRAME-SAFE) --------------------
+      // -------------------- SAFE STRING & STORAGE HELPERS --------------------
+      function safeStr(v) {
+        if (v === null || v === undefined) return '';
+        return String(v);
+      }
+
       var memoryStore = {};
       var safeStorage = {
         get: function (key, fallback) {
@@ -541,8 +624,8 @@
           }
         },
         set: function (key, val) {
-          memoryStore[key] = String(val);
-          try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+          memoryStore[key] = safeStr(val);
+          try { window.localStorage.setItem(key, safeStr(val)); } catch (e) {}
         },
         getJSON: function (key, fallback) {
           var raw = safeStorage.get(key, null);
@@ -569,36 +652,46 @@
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { box.classList.add('hidden'); }, 2200);
       }
+      function escapeHtml(s) {
+        return safeStr(s).replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
 
-      // -------------------- CONSTANTS & LOCALIZATION --------------------
+      // -------------------- 26 COUNTRIES & LOCALIZATION --------------------
       var COUNTRIES = [
         { code: 'KR', flag: '🇰🇷', ko: '대한민국', en: 'South Korea' },
+        { code: 'HU', flag: '🇭🇺', ko: '헝가리', en: 'Hungary' },
         { code: 'US', flag: '🇺🇸', ko: '미국', en: 'United States' },
         { code: 'JP', flag: '🇯🇵', ko: '일본', en: 'Japan' },
-        { code: 'HU', flag: '🇭🇺', ko: '헝가리', en: 'Hungary' },
         { code: 'DE', flag: '🇩🇪', ko: '독일', en: 'Germany' },
-        { code: 'GB', flag: '🇬🇧', ko: '영국', en: 'United Kingdom' },
         { code: 'FR', flag: '🇫🇷', ko: '프랑스', en: 'France' },
+        { code: 'GB', flag: '🇬🇧', ko: '영국', en: 'United Kingdom' },
         { code: 'CA', flag: '🇨🇦', ko: '캐나다', en: 'Canada' },
         { code: 'AU', flag: '🇦🇺', ko: '호주', en: 'Australia' },
         { code: 'BR', flag: '🇧🇷', ko: '브라질', en: 'Brazil' },
-        { code: 'ES', flag: '🇪🇸', ko: '스페인', en: 'Spain' },
-        { code: 'IT', flag: '🇮🇹', ko: '이탈리아', en: 'Italy' },
-        { code: 'NL', flag: '🇳🇱', ko: '네덜란드', en: 'Netherlands' },
-        { code: 'SE', flag: '🇸🇪', ko: '스웨덴', en: 'Sweden' },
-        { code: 'CH', flag: '🇨🇭', ko: '스위스', en: 'Switzerland' },
+        { code: 'CN', flag: '🇨🇳', ko: '중국', en: 'China' },
         { code: 'TW', flag: '🇹🇼', ko: '대만', en: 'Taiwan' },
-        { code: 'SG', flag: '🇸🇬', ko: '싱가포르', en: 'Singapore' },
         { code: 'VN', flag: '🇻🇳', ko: '베트남', en: 'Vietnam' },
         { code: 'TH', flag: '🇹🇭', ko: '태국', en: 'Thailand' },
-        { code: 'CN', flag: '🇨🇳', ko: '중국', en: 'China' },
-        { code: 'IN', flag: '🇮🇳', ko: '인도', en: 'India' },
-        { code: 'MX', flag: '🇲🇽', ko: '멕시코', en: 'Mexico' },
+        { code: 'SG', flag: '🇸🇬', ko: '싱가포르', en: 'Singapore' },
+        { code: 'IT', flag: '🇮🇹', ko: '이탈리아', en: 'Italy' },
+        { code: 'ES', flag: '🇪🇸', ko: '스페인', en: 'Spain' },
+        { code: 'NL', flag: '🇳🇱', ko: '네덜란드', en: 'Netherlands' },
+        { code: 'SE', flag: '🇸🇪', ko: '스웨덴', en: 'Sweden' },
         { code: 'PL', flag: '🇵🇱', ko: '폴란드', en: 'Poland' },
-        { code: 'AT', flag: '🇦🇹', ko: '오스트리아', en: 'Austria' },
-        { code: 'PT', flag: '🇵🇹', ko: '포르투갈', en: 'Portugal' },
-        { code: 'GL', flag: '🌍', ko: '글로벌 / 기타', en: 'Global / Other' }
+        { code: 'MX', flag: '🇲🇽', ko: '멕시코', en: 'Mexico' },
+        { code: 'IN', flag: '🇮🇳', ko: '인도', en: 'India' },
+        { code: 'ID', flag: '🇮🇩', ko: '인도네시아', en: 'Indonesia' },
+        { code: 'PH', flag: '🇵🇭', ko: '필리핀', en: 'Philippines' },
+        { code: 'TR', flag: '🇹🇷', ko: '튀르키예', en: 'Turkey' },
+        { code: 'CH', flag: '🇨🇭', ko: '스위스', en: 'Switzerland' }
       ];
+
+      var COUNTRY_MAP = {};
+      for (var ci = 0; ci < COUNTRIES.length; ci++) {
+        COUNTRY_MAP[COUNTRIES[ci].code] = COUNTRIES[ci];
+      }
 
       var TIERS = [
         { id: 'cheetah', tier: 'diamond', ko: '치타', en: 'Cheetah', tKo: '다이아몬드', tEn: 'Diamond', cut100: 13, color: '#7dd3fc' },
@@ -614,7 +707,7 @@
         ko: {
           subtitle: '빨강 왼쪽 · 파랑 오른쪽',
           start: '게임 시작', settings: '설정', rank: '랭크', change: '변경',
-          backMain: '← 메인', backMode: '← 모드', modeTitle: '블록 수 선택',
+          backMain: '← 메인', backMode: '← 모드', modeTitle: '블록 선택',
           modeHint: '카드를 선택하거나 키보드 1 · 2 · 3을 누르면 바로 시작합니다',
           blocksUnit: '개', worldFirst: '세계 1위', claimFirst: '첫 1위에 도전하세요',
           myBest: '내 최고', luckLabel: '이번 판 패턴 운',
@@ -625,7 +718,6 @@
           playerTitle: '플레이어 설정', playerIdLabel: '아이디 (최대 10자, 공백 불가)',
           countryLabel: '국가', countrySearch: '국가 검색...', startSubmit: '시작하기',
           errIdEmpty: '아이디를 입력해 주세요.', errIdSpace: '공백은 사용할 수 없습니다.',
-          errIdTaken: '이미 사용 중인 아이디입니다.',
           settingsTitle: '설정', langLabel: '언어', soundLabel: '사운드',
           soundTest: '사운드 테스트',
           soundPlayedMsg: '소리가 재생되었습니다 · 안 들리면 미디어 볼륨을 높여주세요.',
@@ -633,8 +725,11 @@
           rankTitle: '랭크', rankTable: '랭크표', backList: '랭킹 목록',
           tabGlobal: '글로벌', tabCountry: '국가', tabFriends: '친구',
           friendPlaceholder: '친구 아이디 추가...', add: '추가',
-          emptyRank: '아직 등록된 기록이 없습니다. 첫 기록을 남겨보세요!',
-          emptyFriends: '친구 아이디를 추가해 기록을 비교해 보세요.',
+          loadingRank: '랭킹 불러오는 중...',
+          emptyRank: '아직 등록된 기록이 없습니다',
+          emptyFriends: '친구 아이디를 추가해 기록을 비교해 보세요',
+          renderError: '랭킹을 표시하는 중 오류가 발생했습니다. 다시 시도해 주세요.',
+          anonymous: '익명',
           sharePreviewTitle: '결과 이미지', savePng: 'PNG 저장',
           copiedToast: '결과 이미지가 복사되었습니다!', savedToast: 'PNG 이미지가 저장되었습니다!'
         },
@@ -648,41 +743,61 @@
           luckEasy: 'Lucky Flow 🔥', luckMid: 'Balanced Pattern ⚖️', luckHard: 'Chaos Zigzag ⚡',
           luckEasyPlain: 'Lucky Flow', luckMidPlain: 'Balanced Pattern', luckHardPlain: 'Chaos Zigzag',
           maxRank: 'MAX RANK!', nextRank: function (n, d) { return '-' + d.toFixed(2) + 's to ' + n; },
-          share: 'SHARE', newRun: 'NEW RUN', home: 'HOME', close: 'Close',
+          share: 'SHARE', newRun: 'NEW CHALLENGE', home: 'HOME', close: 'Close',
           playerTitle: 'PLAYER SETUP', playerIdLabel: 'Player ID (max 10 chars, no spaces)',
           countryLabel: 'Country', countrySearch: 'Search country...', startSubmit: 'START',
           errIdEmpty: 'Please enter a Player ID.', errIdSpace: 'Spaces are not allowed.',
-          errIdTaken: 'This Player ID is already taken.',
           settingsTitle: 'SETTINGS', langLabel: 'Language', soundLabel: 'Sound',
-          soundTest: 'Test Sound',
+          soundTest: 'Sound Test',
           soundPlayedMsg: 'Sound played · Raise media volume if unheard.',
           soundOffHint: 'Sound is OFF. Turn it ON to test audio.',
           rankTitle: 'RANK', rankTable: 'Rank Table', backList: 'Leaderboard',
           tabGlobal: 'Global', tabCountry: 'Country', tabFriends: 'Friends',
           friendPlaceholder: 'Add friend ID...', add: 'Add',
-          emptyRank: 'No records yet. Be the first to set a record!',
-          emptyFriends: 'Add friend IDs to compare scores.',
+          loadingRank: 'Loading rankings...',
+          emptyRank: 'No records yet',
+          emptyFriends: 'Add friend IDs to compare scores',
+          renderError: 'Could not display rankings. Please try again.',
+          anonymous: 'Anonymous',
           sharePreviewTitle: 'Result Image', savePng: 'Save PNG',
           copiedToast: 'Result image copied!', savedToast: 'PNG image saved!'
         }
       };
 
       // -------------------- APPLICATION STATE --------------------
+      function loadSavedProfile() {
+        var p = safeStorage.getJSON('split100_profile', null);
+        if (!p || typeof p !== 'object') return null;
+        var nm = safeStr(p.name || p.id || p.nickname || p.userId).trim();
+        if (!nm || nm.toLowerCase() === 'undefined' || nm.toLowerCase() === 'null') return null;
+        var cc = safeStr(p.country || p.countryCode || 'KR').trim().toUpperCase();
+        if (!COUNTRY_MAP[cc]) cc = 'KR';
+        return { name: nm.slice(0, 10), country: cc };
+      }
+
+      var savedProfile = loadSavedProfile();
+
       var state = {
-        lang: safeStorage.get('split100_lang', 'ko'),
+        lang: safeStorage.get('split100_lang', 'ko') === 'en' ? 'en' : 'ko',
         soundOn: safeStorage.get('split100_sound', '1') !== '0',
-        profile: safeStorage.getJSON('split100_profile', null),
+        profile: savedProfile,
         friends: safeStorage.getJSON('split100_friends', []),
         localScores: safeStorage.getJSON('split100_scores', { 30: [], 50: [], 100: [] }),
         remoteScores: { 30: [], 50: [], 100: [] },
+        loadingScores: { 30: false, 50: false, 100: false },
+        hasFetchedRemote: { 30: false, 50: false, 100: false },
+        firebaseConfigured: false,
         firebaseReady: false,
+        firebaseFailed: false,
+        listenersAttached: false,
         db: null,
         screen: 'main',
         mode: 100,
-        rankMode: 100,
+        rankMode: 30,
         rankTab: 'global',
+        rankCountryFilter: savedProfile ? savedProfile.country : 'KR',
         showRankTable: false,
-        selectedCountryTemp: 'KR',
+        selectedCountryTemp: savedProfile ? savedProfile.country : 'KR',
         openModeAfterSetup: true,
         blocks: [],
         index: 0,
@@ -694,22 +809,139 @@
         sharePngDataUrl: ''
       };
 
+      if (!Array.isArray(state.friends)) state.friends = [];
+      state.friends = state.friends
+        .map(function (f) { return safeStr(f).trim(); })
+        .filter(function (f) { return f.length > 0 && f.toLowerCase() !== 'undefined' && f.toLowerCase() !== 'null'; });
+
       function t(key) {
         var dict = I18N[state.lang] || I18N.ko;
         return dict[key] !== undefined ? dict[key] : key;
       }
 
       function getCountry(code) {
-        for (var i = 0; i < COUNTRIES.length; i++) {
-          if (COUNTRIES[i].code === code) return COUNTRIES[i];
-        }
-        return COUNTRIES[0];
+        var key = safeStr(code).trim().toUpperCase();
+        return COUNTRY_MAP[key] || COUNTRIES[0];
       }
 
       function getCountryName(code) {
         var c = getCountry(code);
         return state.lang === 'en' ? c.en : c.ko;
       }
+
+      // -------------------- STRICT RECORD NORMALIZER (FIXES "undefined" FOREVER) --------------------
+      function isValidPlayerLabel(val) {
+        var s = safeStr(val).trim();
+        if (!s) return false;
+        var low = s.toLowerCase();
+        if (low === 'undefined' || low === 'null' || low === 'nan' || low === '[object object]') return false;
+        return true;
+      }
+
+      function normalizeRecord(raw, docId) {
+        if (!raw || typeof raw !== 'object') return null;
+
+        // 1. Parse time safely (positive finite number in seconds)
+        var rawTime = NaN;
+        if (raw.time !== undefined && raw.time !== null && raw.time !== '') {
+          rawTime = Number(raw.time);
+        } else if (raw.seconds !== undefined && raw.seconds !== null && raw.seconds !== '') {
+          rawTime = Number(raw.seconds);
+        } else if (raw.timeMs !== undefined && raw.timeMs !== null && raw.timeMs !== '') {
+          rawTime = Number(raw.timeMs) / 1000;
+        }
+        if (!isFinite(rawTime) || rawTime <= 0) return null;
+
+        // 2. Extract player ID checking all legacy & canonical aliases in exact priority order
+        var candidates = [
+          raw.name,
+          raw.nickname,
+          raw.userId,
+          raw.playerName,
+          raw.username,
+          raw.handle,
+          raw.displayName,
+          raw.id,
+          raw.player
+        ];
+        var resolvedName = '';
+        for (var i = 0; i < candidates.length; i++) {
+          if (isValidPlayerLabel(candidates[i])) {
+            resolvedName = safeStr(candidates[i]).trim();
+            break;
+          }
+        }
+        var isAnonymous = !resolvedName;
+
+        // 3. Extract & validate country code
+        var rawCountry = safeStr(raw.country || raw.countryCode || 'KR').trim().toUpperCase();
+        var countryCode = COUNTRY_MAP[rawCountry] ? rawCountry : 'KR';
+
+        // 4. Timestamp & metadata
+        var createdAt = Number(raw.createdAt || raw.ts || raw.timestamp || 0);
+        if (!isFinite(createdAt)) createdAt = 0;
+
+        return {
+          name: resolvedName,
+          isAnonymous: isAnonymous,
+          country: countryCode,
+          time: Number(rawTime.toFixed(2)),
+          blocks: Number(raw.blocks || 0) || 0,
+          luckKey: safeStr(raw.luckKey || ''),
+          createdAt: createdAt,
+          docId: safeStr(docId || raw.docId || '')
+        };
+      }
+
+      function getDisplayName(rec) {
+        if (!rec || rec.isAnonymous || !isValidPlayerLabel(rec.name)) {
+          return t('anonymous');
+        }
+        return rec.name;
+      }
+
+      function normalizeAndDedupeList(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        var bestByKey = {};
+        var order = [];
+
+        for (var i = 0; i < rawList.length; i++) {
+          var item = rawList[i];
+          var rec = (item && item.__normalized) ? item : normalizeRecord(item, item && item.docId);
+          if (!rec) continue;
+          rec.__normalized = true;
+
+          // Deduplicate by lowercase player name (keeping fastest time); keep distinct anonymous docs separately
+          var dedupeKey = rec.isAnonymous
+            ? ('__anon_' + (rec.docId || i))
+            : ('p_' + safeStr(rec.name).toLowerCase());
+
+          if (!bestByKey[dedupeKey]) {
+            bestByKey[dedupeKey] = rec;
+            order.push(dedupeKey);
+          } else if (rec.time < bestByKey[dedupeKey].time) {
+            bestByKey[dedupeKey] = rec;
+          }
+        }
+
+        var result = [];
+        for (var j = 0; j < order.length; j++) {
+          result.push(bestByKey[order[j]]);
+        }
+        result.sort(function (a, b) {
+          if (a.time !== b.time) return a.time - b.time;
+          return a.createdAt - b.createdAt;
+        });
+        return result;
+      }
+
+      // Normalize any legacy localStorage scores immediately on boot
+      [30, 50, 100].forEach(function (m) {
+        if (!state.localScores || typeof state.localScores !== 'object') {
+          state.localScores = { 30: [], 50: [], 100: [] };
+        }
+        state.localScores[m] = normalizeAndDedupeList(state.localScores[m] || []);
+      });
 
       // -------------------- 7-TIER ANIMAL RANK LOGIC & SVG --------------------
       function getCutoffs(mode) {
@@ -752,54 +984,105 @@
 
       // -------------------- SCORES DATA LAYER --------------------
       function getCombinedScores(mode) {
-        var list = (state.firebaseReady && state.remoteScores[mode] && state.remoteScores[mode].length > 0)
-          ? state.remoteScores[mode].slice()
-          : (state.localScores[mode] || []).slice();
-        list.sort(function (a, b) { return a.time - b.time; });
-        return list;
+        if (state.firebaseReady && state.hasFetchedRemote[mode]) {
+          return normalizeAndDedupeList(state.remoteScores[mode] || []);
+        }
+        if (state.remoteScores[mode] && state.remoteScores[mode].length > 0) {
+          return normalizeAndDedupeList(state.remoteScores[mode]);
+        }
+        return normalizeAndDedupeList(state.localScores[mode] || []);
       }
 
       function getMyBest(mode) {
-        if (!state.profile) return null;
-        var myId = state.profile.id.toLowerCase();
+        if (!state.profile || !isValidPlayerLabel(state.profile.name)) return null;
+        var myNameLow = safeStr(state.profile.name).trim().toLowerCase();
         var list = getCombinedScores(mode);
         for (var i = 0; i < list.length; i++) {
-          if (list[i].id && list[i].id.toLowerCase() === myId) return list[i].time;
+          if (!list[i].isAnonymous && safeStr(list[i].name).toLowerCase() === myNameLow) {
+            return list[i].time;
+          }
+        }
+        var localList = normalizeAndDedupeList(state.localScores[mode] || []);
+        for (var j = 0; j < localList.length; j++) {
+          if (!localList[j].isAnonymous && safeStr(localList[j].name).toLowerCase() === myNameLow) {
+            return localList[j].time;
+          }
         }
         return null;
       }
 
-      function saveScoreRecord(mode, sec) {
-        if (!state.profile) return;
-        var entry = {
-          id: state.profile.id,
-          country: state.profile.country,
-          time: Number(sec.toFixed(2)),
-          ts: Date.now()
-        };
-        var arr = state.localScores[mode] || [];
-        var foundIdx = -1;
-        for (var i = 0; i < arr.length; i++) {
-          if (arr[i].id.toLowerCase() === entry.id.toLowerCase()) { foundIdx = i; break; }
+      function computeGlobalRankForPlayer(mode, sec) {
+        var scores = getCombinedScores(mode);
+        var myNameLow = (state.profile && isValidPlayerLabel(state.profile.name))
+          ? safeStr(state.profile.name).trim().toLowerCase()
+          : '';
+        if (myNameLow) {
+          for (var i = 0; i < scores.length; i++) {
+            if (!scores[i].isAnonymous && safeStr(scores[i].name).toLowerCase() === myNameLow) {
+              return i + 1;
+            }
+          }
         }
-        if (foundIdx === -1) arr.push(entry);
-        else if (entry.time < arr[foundIdx].time) arr[foundIdx] = entry;
-        arr.sort(function (a, b) { return a.time - b.time; });
-        state.localScores[mode] = arr.slice(0, 100);
+        var rank = 1;
+        for (var j = 0; j < scores.length; j++) {
+          if (scores[j].time < sec) rank++;
+        }
+        return rank;
+      }
+
+      function saveScoreRecord(mode, sec, luckKey) {
+        if (!state.profile || !isValidPlayerLabel(state.profile.name)) return;
+        var playerId = safeStr(state.profile.name).trim();
+        var countryCode = getCountry(state.profile.country).code;
+        var cleanTime = Number(sec.toFixed(2));
+        var now = Date.now();
+
+        // Write canonical + alias fields together for 100% version compatibility
+        var payload = {
+          name: playerId,
+          nickname: playerId,
+          userId: playerId,
+          id: playerId,
+          country: countryCode,
+          time: cleanTime,
+          blocks: mode,
+          luckKey: safeStr(luckKey || ''),
+          createdAt: now
+        };
+
+        // 1. Update local scores immediately
+        var localList = normalizeAndDedupeList((state.localScores[mode] || []).concat([payload]));
+        state.localScores[mode] = localList.slice(0, 100);
         safeStorage.setJSON('split100_scores', state.localScores);
 
+        // 2. Optimistically merge into remoteScores so Result & Rank modal reflect immediately
+        if (state.firebaseReady) {
+          state.remoteScores[mode] = normalizeAndDedupeList((state.remoteScores[mode] || []).concat([payload]));
+        }
+
+        // 3. Persist to Firestore (non-blocking, only overwrite doc if better time)
         if (state.firebaseReady && state.db) {
-          var docId = entry.id.toLowerCase();
-          var ref = state.db.collection('scores_' + mode).doc(docId);
-          ref.get().then(function (snap) {
-            if (!snap.exists || entry.time < snap.data().time) {
-              ref.set(entry).catch(function () {});
-            }
-          }).catch(function () {});
+          try {
+            var docId = playerId.toLowerCase();
+            var ref = state.db.collection('scores_' + mode).doc(docId);
+            ref.get().then(function (snap) {
+              if (!snap.exists) {
+                ref.set(payload).catch(function () {});
+              } else {
+                var existing = normalizeRecord(snap.data(), snap.id);
+                if (!existing || cleanTime < existing.time || existing.isAnonymous) {
+                  ref.set(payload).catch(function () {});
+                }
+              }
+            }).catch(function () {
+              // Fallback write attempt if get fails
+              ref.set(payload).catch(function () {});
+            });
+          } catch (e) {}
         }
       }
 
-      // -------------------- CRITICAL FIX 1: BULLETPROOF MOBILE & iOS SOUND ENGINE --------------------
+      // -------------------- HYBRID iOS-SAFE AUDIO ENGINE --------------------
       var audioCtx = null;
       var audioBuffers = {};
       var silentKeepAliveEl = null;
@@ -851,7 +1134,6 @@
       function synthSamples(type, sr) {
         var i, n, buf, phase, p, freq, env, tri;
         if (type === 'red') {
-          // Punchy warm percussive pop (390Hz -> 520Hz, 55ms, crisp click transient)
           n = Math.floor(sr * 0.055);
           buf = new Float32Array(n);
           phase = 0;
@@ -859,15 +1141,14 @@
             p = i / n;
             freq = 390 + (520 - 390) * p;
             phase += (2 * Math.PI * freq) / sr;
-            var transient = i < sr * 0.004 ? Math.sin((2 * Math.PI * 1800 * i) / sr) * (1 - i / (sr * 0.004)) * 0.35 : 0;
+            var rTrans = i < sr * 0.004 ? Math.sin((2 * Math.PI * 1800 * i) / sr) * (1 - i / (sr * 0.004)) * 0.35 : 0;
             env = Math.sin(Math.min(1, i / (sr * 0.002)) * Math.PI * 0.5) * Math.pow(1 - p, 1.9);
             tri = (2 / Math.PI) * Math.asin(Math.sin(phase));
-            buf[i] = ((0.65 * Math.sin(phase) + 0.35 * tri) * env + transient) * 0.72;
+            buf[i] = ((0.65 * Math.sin(phase) + 0.35 * tri) * env + rTrans) * 0.72;
           }
           return buf;
         }
         if (type === 'blue') {
-          // Bright crisp percussive pop (520Hz -> 690Hz, 55ms, crisp click transient)
           n = Math.floor(sr * 0.055);
           buf = new Float32Array(n);
           phase = 0;
@@ -883,7 +1164,6 @@
           return buf;
         }
         if (type === 'ui') {
-          // Subtle tactile click (700Hz, 28ms)
           n = Math.floor(sr * 0.028);
           buf = new Float32Array(n);
           for (i = 0; i < n; i++) {
@@ -894,7 +1174,6 @@
           return buf;
         }
         if (type === 'fail') {
-          // Descending buzz/thud (220Hz -> 95Hz sawtooth/triangle, 240ms)
           n = Math.floor(sr * 0.24);
           buf = new Float32Array(n);
           phase = 0;
@@ -909,7 +1188,6 @@
           }
           return buf;
         }
-        // clear: celebratory major triad arpeggio chime (C5-E5-G5-C6, 420ms)
         n = Math.floor(sr * 0.42);
         buf = new Float32Array(n);
         var notes = [523.25, 659.25, 783.99, 1046.5];
@@ -927,8 +1205,7 @@
 
       function initAudioAssets() {
         try {
-          // 1. Silent 1-second PCM WAV element to force iOS AVAudioSessionCategoryPlayback
-          var silentSamples = new Float32Array(8000); // 1s at 8kHz
+          var silentSamples = new Float32Array(8000);
           silentKeepAliveEl = document.createElement('audio');
           silentKeepAliveEl.playsInline = true;
           silentKeepAliveEl.setAttribute('playsinline', '');
@@ -939,7 +1216,6 @@
           silentKeepAliveEl.preload = 'auto';
           silentKeepAliveEl.src = encodeWavDataUri(silentSamples, 8000);
 
-          // 2. HTML5 <audio> fallback pools (used ONLY if AudioContext fails)
           var types = ['red', 'blue', 'ui', 'fail', 'clear'];
           var counts = { red: 4, blue: 4, ui: 2, fail: 2, clear: 2 };
           types.forEach(function (type) {
@@ -989,7 +1265,6 @@
           }
         } catch (e) {}
 
-        // 1. Start silent 1-second loop <audio> when sound is ON & visible to bypass iOS silent switch
         if (silentKeepAliveEl && state.soundOn && !document.hidden && !silentKeepAliveActive) {
           try {
             silentKeepAliveEl.muted = false;
@@ -1003,7 +1278,6 @@
           } catch (e) {}
         }
 
-        // 2. Create/resume single AudioContext (checking state !== 'running' to handle iOS 'interrupted')
         try {
           var Ctx = window.AudioContext || window.webkitAudioContext;
           if (Ctx && !audioCtx) {
@@ -1018,7 +1292,6 @@
           }
         } catch (e) {}
 
-        // 3. Pre-unlock HTML5 fallback elements once
         if (!fallbackUnlocked) {
           var allDone = true;
           Object.keys(fallbackPools).forEach(function (key) {
@@ -1085,7 +1358,6 @@
             } catch (e) {}
           }
         }
-        // Fallback ONLY if AudioContext is unavailable or not yet running
         playFallbackAudio(key);
       }
 
@@ -1101,16 +1373,19 @@
         if (target) target.classList.remove('hidden');
 
         if (name === 'main') updateMainUserPill();
-        if (name === 'mode') renderModeCards();
+        if (name === 'mode') {
+          renderModeCards();
+          loadAllLeaderboards();
+        }
       }
 
       function updateMainUserPill() {
         var pill = $('mainUserPill');
         var txt = $('mainUserText');
         if (!pill || !txt) return;
-        if (state.profile) {
+        if (state.profile && isValidPlayerLabel(state.profile.name)) {
           var c = getCountry(state.profile.country);
-          txt.textContent = c.flag + ' ' + state.profile.id;
+          txt.textContent = c.flag + ' ' + state.profile.name;
           pill.classList.remove('hidden');
         } else {
           pill.classList.add('hidden');
@@ -1161,29 +1436,30 @@
 
         updateSettingsButtons();
         updateSelectedCountryDisplay();
+        updateRankCountryDisplay();
         if (state.screen === 'mode') renderModeCards();
-        if (!$('modalRank').classList.contains('hidden')) renderRankModal();
+        if (!$('modalRank').classList.contains('hidden')) renderRankList();
       }
 
       function updateSettingsButtons() {
         var ko = $('btnLangKo'), en = $('btnLangEn'), snd = $('btnSoundToggle');
         if (ko && en) {
-          ko.className = 'px-3 py-1.5 rounded-xl text-xs font-black ' + (state.lang === 'ko' ? 'bg-white text-[#0d0f14]' : 'bg-[#151922] text-slate-400 border border-[#262c3a]');
-          en.className = 'px-3 py-1.5 rounded-xl text-xs font-black ' + (state.lang === 'en' ? 'bg-white text-[#0d0f14]' : 'bg-[#151922] text-slate-400 border border-[#262c3a]');
+          ko.className = 'px-3 py-1.5 rounded-xl text-xs font-black ' + (state.lang === 'ko' ? 'bg-white text-[#0d0f14]' : 'bg-[#161a23] text-slate-400 border border-[#272e3e]');
+          en.className = 'px-3 py-1.5 rounded-xl text-xs font-black ' + (state.lang === 'en' ? 'bg-white text-[#0d0f14]' : 'bg-[#161a23] text-slate-400 border border-[#272e3e]');
         }
         if (snd) {
           snd.textContent = state.soundOn ? 'ON' : 'OFF';
-          snd.className = 'px-4 py-1.5 rounded-xl text-xs font-black ' + (state.soundOn ? 'bg-emerald-500 text-[#0d0f14]' : 'bg-[#1e2330] text-slate-400 border border-[#262c3a]');
+          snd.className = 'px-4 py-1.5 rounded-xl text-xs font-black ' + (state.soundOn ? 'bg-emerald-500 text-[#0d0f14]' : 'bg-[#1f2533] text-slate-400 border border-[#272e3e]');
         }
       }
 
-      // -------------------- PLAYER SETUP MODAL --------------------
+      // -------------------- PLAYER SETUP MODAL (NO PASSWORD, NO BACKDROP CLOSE) --------------------
       function openPlayerModal(goToModeAfter) {
         state.openModeAfterSetup = !!goToModeAfter;
         $('playerErrorMsg').classList.add('hidden');
         $('countryDropdownPanel').classList.add('hidden');
         if (state.profile) {
-          $('inputPlayerId').value = state.profile.id;
+          $('inputPlayerId').value = state.profile.name;
           state.selectedCountryTemp = state.profile.country;
         } else {
           $('inputPlayerId').value = '';
@@ -1203,14 +1479,14 @@
       function renderCountryList(query) {
         var wrap = $('countryListItems');
         if (!wrap) return;
-        var q = (query || '').trim().toLowerCase();
+        var q = safeStr(query).trim().toLowerCase();
         wrap.innerHTML = '';
         COUNTRIES.forEach(function (c) {
           if (q && c.ko.toLowerCase().indexOf(q) === -1 && c.en.toLowerCase().indexOf(q) === -1 && c.code.toLowerCase().indexOf(q) === -1) return;
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors ' +
-            (c.code === state.selectedCountryTemp ? 'bg-white text-[#0d0f14]' : 'text-slate-200 hover:bg-[#1e2330]');
+            (c.code === state.selectedCountryTemp ? 'bg-white text-[#0d0f14]' : 'text-slate-200 hover:bg-[#1f2533]');
           btn.textContent = c.flag + ' ' + (state.lang === 'en' ? c.en : c.ko);
           btn.addEventListener('click', function () {
             state.selectedCountryTemp = c.code;
@@ -1222,102 +1498,100 @@
       }
 
       function submitPlayerProfile() {
-        var raw = $('inputPlayerId').value.trim();
+        var raw = safeStr($('inputPlayerId').value).trim();
         var err = $('playerErrorMsg');
         err.classList.add('hidden');
         if (!raw) { err.textContent = t('errIdEmpty'); err.classList.remove('hidden'); return; }
         if (/\s/.test(raw)) { err.textContent = t('errIdSpace'); err.classList.remove('hidden'); return; }
         if (raw.length > 10) raw = raw.slice(0, 10);
 
-        var finish = function () {
-          state.profile = { id: raw, country: state.selectedCountryTemp };
-          safeStorage.setJSON('split100_profile', state.profile);
-          $('modalPlayer').classList.add('hidden');
-          updateMainUserPill();
-          if (state.openModeAfterSetup) showScreen('mode');
-          else if (state.screen === 'mode') renderModeCards();
-        };
+        state.profile = { name: raw, country: getCountry(state.selectedCountryTemp).code };
+        state.rankCountryFilter = state.profile.country;
+        safeStorage.setJSON('split100_profile', state.profile);
+        $('modalPlayer').classList.add('hidden');
+        updateMainUserPill();
+        updateRankCountryDisplay();
 
-        if (state.firebaseReady && state.db) {
-          var key = raw.toLowerCase();
-          var isSame = state.profile && state.profile.id.toLowerCase() === key;
-          if (!isSame) {
-            state.db.collection('users').doc(key).get().then(function (snap) {
-              if (snap.exists) {
-                err.textContent = t('errIdTaken');
-                err.classList.remove('hidden');
-              } else {
-                state.db.collection('users').doc(key).set({ id: raw, country: state.selectedCountryTemp, ts: Date.now() }).catch(function () {});
-                finish();
-              }
-            }).catch(function () { finish(); });
-            return;
-          }
-        }
-        finish();
+        if (state.openModeAfterSetup) showScreen('mode');
+        else if (state.screen === 'mode') renderModeCards();
       }
 
-      // -------------------- MODE SELECTION CARDS --------------------
-      function escapeHtml(s) {
-        return String(s).replace(/[&<>"']/g, function (m) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-        });
-      }
-
+      // -------------------- MODE SELECTION CARDS (NO RIGHT ARROW, SAFE WORLD #1) --------------------
       function renderModeCards() {
-        var badge = $('modeUserBadge');
-        if (badge && state.profile) {
-          badge.textContent = getCountry(state.profile.country).flag + ' ' + state.profile.id;
-        }
-        var container = $('modeCardsContainer');
-        if (!container) return;
-        container.innerHTML = '';
-
-        [30, 50, 100].forEach(function (m) {
-          var scores = getCombinedScores(m);
-          var top = scores.length > 0 ? scores[0] : null;
-          var myBest = getMyBest(m);
-
-          var card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'w-full text-left p-4 rounded-2xl bg-[#151922] hover:bg-[#1e2330] active:scale-[0.985] border border-[#262c3a] transition-all';
-
-          var topHtml = '';
-          if (top) {
-            var rk = getRankForTime(top.time, m).current;
-            var c = getCountry(top.country);
-            topHtml =
-              '<div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-[#262c3a]">' +
-                '<div class="flex items-center gap-2.5 min-w-0">' +
-                  renderBadgeHTML(rk, 'badge-sm') +
-                  '<div class="min-w-0">' +
-                    '<div class="text-[10px] font-black text-amber-400 tracking-wider">' + t('worldFirst') + '</div>' +
-                    '<div class="text-xs font-extrabold text-white truncate">' + c.flag + ' ' + getCountryName(c.code) + ' · ' + escapeHtml(top.id) + '</div>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="font-mono-num text-lg font-black text-white shrink-0">' + top.time.toFixed(2) + 's</div>' +
-              '</div>';
-          } else {
-            topHtml =
-              '<div class="mt-3 pt-3 border-t border-[#262c3a] text-xs font-bold text-[#8b93a7]">' +
-                t('claimFirst') +
-              '</div>';
+        try {
+          var badge = $('modeUserBadge');
+          if (badge) {
+            if (state.profile && isValidPlayerLabel(state.profile.name)) {
+              badge.textContent = getCountry(state.profile.country).flag + ' ' + state.profile.name;
+              badge.classList.remove('hidden');
+            } else {
+              badge.textContent = t('playerTitle');
+            }
           }
 
-          var pbHtml = myBest !== null
-            ? '<span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] text-emerald-400">' + t('myBest') + ' ' + myBest.toFixed(2) + 's</span>'
-            : '';
+          var container = $('modeCardsContainer');
+          if (!container) return;
+          container.innerHTML = '';
 
-          card.innerHTML =
-            '<div class="flex items-center justify-between gap-2">' +
-              '<div class="text-xl font-black text-white">' + m + t('blocksUnit') + '</div>' +
-              pbHtml +
-            '</div>' +
-            topHtml;
+          [30, 50, 100].forEach(function (m) {
+            var scores = getCombinedScores(m);
+            var top = scores.length > 0 ? scores[0] : null;
+            var myBest = getMyBest(m);
+            var isLoading = state.firebaseConfigured && !state.firebaseFailed && !state.hasFetchedRemote[m] && scores.length === 0;
 
-          card.addEventListener('click', function () { startModeGame(m); });
-          container.appendChild(card);
-        });
+            var card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'w-full text-left p-4 rounded-2xl bg-[#161a23] hover:bg-[#1f2533] active:scale-[0.985] border border-[#272e3e] transition-all';
+
+            var topHtml = '';
+            if (top) {
+              var rk = getRankForTime(top.time, m).current;
+              var c = getCountry(top.country);
+              var displayName = getDisplayName(top);
+              topHtml =
+                '<div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-[#272e3e]">' +
+                  '<div class="flex items-center gap-2.5 min-w-0">' +
+                    renderBadgeHTML(rk, 'badge-sm') +
+                    '<div class="min-w-0">' +
+                      '<div class="text-[10px] font-black text-amber-400 tracking-wider">' + t('worldFirst') + '</div>' +
+                      '<div class="text-xs font-extrabold text-white truncate">' + c.flag + ' ' + escapeHtml(getCountryName(c.code)) + ' · ' + escapeHtml(displayName) + '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="font-mono-num text-lg font-black text-white shrink-0">' + top.time.toFixed(2) + 's</div>' +
+                '</div>';
+            } else if (isLoading) {
+              topHtml =
+                '<div class="mt-3 pt-3 border-t border-[#272e3e] flex items-center gap-2 text-xs font-bold text-[#8b93a7]">' +
+                  '<span class="loader-spin" style="width:14px;height:14px;border-width:2px;"></span>' +
+                  '<span>' + escapeHtml(t('loadingRank')) + '</span>' +
+                '</div>';
+            } else {
+              topHtml =
+                '<div class="mt-3 pt-3 border-t border-[#272e3e] text-xs font-bold text-[#8b93a7]">' +
+                  escapeHtml(t('claimFirst')) +
+                '</div>';
+            }
+
+            var pbHtml = myBest !== null
+              ? '<span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#272e3e] text-emerald-400">' + escapeHtml(t('myBest')) + ' ' + myBest.toFixed(2) + 's</span>'
+              : '';
+
+            card.innerHTML =
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="text-xl font-black text-white">' + m + escapeHtml(t('blocksUnit')) + '</div>' +
+                pbHtml +
+              '</div>' +
+              topHtml;
+
+            card.addEventListener('click', function () { startModeGame(m); });
+            container.appendChild(card);
+          });
+        } catch (err) {
+          var fallbackWrap = $('modeCardsContainer');
+          if (fallbackWrap) {
+            fallbackWrap.innerHTML = '<div class="p-4 rounded-2xl bg-[#161a23] border border-[#272e3e] text-center text-xs font-bold text-[#8b93a7]">' + escapeHtml(t('renderError')) + '</div>';
+          }
+        }
       }
 
       // -------------------- GAMEPLAY ENGINE --------------------
@@ -1340,7 +1614,7 @@
         for (var i = 1; i < blocks.length; i++) {
           if (blocks[i] !== blocks[i - 1]) switches++;
         }
-        var ratio = switches / (blocks.length - 1);
+        var ratio = switches / Math.max(1, blocks.length - 1);
         if (ratio <= 0.43) return 'luckEasy';
         if (ratio >= 0.57) return 'luckHard';
         return 'luckMid';
@@ -1363,7 +1637,7 @@
         $('txtPlayCounter').textContent = '0 / ' + mode;
         $('playProgressBar').style.width = '0%';
         $('txtGhostPace').textContent = '--';
-        $('txtGhostPace').className = 'font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] text-slate-400 min-w-[66px] text-center';
+        $('txtGhostPace').className = 'font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0d0f14] border border-[#272e3e] text-slate-400 min-w-[66px] text-center';
 
         showScreen('play');
         renderBlockQueue();
@@ -1422,7 +1696,7 @@
         var diff = elapsed - expected;
         var sign = diff <= 0 ? '' : '+';
         el.textContent = sign + diff.toFixed(2) + 's';
-        el.className = 'font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] min-w-[66px] text-center ' +
+        el.className = 'font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0d0f14] border border-[#272e3e] min-w-[66px] text-center ' +
           (diff <= 0 ? 'text-emerald-400' : 'text-rose-400');
       }
 
@@ -1454,27 +1728,28 @@
         }
       }
 
+      function updateResultGlobalRankIfVisible() {
+        if (!state.lastClear) return;
+        if ($('overlayResult').classList.contains('hidden')) return;
+        if ($('resultClearView').classList.contains('hidden')) return;
+        var newPos = computeGlobalRankForPlayer(state.lastClear.mode, state.lastClear.time);
+        state.lastClear.globalPos = newPos;
+        $('resGlobalRank').textContent = '#' + newPos;
+      }
+
       function finishClear() {
         state.playing = false;
         if (state.rafId) cancelAnimationFrame(state.rafId);
-        var finalSec = (performance.now() - state.startTime) / 1000;
-        finalSec = Number(finalSec.toFixed(2));
+        var finalSec = Number(((performance.now() - state.startTime) / 1000).toFixed(2));
+        if (finalSec < 0.01) finalSec = 0.01;
         $('txtPlayTimer').textContent = finalSec.toFixed(2);
         playSound('clear');
 
-        saveScoreRecord(state.mode, finalSec);
-
-        var scores = getCombinedScores(state.mode);
-        var globalPos = 1;
-        for (var i = 0; i < scores.length; i++) {
-          if (state.profile && scores[i].id.toLowerCase() === state.profile.id.toLowerCase()) {
-            globalPos = i + 1;
-            break;
-          }
-        }
-
-        var rankInfo = getRankForTime(finalSec, state.mode);
         var luckKey = evaluateLuck(state.blocks);
+        saveScoreRecord(state.mode, finalSec, luckKey);
+
+        var globalPos = computeGlobalRankForPlayer(state.mode, finalSec);
+        var rankInfo = getRankForTime(finalSec, state.mode);
         var speed = (state.mode / Math.max(0.01, finalSec)).toFixed(1);
 
         state.lastClear = {
@@ -1506,7 +1781,7 @@
         $('resGlobalRank').textContent = '#' + globalPos;
         if (state.profile) {
           var c = getCountry(state.profile.country);
-          $('resLockedPlayer').textContent = c.flag + ' ' + getCountryName(c.code) + ' · ' + state.profile.id;
+          $('resLockedPlayer').textContent = c.flag + ' ' + getCountryName(c.code) + ' · ' + state.profile.name;
         }
         $('resClearLuckBadge').textContent = t(luckKey);
 
@@ -1539,7 +1814,7 @@
         }, 230);
       }
 
-      // -------------------- CRITICAL FIX 2: SHARE PNG GENERATOR (ZERO textAlign='center') --------------------
+      // -------------------- SHARE PNG GENERATOR (textAlign='left' ONLY) --------------------
       function roundRect(ctx, x, y, w, h, r, fill, stroke) {
         ctx.beginPath();
         ctx.moveTo(x + r, y);
@@ -1552,7 +1827,6 @@
         if (stroke) ctx.stroke();
       }
 
-      // Mathematical dead-center helper using ONLY textAlign = 'left' (immune to iOS WebKit center-align bug)
       function drawCenteredText(ctx, text, centerX, y, maxWidth, weight, startSize, family, color) {
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
@@ -1568,7 +1842,6 @@
         ctx.fillText(text, Math.round(centerX - w / 2), y);
       }
 
-      // Crisp vector icons for Pattern Luck (zero emoji font drift on iOS/Android/Windows)
       function drawLuckVectorIcon(ctx, luckKey, x, baselineY, size) {
         ctx.save();
         var topY = baselineY - size + 4;
@@ -1577,7 +1850,6 @@
         ctx.scale(s, s);
 
         if (luckKey === 'luckEasy') {
-          // Flame icon
           ctx.fillStyle = '#f97316';
           ctx.beginPath();
           ctx.moveTo(16, 2);
@@ -1596,7 +1868,6 @@
           ctx.bezierCurveTo(12.5, 20.5, 14.5, 18, 16, 14);
           ctx.fill();
         } else if (luckKey === 'luckHard') {
-          // Lightning bolt icon
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
           ctx.moveTo(18, 2);
@@ -1608,24 +1879,18 @@
           ctx.closePath();
           ctx.fill();
         } else {
-          // Balanced scale icon
           ctx.strokeStyle = '#94a3b8';
-          ctx.fillStyle = '#cbd5e1';
           ctx.lineWidth = 2.4;
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
-          // Pillar & base
           ctx.beginPath();
           ctx.moveTo(16, 6); ctx.lineTo(16, 27);
           ctx.moveTo(10, 27); ctx.lineTo(22, 27);
-          // Crossbar
           ctx.moveTo(5, 10); ctx.lineTo(27, 10);
           ctx.stroke();
-          // Left pan
           ctx.beginPath();
           ctx.moveTo(7, 10); ctx.lineTo(3, 19); ctx.lineTo(11, 19); ctx.closePath();
           ctx.stroke();
-          // Right pan
           ctx.beginPath();
           ctx.moveTo(25, 10); ctx.lineTo(21, 19); ctx.lineTo(29, 19); ctx.closePath();
           ctx.stroke();
@@ -1643,23 +1908,19 @@
         canvas.height = H;
         var ctx = canvas.getContext('2d');
 
-        // Background
         ctx.fillStyle = '#0d0f14';
         ctx.fillRect(0, 0, W, H);
 
-        // Main Card (inner width = 664)
         var cardX = 48, cardW = 664;
-        ctx.fillStyle = '#151922';
+        ctx.fillStyle = '#161a23';
         roundRect(ctx, cardX, 48, cardW, 944, 40, true, false);
-        ctx.strokeStyle = '#262c3a';
+        ctx.strokeStyle = '#272e3e';
         ctx.lineWidth = 3;
         roundRect(ctx, cardX, 48, cardW, 944, 40, false, true);
 
-        // Logo & Mode (using drawCenteredText -> textAlign = 'left')
         drawCenteredText(ctx, 'SPLIT 100', CX, 145, 580, '900', 54, 'Inter, sans-serif', '#ffffff');
         drawCenteredText(ctx, lc.mode + t('blocksUnit'), CX, 192, 580, '800', 26, '"Noto Sans KR", Inter, sans-serif', '#8b93a7');
 
-        // Metallic/Gem Tier Ring + Dark Core
         ctx.beginPath();
         ctx.arc(CX, 340, 92, 0, Math.PI * 2);
         ctx.fillStyle = cur.color;
@@ -1669,7 +1930,6 @@
         ctx.fillStyle = '#14161c';
         ctx.fill();
 
-        // Draw SVG Animal inside circle
         var svgStr = getAnimalSVG(cur.id).replace('class="w-[74%] h-[74%]"', 'width="116" height="116" xmlns="http://www.w3.org/2000/svg"');
         var img = new Image();
         var drawRest = function (animalImg) {
@@ -1681,10 +1941,9 @@
           drawCenteredText(ctx, lc.time.toFixed(2) + 's', CX, 615, 600, '900', 108, '"JetBrains Mono", monospace', '#ffffff');
           drawCenteredText(ctx, lc.speed + '/s   ·   #' + lc.globalPos, CX, 675, 600, '800', 30, '"JetBrains Mono", monospace', '#fbbf24');
 
-          // Country · Player ID (flag drawn separately with textAlign='left', plain text measured & auto-shrunk)
           if (state.profile) {
             var c = getCountry(state.profile.country);
-            var plainPlayerStr = getCountryName(c.code) + ' · ' + state.profile.id;
+            var plainPlayerStr = getCountryName(c.code) + ' · ' + state.profile.name;
             var flagSlotW = 36;
             var flagGap = 10;
             var maxLineW = cardW - 48;
@@ -1700,27 +1959,23 @@
             var totalPlayerW = flagSlotW + flagGap + plainW;
             var pStartX = Math.round(CX - totalPlayerW / 2);
 
-            // Draw flag emoji at exact left-aligned startX
             ctx.font = pSize + 'px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
             ctx.fillStyle = '#ffffff';
             ctx.fillText(c.flag, pStartX, 745);
 
-            // Draw plain country + player ID text at startX + 46
             ctx.font = '800 ' + pSize + 'px "Noto Sans KR", Inter, sans-serif';
             ctx.fillStyle = '#e5e7eb';
             ctx.fillText(plainPlayerStr, pStartX + flagSlotW + flagGap, 745);
           }
 
-          // Pattern Luck Box
           ctx.fillStyle = '#0d0f14';
           roundRect(ctx, 110, 795, 540, 128, 26, true, false);
-          ctx.strokeStyle = '#262c3a';
+          ctx.strokeStyle = '#272e3e';
           ctx.lineWidth = 2;
           roundRect(ctx, 110, 795, 540, 128, 26, false, true);
 
           drawCenteredText(ctx, t('luckLabel'), CX, 842, 480, '700', 24, '"Noto Sans KR", Inter, sans-serif', '#8b93a7');
 
-          // Plain luck text + crisp vector icon (NO emoji inside text!)
           var luckPlain = t(lc.luckKey + 'Plain');
           var iconSize = 30;
           var iconGap = 14;
@@ -1775,92 +2030,50 @@
         });
       }
 
-      // -------------------- RANK MODAL --------------------
-      function openRankModal(mode) {
-        if (mode) state.rankMode = mode;
-        state.showRankTable = false;
-        $('modalRank').classList.remove('hidden');
-        renderRankModal();
+      // -------------------- RANK MODAL (NEVER BLANK, SAFE PRE-LOGIN) --------------------
+      function updateRankCountryDisplay() {
+        var c = getCountry(state.rankCountryFilter);
+        var el = $('rankCountrySelectedDisplay');
+        if (el) el.textContent = c.flag + ' ' + (state.lang === 'en' ? c.en : c.ko);
       }
 
-      function renderRankModal() {
-        [30, 50, 100].forEach(function (m) {
-          var b = $('btnRankMode' + m);
-          if (b) b.className = 'py-2 rounded-xl text-xs font-black ' + (state.rankMode === m ? 'bg-white text-[#0d0f14]' : 'text-slate-400 hover:text-white');
-        });
-
-        $('btnToggleRankTable').textContent = state.showRankTable ? t('backList') : t('rankTable');
-        $('rankSubTabsWrap').classList.toggle('hidden', state.showRankTable);
-        $('friendsFilterWrap').classList.toggle('hidden', state.showRankTable || state.rankTab !== 'friends');
-
-        ['global', 'country', 'friends'].forEach(function (tab) {
-          var idMap = { global: 'btnRankTabGlobal', country: 'btnRankTabCountry', friends: 'btnRankTabFriends' };
-          var b = $(idMap[tab]);
-          if (b) b.className = 'py-2 rounded-xl text-xs font-extrabold border ' +
-            (state.rankTab === tab ? 'bg-[#1e2330] border-white/40 text-white' : 'bg-[#0d0f14] border-[#262c3a] text-slate-400');
-        });
-
-        var listEl = $('rankListContainer');
-        listEl.innerHTML = '';
-
-        if (state.showRankTable) {
-          var cutoffs = getCutoffs(state.rankMode);
-          var prev = 0;
-          cutoffs.forEach(function (c, idx) {
-            var rangeStr = c.maxSec === Infinity
-              ? '> ' + prev + 's'
-              : (idx === 0 ? '≤ ' + c.maxSec + 's' : (prev + 0.01).toFixed(2) + 's ~ ' + c.maxSec + 's');
-            prev = c.maxSec;
-            var row = document.createElement('div');
-            row.className = 'flex items-center justify-between p-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a]';
-            row.innerHTML =
-              '<div class="flex items-center gap-3">' +
-                renderBadgeHTML(c, 'badge-sm') +
-                '<div><div class="text-sm font-black text-white">' + (state.lang === 'en' ? c.en : c.ko) + '</div>' +
-                '<div class="text-[11px] font-bold text-[#8b93a7]">' + (state.lang === 'en' ? c.tEn : c.tKo) + '</div></div>' +
-              '</div>' +
-              '<div class="font-mono-num text-xs font-black text-slate-200">' + rangeStr + '</div>';
-            listEl.appendChild(row);
+      function renderRankCountryDropdown() {
+        var wrap = $('rankCountryList');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        COUNTRIES.forEach(function (c) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors ' +
+            (c.code === state.rankCountryFilter ? 'bg-white text-[#0d0f14]' : 'text-slate-200 hover:bg-[#1f2533]');
+          btn.textContent = c.flag + ' ' + (state.lang === 'en' ? c.en : c.ko);
+          btn.addEventListener('click', function () {
+            state.rankCountryFilter = c.code;
+            updateRankCountryDisplay();
+            $('rankCountryDropdown').classList.add('hidden');
+            renderRankList();
           });
-          return;
-        }
-
-        if (state.rankTab === 'friends') renderFriendsChips();
-
-        var scores = getCombinedScores(state.rankMode);
-        if (state.rankTab === 'country' && state.profile) {
-          scores = scores.filter(function (s) { return s.country === state.profile.country; });
-        } else if (state.rankTab === 'friends') {
-          var set = {};
-          state.friends.forEach(function (f) { set[f.toLowerCase()] = true; });
-          if (state.profile) set[state.profile.id.toLowerCase()] = true;
-          scores = scores.filter(function (s) { return !!set[s.id.toLowerCase()]; });
-        }
-
-        if (scores.length === 0) {
-          var empty = document.createElement('div');
-          empty.className = 'py-12 text-center text-xs font-bold text-[#8b93a7]';
-          empty.textContent = state.rankTab === 'friends' ? t('emptyFriends') : t('emptyRank');
-          listEl.appendChild(empty);
-          return;
-        }
-
-        scores.forEach(function (s, idx) {
-          var rk = getRankForTime(s.time, state.rankMode).current;
-          var c = getCountry(s.country);
-          var isMe = state.profile && s.id.toLowerCase() === state.profile.id.toLowerCase();
-          var row = document.createElement('div');
-          row.className = 'flex items-center justify-between p-3 rounded-2xl border ' +
-            (isMe ? 'bg-[#1e2330] border-white/30' : 'bg-[#0d0f14] border-[#262c3a]');
-          row.innerHTML =
-            '<div class="flex items-center gap-2.5 min-w-0">' +
-              '<div class="font-mono-num w-6 text-center text-xs font-black ' + (idx < 3 ? 'text-amber-400' : 'text-slate-400') + '">' + (idx + 1) + '</div>' +
-              renderBadgeHTML(rk, 'badge-xs') +
-              '<div class="text-sm font-extrabold text-white truncate">' + c.flag + ' ' + escapeHtml(s.id) + '</div>' +
-            '</div>' +
-            '<div class="font-mono-num text-sm font-black text-white shrink-0">' + s.time.toFixed(2) + 's</div>';
-          listEl.appendChild(row);
+          wrap.appendChild(btn);
         });
+      }
+
+      function openRankModal(mode) {
+        if (mode === 30 || mode === 50 || mode === 100) state.rankMode = mode;
+        state.showRankTable = false;
+        if (state.profile && COUNTRY_MAP[state.profile.country]) {
+          state.rankCountryFilter = state.profile.country;
+        } else if (!COUNTRY_MAP[state.rankCountryFilter]) {
+          state.rankCountryFilter = 'KR';
+        }
+        $('rankCountryDropdown').classList.add('hidden');
+        updateRankCountryDisplay();
+        $('modalRank').classList.remove('hidden');
+
+        // Render immediately (shows loaded records OR visible loading indicator)
+        renderRankList();
+
+        // Actively trigger Firestore fetch if configured so Home Screen -> Rank never stalls
+        loadAllLeaderboards();
       }
 
       function renderFriendsChips() {
@@ -1869,20 +2082,299 @@
         wrap.innerHTML = '';
         state.friends.forEach(function (fid) {
           var chip = document.createElement('span');
-          chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0d0f14] border border-[#262c3a] text-[11px] font-bold text-slate-200';
+          chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0d0f14] border border-[#272e3e] text-[11px] font-bold text-slate-200';
           chip.innerHTML = escapeHtml(fid) + ' <button type="button" class="text-rose-400 font-black">×</button>';
           chip.querySelector('button').addEventListener('click', function () {
             state.friends = state.friends.filter(function (x) { return x !== fid; });
             safeStorage.setJSON('split100_friends', state.friends);
-            renderRankModal();
+            renderRankList();
           });
           wrap.appendChild(chip);
         });
       }
 
+      function renderRankList() {
+        var listEl = $('rankListContainer');
+        if (!listEl) return;
+
+        try {
+          [30, 50, 100].forEach(function (m) {
+            var b = $('btnRankMode' + m);
+            if (b) {
+              b.className = 'py-2 rounded-xl text-xs font-black ' +
+                (state.rankMode === m ? 'bg-white text-[#0d0f14]' : 'text-slate-400 hover:text-white');
+            }
+          });
+
+          $('btnToggleRankTable').textContent = state.showRankTable ? t('backList') : t('rankTable');
+          $('rankSubTabsWrap').classList.toggle('hidden', state.showRankTable);
+          $('rankCountryFilterWrap').classList.toggle('hidden', state.showRankTable || state.rankTab !== 'country');
+          $('friendsFilterWrap').classList.toggle('hidden', state.showRankTable || state.rankTab !== 'friends');
+
+          ['global', 'country', 'friends'].forEach(function (tab) {
+            var idMap = { global: 'btnRankTabGlobal', country: 'btnRankTabCountry', friends: 'btnRankTabFriends' };
+            var b = $(idMap[tab]);
+            if (b) {
+              b.className = 'py-2 rounded-xl text-xs font-extrabold border ' +
+                (state.rankTab === tab ? 'bg-[#1f2533] border-white/40 text-white' : 'bg-[#0d0f14] border-[#272e3e] text-slate-400');
+            }
+          });
+
+          listEl.innerHTML = '';
+
+          // 1. Animal Rank Table View
+          if (state.showRankTable) {
+            var cutoffs = getCutoffs(state.rankMode);
+            var prev = 0;
+            cutoffs.forEach(function (c, idx) {
+              var rangeStr = c.maxSec === Infinity
+                ? '> ' + prev + 's'
+                : (idx === 0 ? '≤ ' + c.maxSec + 's' : (prev + 0.01).toFixed(2) + 's ~ ' + c.maxSec + 's');
+              prev = c.maxSec;
+              var row = document.createElement('div');
+              row.className = 'flex items-center justify-between p-3 rounded-2xl bg-[#0d0f14] border border-[#272e3e] shrink-0';
+              row.innerHTML =
+                '<div class="flex items-center gap-3">' +
+                  renderBadgeHTML(c, 'badge-sm') +
+                  '<div>' +
+                    '<div class="text-sm font-black text-white">' + escapeHtml(state.lang === 'en' ? c.en : c.ko) + '</div>' +
+                    '<div class="text-[11px] font-bold text-[#8b93a7]">' + escapeHtml(state.lang === 'en' ? c.tEn : c.tKo) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="font-mono-num text-xs font-black text-slate-200">' + escapeHtml(rangeStr) + '</div>';
+              listEl.appendChild(row);
+            });
+            return;
+          }
+
+          if (state.rankTab === 'country') {
+            updateRankCountryDisplay();
+          } else if (state.rankTab === 'friends') {
+            renderFriendsChips();
+          }
+
+          var rawScores = getCombinedScores(state.rankMode);
+          var waitingRemote = state.firebaseConfigured && !state.firebaseFailed && !state.hasFetchedRemote[state.rankMode];
+
+          if (waitingRemote && rawScores.length === 0) {
+            var loader = document.createElement('div');
+            loader.className = 'flex-1 flex flex-col items-center justify-center gap-3 py-12 text-center';
+            loader.innerHTML =
+              '<div class="loader-spin"></div>' +
+              '<div class="text-xs font-bold text-[#8b93a7]">' + escapeHtml(t('loadingRank')) + '</div>';
+            listEl.appendChild(loader);
+            return;
+          }
+
+          var scores = rawScores.slice();
+          var myNameLow = (state.profile && isValidPlayerLabel(state.profile.name))
+            ? safeStr(state.profile.name).trim().toLowerCase()
+            : '';
+
+          if (state.rankTab === 'country') {
+            var targetCountry = getCountry(state.rankCountryFilter).code;
+            scores = scores.filter(function (s) {
+              return safeStr(s.country).toUpperCase() === targetCountry;
+            });
+          } else if (state.rankTab === 'friends') {
+            var friendSet = {};
+            state.friends.forEach(function (f) {
+              var fl = safeStr(f).trim().toLowerCase();
+              if (fl) friendSet[fl] = true;
+            });
+            if (myNameLow) friendSet[myNameLow] = true;
+
+            scores = scores.filter(function (s) {
+              if (s.isAnonymous) return false;
+              var nl = safeStr(s.name).trim().toLowerCase();
+              return !!friendSet[nl];
+            });
+          }
+
+          if (scores.length === 0) {
+            var empty = document.createElement('div');
+            empty.className = 'flex-1 flex items-center justify-center py-14 px-4 text-center text-xs font-bold text-[#8b93a7]';
+            empty.textContent = state.rankTab === 'friends' ? t('emptyFriends') : t('emptyRank');
+            listEl.appendChild(empty);
+            return;
+          }
+
+          scores.forEach(function (s, idx) {
+            var rk = getRankForTime(s.time, state.rankMode).current;
+            var c = getCountry(s.country);
+            var displayName = getDisplayName(s);
+            var isMe = !s.isAnonymous && myNameLow && safeStr(s.name).trim().toLowerCase() === myNameLow;
+
+            var row = document.createElement('div');
+            row.className = 'flex items-center justify-between p-3 rounded-2xl border shrink-0 ' +
+              (isMe ? 'bg-[#1f2533] border-white/35' : 'bg-[#0d0f14] border-[#272e3e]');
+            row.innerHTML =
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<div class="font-mono-num w-6 text-center text-xs font-black ' + (idx < 3 ? 'text-amber-400' : 'text-slate-400') + '">' + (idx + 1) + '</div>' +
+                renderBadgeHTML(rk, 'badge-xs') +
+                '<div class="min-w-0">' +
+                  '<div class="text-sm font-extrabold text-white truncate">' + c.flag + ' ' + escapeHtml(displayName) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="font-mono-num text-sm font-black text-white shrink-0 pl-2">' + s.time.toFixed(2) + 's</div>';
+            listEl.appendChild(row);
+          });
+        } catch (err) {
+          listEl.innerHTML =
+            '<div class="flex-1 flex items-center justify-center py-12 px-4 text-center text-xs font-bold text-rose-400">' +
+              escapeHtml(t('renderError')) +
+            '</div>';
+        }
+      }
+
+      // -------------------- FIREBASE LOADER & REALTIME SYNC --------------------
+      function resolveFirebaseConfig() {
+        if (CUSTOM_FIREBASE_CONFIG && safeStr(CUSTOM_FIREBASE_CONFIG.apiKey).trim()) {
+          return CUSTOM_FIREBASE_CONFIG;
+        }
+        try {
+          if (typeof window.__firebase_config !== 'undefined' && window.__firebase_config) {
+            var parsed = typeof window.__firebase_config === 'string'
+              ? JSON.parse(window.__firebase_config)
+              : window.__firebase_config;
+            if (parsed && safeStr(parsed.apiKey).trim()) return parsed;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function applyRemoteSnapshot(mode, docs) {
+        var rawArr = [];
+        for (var i = 0; i < docs.length; i++) {
+          var d = docs[i];
+          var data = typeof d.data === 'function' ? d.data() : d;
+          var norm = normalizeRecord(data, d.id);
+          if (norm) rawArr.push(norm);
+        }
+        state.remoteScores[mode] = normalizeAndDedupeList(rawArr);
+        state.hasFetchedRemote[mode] = true;
+        state.loadingScores[mode] = false;
+
+        if (state.screen === 'mode') renderModeCards();
+        if (!$('modalRank').classList.contains('hidden')) renderRankList();
+        updateResultGlobalRankIfVisible();
+      }
+
+      function fetchModeOnce(mode) {
+        if (!state.firebaseReady || !state.db) return Promise.resolve();
+        state.loadingScores[mode] = true;
+
+        var colRef = state.db.collection('scores_' + mode);
+        return colRef.orderBy('time', 'asc').limit(100).get()
+          .then(function (snap) {
+            applyRemoteSnapshot(mode, snap.docs || []);
+          })
+          .catch(function () {
+            // Fallback query without orderBy (sorts in JS memory)
+            return colRef.get()
+              .then(function (snap) {
+                applyRemoteSnapshot(mode, snap.docs || []);
+              })
+              .catch(function () {
+                state.hasFetchedRemote[mode] = true;
+                state.loadingScores[mode] = false;
+                if (state.screen === 'mode') renderModeCards();
+                if (!$('modalRank').classList.contains('hidden')) renderRankList();
+              });
+          });
+      }
+
+      function attachRealtimeListeners() {
+        if (state.listenersAttached || !state.firebaseReady || !state.db) return;
+        state.listenersAttached = true;
+
+        [30, 50, 100].forEach(function (m) {
+          try {
+            var colRef = state.db.collection('scores_' + m);
+            colRef.orderBy('time', 'asc').limit(100).onSnapshot(
+              function (snap) {
+                applyRemoteSnapshot(m, snap.docs || []);
+              },
+              function () {
+                // Fallback to one-time .get() if realtime listener fails
+                fetchModeOnce(m);
+              }
+            );
+          } catch (e) {
+            fetchModeOnce(m);
+          }
+        });
+      }
+
+      function loadAllLeaderboards() {
+        if (!state.firebaseConfigured || state.firebaseFailed) return Promise.resolve();
+        if (!state.firebaseReady || !state.db) return Promise.resolve();
+        attachRealtimeListeners();
+        return Promise.all([fetchModeOnce(30), fetchModeOnce(50), fetchModeOnce(100)]);
+      }
+
+      function loadScript(src, onload, onerror) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = onload;
+        s.onerror = onerror;
+        document.head.appendChild(s);
+      }
+
+      function initFirebaseOptional() {
+        var cfg = resolveFirebaseConfig();
+        if (!cfg) {
+          state.firebaseConfigured = false;
+          return;
+        }
+        state.firebaseConfigured = true;
+
+        var onFail = function () {
+          state.firebaseFailed = true;
+          [30, 50, 100].forEach(function (m) {
+            state.hasFetchedRemote[m] = true;
+            state.loadingScores[m] = false;
+          });
+          if (state.screen === 'mode') renderModeCards();
+          if (!$('modalRank').classList.contains('hidden')) renderRankList();
+        };
+
+        var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+        loadScript(base + 'firebase-app-compat.js', function () {
+          loadScript(base + 'firebase-auth-compat.js', function () {
+            loadScript(base + 'firebase-firestore-compat.js', function () {
+              try {
+                if (!window.firebase) { onFail(); return; }
+                if (!window.firebase.apps.length) {
+                  window.firebase.initializeApp(cfg);
+                }
+
+                // Non-blocking anonymous auth inside try/catch so Firestore reads/writes never block
+                try {
+                  if (window.firebase.auth) {
+                    var authPromise = window.firebase.auth().signInAnonymously();
+                    if (authPromise && typeof authPromise.catch === 'function') {
+                      authPromise.catch(function () {});
+                    }
+                  }
+                } catch (authErr) {}
+
+                state.db = window.firebase.firestore();
+                state.firebaseReady = true;
+
+                // Immediately subscribe & fetch all 3 modes
+                loadAllLeaderboards();
+              } catch (e) {
+                onFail();
+              }
+            }, onFail);
+          }, onFail);
+        }, onFail);
+      }
+
       // -------------------- WIRE ALL UI EVENTS --------------------
       function wireEvents() {
-        // Genuine user gestures for iOS audio unlock (click, touchend, pointerup, keydown)
         ['click', 'touchend', 'pointerup', 'keydown'].forEach(function (evtName) {
           window.addEventListener(evtName, unlockAudio, { passive: true });
         });
@@ -1898,7 +2390,7 @@
         on('btnMainStart', 'click', function () {
           unlockAudio();
           playSound('ui');
-          if (state.profile) showScreen('mode');
+          if (state.profile && isValidPlayerLabel(state.profile.name)) showScreen('mode');
           else openPlayerModal(true);
         });
         on('btnMainSettings', 'click', function () {
@@ -1911,7 +2403,7 @@
         on('btnMainRank', 'click', function () {
           unlockAudio();
           playSound('ui');
-          openRankModal(state.mode);
+          openRankModal(state.rankMode || 30);
         });
         on('btnMainChangeProfile', 'click', function () {
           openPlayerModal(false);
@@ -1934,7 +2426,10 @@
           var trigger = function (e) {
             e.preventDefault();
             var pad = $(padBtnId);
-            if (pad) { pad.classList.add('pressed'); setTimeout(function () { pad.classList.remove('pressed'); }, 70); }
+            if (pad) {
+              pad.classList.add('pressed');
+              setTimeout(function () { pad.classList.remove('pressed'); }, 70);
+            }
             handleSortInput(side);
           };
           if ('ontouchstart' in window) {
@@ -1951,6 +2446,10 @@
         // Keyboard Controls
         window.addEventListener('keydown', function (e) {
           if (e.repeat) return;
+          if (!$('modalPlayer').classList.contains('hidden')) return;
+          if (!$('modalRank').classList.contains('hidden')) return;
+          if (!$('modalSettings').classList.contains('hidden')) return;
+
           if (state.screen === 'play' && state.playing) {
             if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); handleSortInput('R'); }
             else if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); handleSortInput('B'); }
@@ -1968,7 +2467,7 @@
         on('btnResFailRetry', 'click', function () { $('overlayResult').classList.add('hidden'); showScreen('mode'); });
         on('btnResFailHome', 'click', function () { $('overlayResult').classList.add('hidden'); showScreen('main'); });
 
-        // Player Setup Modal (NO backdrop click close!)
+        // Player Setup Modal (backdrop click does NOT close)
         on('btnPlayerClose', 'click', function () { $('modalPlayer').classList.add('hidden'); });
         on('btnPlayerSubmit', 'click', submitPlayerProfile);
         on('btnCountryToggle', 'click', function () {
@@ -2014,22 +2513,28 @@
 
         // Rank Modal
         on('btnRankClose', 'click', function () { $('modalRank').classList.add('hidden'); });
-        on('btnToggleRankTable', 'click', function () { state.showRankTable = !state.showRankTable; renderRankModal(); });
-        on('btnRankMode30', 'click', function () { state.rankMode = 30; renderRankModal(); });
-        on('btnRankMode50', 'click', function () { state.rankMode = 50; renderRankModal(); });
-        on('btnRankMode100', 'click', function () { state.rankMode = 100; renderRankModal(); });
-        on('btnRankTabGlobal', 'click', function () { state.rankTab = 'global'; renderRankModal(); });
-        on('btnRankTabCountry', 'click', function () { state.rankTab = 'country'; renderRankModal(); });
-        on('btnRankTabFriends', 'click', function () { state.rankTab = 'friends'; renderRankModal(); });
+        on('btnToggleRankTable', 'click', function () { state.showRankTable = !state.showRankTable; renderRankList(); });
+        on('btnRankMode30', 'click', function () { state.rankMode = 30; renderRankList(); });
+        on('btnRankMode50', 'click', function () { state.rankMode = 50; renderRankList(); });
+        on('btnRankMode100', 'click', function () { state.rankMode = 100; renderRankList(); });
+        on('btnRankTabGlobal', 'click', function () { state.rankTab = 'global'; $('rankCountryDropdown').classList.add('hidden'); renderRankList(); });
+        on('btnRankTabCountry', 'click', function () { state.rankTab = 'country'; renderRankList(); });
+        on('btnRankTabFriends', 'click', function () { state.rankTab = 'friends'; $('rankCountryDropdown').classList.add('hidden'); renderRankList(); });
+        on('btnRankCountryToggle', 'click', function () {
+          var dd = $('rankCountryDropdown');
+          dd.classList.toggle('hidden');
+          if (!dd.classList.contains('hidden')) renderRankCountryDropdown();
+        });
         on('btnAddFriend', 'click', function () {
-          var val = $('inputFriendId').value.trim();
+          var val = safeStr($('inputFriendId').value).trim();
           if (!val) return;
-          if (state.friends.indexOf(val) === -1) {
+          var exists = state.friends.some(function (f) { return safeStr(f).toLowerCase() === val.toLowerCase(); });
+          if (!exists) {
             state.friends.push(val);
             safeStorage.setJSON('split100_friends', state.friends);
           }
           $('inputFriendId').value = '';
-          renderRankModal();
+          renderRankList();
         });
 
         // Share Preview Modal
@@ -2044,43 +2549,6 @@
           document.body.removeChild(a);
           showToast(t('savedToast'));
         });
-      }
-
-      // -------------------- OPTIONAL NON-BLOCKING FIREBASE --------------------
-      function loadScript(src, onload) {
-        var s = document.createElement('script');
-        s.src = src;
-        s.async = true;
-        s.onload = onload;
-        document.head.appendChild(s);
-      }
-
-      function initFirebaseOptional() {
-        if (!CUSTOM_FIREBASE_CONFIG || !CUSTOM_FIREBASE_CONFIG.apiKey) return;
-        try {
-          var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
-          loadScript(base + 'firebase-app-compat.js', function () {
-            loadScript(base + 'firebase-auth-compat.js', function () {
-              loadScript(base + 'firebase-firestore-compat.js', function () {
-                try {
-                  if (!window.firebase.apps.length) window.firebase.initializeApp(CUSTOM_FIREBASE_CONFIG);
-                  window.firebase.auth().signInAnonymously().catch(function () {});
-                  state.db = window.firebase.firestore();
-                  state.firebaseReady = true;
-                  [30, 50, 100].forEach(function (m) {
-                    state.db.collection('scores_' + m).orderBy('time', 'asc').limit(100).onSnapshot(function (snap) {
-                      var arr = [];
-                      snap.forEach(function (doc) { arr.push(doc.data()); });
-                      state.remoteScores[m] = arr;
-                      if (state.screen === 'mode') renderModeCards();
-                      if (!$('modalRank').classList.contains('hidden')) renderRankModal();
-                    }, function () {});
-                  });
-                } catch (e) {}
-              });
-            });
-          });
-        } catch (e) {}
       }
 
       // -------------------- BOOTSTRAP --------------------
