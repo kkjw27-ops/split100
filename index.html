@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0e1014" />
+  <meta name="theme-color" content="#0d0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>SPLIT 100</title>
@@ -13,14 +13,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #0e1014;
-      --bg-card: #171a21;
-      --bg-elev: #1f242e;
-      --border-sub: #262b36;
+      --bg-main: #0d0f14;
+      --bg-card: #151922;
+      --bg-elev: #1e2330;
+      --border-sub: #262c3a;
       --text-main: #f3f4f6;
       --text-muted: #8b93a7;
-      --red: #e5484d;
-      --red-dark: #9e262b;
+      --red: #ef4444;
+      --red-dark: #991b1b;
       --blue: #3b82f6;
       --blue-dark: #1d4ed8;
     }
@@ -48,7 +48,7 @@
     .hero-stage {
       position: relative; width: 100%; max-width: 310px; height: 128px; margin: 0 auto;
       overflow: hidden; border-radius: 22px; pointer-events: none;
-      background: radial-gradient(circle at 50% 65%, rgba(255,255,255,0.04) 0%, rgba(14,16,20,0.95) 75%);
+      background: radial-gradient(circle at 50% 65%, rgba(255,255,255,0.04) 0%, rgba(13,15,20,0.96) 75%);
       border: 1px solid rgba(255,255,255,0.07);
     }
     .hero-divider {
@@ -58,7 +58,7 @@
     .hero-node {
       position: absolute; left: 50%; top: 64%; width: 10px; height: 10px;
       transform: translate(-50%,-50%) rotate(45deg); background: #fff; border-radius: 2px;
-      box-shadow: 0 0 14px rgba(255,255,255,0.8); z-index: 4;
+      box-shadow: 0 0 14px rgba(255,255,255,0.75); z-index: 4;
     }
     @keyframes kLeft {
       0% { transform: translate(-50%,-24px) scale(0.75); opacity: 0; }
@@ -79,7 +79,7 @@
     .k-blue { background: var(--blue); box-shadow: 0 3px 0 var(--blue-dark); animation: kRight 2.4s cubic-bezier(0.32,0,0.2,1) infinite; }
 
     /* Gameplay Blocks */
-    .block-red { background: var(--red); box-shadow: 0 7px 0 var(--red-dark), 0 12px 26px rgba(229,72,77,0.22); }
+    .block-red { background: var(--red); box-shadow: 0 7px 0 var(--red-dark), 0 12px 26px rgba(239,68,68,0.22); }
     .block-blue { background: var(--blue); box-shadow: 0 7px 0 var(--blue-dark), 0 12px 26px rgba(59,130,246,0.22); }
     .block-error { outline: 3px solid #fbbf24; box-shadow: 0 0 0 6px rgba(251,191,36,0.25), 0 7px 0 #92400e !important; }
     .target-frame {
@@ -93,11 +93,11 @@
       border-radius: 22px;
     }
     @keyframes flyL {
-      0% { transform: translate(-50%,0) scale(0.96); opacity: 0.65; }
+      0% { transform: translate(-50%,0) scale(0.96); opacity: 0.62; }
       100% { transform: translate(calc(-50% - 190px),0) scale(0.8); opacity: 0; }
     }
     @keyframes flyR {
-      0% { transform: translate(-50%,0) scale(0.96); opacity: 0.65; }
+      0% { transform: translate(-50%,0) scale(0.96); opacity: 0.62; }
       100% { transform: translate(calc(-50% + 190px),0) scale(0.8); opacity: 0; }
     }
     .fly-left { animation: flyL 0.13s cubic-bezier(0.22,1,0.36,1) forwards; }
@@ -120,7 +120,7 @@
     .rank-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; flex-shrink: 0; }
     .rank-core {
       width: 100%; height: 100%; border-radius: 9999px; overflow: hidden; position: relative; z-index: 2;
-      background: radial-gradient(circle at 32% 28%, #242834 0%, #14161c 75%, #0e1014 100%);
+      background: radial-gradient(circle at 32% 28%, #242834 0%, #14161c 75%, #0d0f14 100%);
       display: flex; align-items: center; justify-content: center;
       box-shadow: inset 0 1px 2px rgba(255,255,255,0.16), inset 0 -2px 5px rgba(0,0,0,0.65);
     }
@@ -158,20 +158,17 @@
     .custom-scroll::-webkit-scrollbar-thumb { background: #33394a; border-radius: 9999px; }
   </style>
 </head>
-<body class="h-[100dvh] w-full overflow-hidden bg-[#0e1014] text-[#f3f4f6]">
-
-  <audio id="silentAudioUnlock" playsinline webkit-playsinline preload="auto" class="hidden"
-    src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA"></audio>
+<body class="h-[100dvh] w-full overflow-hidden bg-[#0d0f14] text-[#f3f4f6]">
 
   <!-- ==================== 1. MAIN TITLE SCREEN ==================== -->
   <section id="screenMain" class="relative h-full w-full flex flex-col items-center justify-center px-5 safe-top safe-bottom overflow-y-auto">
     <div class="kinetic-bg">
-      <div class="absolute -left-24 top-1/4 w-72 h-72 rounded-full bg-[#e5484d]/[0.07] blur-3xl"></div>
+      <div class="absolute -left-24 top-1/4 w-72 h-72 rounded-full bg-[#ef4444]/[0.07] blur-3xl"></div>
       <div class="absolute -right-24 top-1/4 w-72 h-72 rounded-full bg-[#3b82f6]/[0.07] blur-3xl"></div>
     </div>
 
     <!-- Saved Player Pill -->
-    <div id="mainUserPill" class="hidden absolute top-4 safe-top z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171a21] border border-[#262b36] shadow-lg">
+    <div id="mainUserPill" class="hidden absolute top-4 safe-top z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151922] border border-[#262c3a] shadow-lg">
       <span id="mainUserText" class="text-xs font-extrabold text-white"></span>
       <span class="text-slate-600 text-xs">·</span>
       <button id="btnMainChangeProfile" type="button" class="text-[11px] font-bold text-slate-400 hover:text-white transition-colors">변경</button>
@@ -185,17 +182,17 @@
         <div class="k-block k-blue" style="animation-delay:-0.6s;"></div>
         <div class="k-block k-red" style="animation-delay:-1.2s;"></div>
         <div class="k-block k-blue" style="animation-delay:-1.8s;"></div>
-        <span class="absolute left-3.5 bottom-2.5 text-[10px] font-black tracking-widest text-[#e5484d]/85">← RED</span>
+        <span class="absolute left-3.5 bottom-2.5 text-[10px] font-black tracking-widest text-[#ef4444]/85">← RED</span>
         <span class="absolute right-3.5 bottom-2.5 text-[10px] font-black tracking-widest text-[#3b82f6]/85">BLUE →</span>
       </div>
 
       <div class="flex items-baseline justify-center gap-1.5 tracking-tighter">
         <span class="text-5xl sm:text-6xl font-black text-white">SPLIT</span>
-        <span class="text-5xl sm:text-6xl font-black font-mono-num bg-gradient-to-r from-[#e5484d] via-white to-[#3b82f6] bg-clip-text text-transparent">100</span>
+        <span class="text-5xl sm:text-6xl font-black font-mono-num bg-gradient-to-r from-[#ef4444] via-white to-[#3b82f6] bg-clip-text text-transparent">100</span>
       </div>
 
-      <div class="mt-2.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171a21] border border-[#262b36]">
-        <span class="w-2 h-2 rounded-full bg-[#e5484d]"></span>
+      <div class="mt-2.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151922] border border-[#262c3a]">
+        <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
         <span id="txtMainSubtitle" class="text-xs font-extrabold tracking-wide text-slate-300">빨강 왼쪽 · 파랑 오른쪽</span>
         <span class="w-2 h-2 rounded-full bg-[#3b82f6]"></span>
       </div>
@@ -203,11 +200,11 @@
       <!-- 3 Stacked Menu Buttons -->
       <div class="w-full mt-7 flex flex-col gap-3">
         <button id="btnMainStart" type="button"
-          class="w-full py-4 rounded-2xl bg-white hover:bg-slate-200 active:scale-[0.985] text-[#0e1014] font-black text-base tracking-wide shadow-[0_8px_26px_rgba(255,255,255,0.12)] transition-all">
+          class="w-full py-4 rounded-2xl bg-white hover:bg-slate-200 active:scale-[0.985] text-[#0d0f14] font-black text-base tracking-wide shadow-[0_8px_26px_rgba(255,255,255,0.12)] transition-all">
           게임 시작
         </button>
         <button id="btnMainSettings" type="button"
-          class="w-full py-3.5 rounded-2xl bg-[#171a21] hover:bg-[#1f242e] active:scale-[0.985] text-white border border-[#262b36] font-extrabold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
+          class="w-full py-3.5 rounded-2xl bg-[#151922] hover:bg-[#1e2330] active:scale-[0.985] text-white border border-[#262c3a] font-extrabold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -215,7 +212,7 @@
           <span id="txtMainSettings">설정</span>
         </button>
         <button id="btnMainRank" type="button"
-          class="w-full py-3.5 rounded-2xl bg-[#171a21] hover:bg-[#1f242e] active:scale-[0.985] text-white border border-[#262b36] font-extrabold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
+          class="w-full py-3.5 rounded-2xl bg-[#151922] hover:bg-[#1e2330] active:scale-[0.985] text-white border border-[#262c3a] font-extrabold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
           <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
           </svg>
@@ -226,15 +223,17 @@
   </section>
 
   <!-- ==================== 2. MODE SELECTION SCREEN ==================== -->
-  <section id="screenModeSelect" class="hidden h-full w-full flex flex-col bg-[#0e1014]">
-    <header class="w-full bg-[#171a21]/95 border-b border-[#262b36] px-4 pb-3 safe-top">
+  <section id="screenModeSelect" class="hidden h-full w-full flex flex-col bg-[#0d0f14]">
+    <header class="w-full bg-[#151922]/95 border-b border-[#262c3a] px-4 pb-3 safe-top">
       <div class="max-w-md mx-auto flex items-center justify-between gap-2">
         <button id="btnModeBackMain" type="button"
-          class="px-3 py-1.5 rounded-xl bg-[#1f242e] hover:bg-[#2a3140] border border-[#262b36] text-xs font-extrabold text-slate-200 transition-colors">
+          class="px-3 py-1.5 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-xs font-extrabold text-slate-200 transition-colors">
           ← 메인
         </button>
         <h2 id="txtModeSelectTitle" class="text-sm sm:text-base font-black text-white">블록 수 선택</h2>
-        <div id="modeUserBadge" class="px-2.5 py-1 rounded-xl bg-[#0e1014] border border-[#262b36] text-xs font-extrabold text-white truncate max-w-[130px]"></div>
+        <button id="modeUserBadge" type="button"
+          class="px-2.5 py-1 rounded-xl bg-[#0d0f14] hover:bg-[#1e2330] border border-[#262c3a] text-xs font-extrabold text-white truncate max-w-[140px] transition-colors">
+        </button>
       </div>
     </header>
     <div class="flex-1 overflow-y-auto custom-scroll px-4 py-5 flex flex-col items-center justify-center">
@@ -246,39 +245,36 @@
   </section>
 
   <!-- ==================== 3. GAMEPLAY SCREEN ==================== -->
-  <section id="screenPlay" class="hidden h-full w-full flex flex-col overflow-hidden bg-[#0e1014]">
-    <header class="relative z-30 w-full bg-[#171a21]/95 border-b border-[#262b36] px-3.5 pb-2 sm:px-6 safe-top">
+  <section id="screenPlay" class="hidden h-full w-full flex flex-col overflow-hidden bg-[#0d0f14]">
+    <header class="relative z-30 w-full bg-[#151922]/95 border-b border-[#262c3a] px-3.5 pb-2 sm:px-6 safe-top">
       <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
         <button id="btnPlayBackMode" type="button"
-          class="px-2.5 py-1 rounded-xl bg-[#1f242e] hover:bg-[#2a3140] border border-[#262b36] text-xs font-extrabold text-slate-200">
+          class="px-2.5 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-xs font-extrabold text-slate-200">
           ← 모드
         </button>
         <div class="flex items-center gap-3">
-          <div class="text-center">
-            <div id="txtPlayCounter" class="font-mono-num text-sm font-extrabold text-slate-200">0 / 100</div>
-          </div>
-          <div class="h-4 w-px bg-[#262b36]"></div>
+          <div id="txtPlayCounter" class="font-mono-num text-sm font-extrabold text-slate-200">0 / 100</div>
+          <div class="h-4 w-px bg-[#262c3a]"></div>
           <div class="text-right min-w-[74px]">
             <div id="txtPlayTimer" class="font-mono-num text-xl sm:text-2xl font-black text-white leading-none">0.00</div>
           </div>
         </div>
-        <div id="txtGhostPace" class="font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0e1014] border border-[#262b36] text-slate-400 min-w-[64px] text-center">
+        <div id="txtGhostPace" class="font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] text-slate-400 min-w-[66px] text-center">
           --
         </div>
       </div>
       <!-- Thin Progress Bar -->
-      <div class="max-w-2xl mx-auto mt-1.5 h-1.5 w-full rounded-full bg-[#0e1014] overflow-hidden">
-        <div id="playProgressBar" class="h-full w-0 bg-gradient-to-r from-[#e5484d] to-[#3b82f6] transition-all duration-75"></div>
+      <div class="max-w-2xl mx-auto mt-1.5 h-1.5 w-full rounded-full bg-[#0d0f14] overflow-hidden">
+        <div id="playProgressBar" class="h-full w-0 bg-gradient-to-r from-[#ef4444] to-[#3b82f6] transition-all duration-75"></div>
       </div>
     </header>
 
-    <!-- Center Block Arena (Touch Left/Right anywhere on arena too) -->
+    <!-- Center Block Arena -->
     <div id="playArena" class="relative flex-1 w-full flex flex-col items-center justify-end pb-4 overflow-hidden">
-      <!-- Invisible split touch zones over arena -->
       <div id="arenaTouchLeft" class="absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer"></div>
       <div id="arenaTouchRight" class="absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer"></div>
 
-      <!-- Flying Trail Container (pointer-events: none, NO full-screen flash) -->
+      <!-- Flying Trail Container (subtle block afterimage only, NO full-screen flash) -->
       <div id="trailLayer" class="pointer-events-none absolute inset-0 z-20 overflow-hidden"></div>
 
       <!-- Block Queue Stack -->
@@ -290,8 +286,8 @@
       </div>
     </div>
 
-    <!-- Bottom Split Control Pads (Compact to maximize playfield height) -->
-    <div class="relative z-30 w-full px-4 pb-2.5 safe-bottom bg-[#171a21]/90 border-t border-[#262b36]">
+    <!-- Bottom Split Control Pads -->
+    <div class="relative z-30 w-full px-4 pb-2.5 safe-bottom bg-[#151922]/90 border-t border-[#262c3a]">
       <div class="max-w-md mx-auto grid grid-cols-2 gap-3 pt-2.5">
         <button id="btnPadLeft" type="button"
           class="pad-red h-14 sm:h-16 rounded-2xl flex items-center justify-center text-white font-black text-base sm:text-lg tracking-wider">
@@ -306,8 +302,8 @@
   </section>
 
   <!-- ==================== 4. RESULT OVERLAY (CLEAR / GAME OVER) ==================== -->
-  <div id="overlayResult" class="hidden fixed inset-0 z-40 bg-[#0e1014]/92 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-sm bg-[#171a21] border border-[#262b36] rounded-3xl p-5 shadow-2xl my-auto">
+  <div id="overlayResult" class="hidden fixed inset-0 z-40 bg-[#0d0f14]/92 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-sm bg-[#151922] border border-[#262c3a] rounded-3xl p-5 shadow-2xl my-auto">
       <!-- Clear View -->
       <div id="resultClearView" class="hidden flex flex-col items-center text-center">
         <div id="resClearModeTag" class="text-[11px] font-black tracking-widest uppercase text-slate-400 mb-2">SPLIT 100 · 100개</div>
@@ -317,30 +313,30 @@
 
         <div id="resClearTime" class="font-mono-num text-5xl font-black text-white tracking-tight">0.00s</div>
         <div class="mt-2 flex items-center justify-center gap-3 text-xs font-bold text-slate-300">
-          <span id="resClearSpeed" class="font-mono-num px-2.5 py-1 rounded-lg bg-[#0e1014] border border-[#262b36]">0.0/s</span>
-          <span id="resGlobalRank" class="font-mono-num px-2.5 py-1 rounded-lg bg-[#0e1014] border border-[#262b36] text-amber-300">#1</span>
+          <span id="resClearSpeed" class="font-mono-num px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a]">0.0/s</span>
+          <span id="resGlobalRank" class="font-mono-num px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] text-amber-300">#1</span>
         </div>
 
-        <!-- Locked Player Info (Country + ID ONLY, NO Region) -->
-        <div id="resLockedPlayer" class="mt-3 px-3.5 py-1.5 rounded-full bg-[#0e1014] border border-[#262b36] text-xs font-extrabold text-slate-200"></div>
+        <!-- Locked Player Info (Country + ID ONLY) -->
+        <div id="resLockedPlayer" class="mt-3 px-3.5 py-1.5 rounded-full bg-[#0d0f14] border border-[#262c3a] text-xs font-extrabold text-slate-200"></div>
 
         <!-- Pattern Luck Box (Badge ONLY) -->
-        <div class="w-full mt-3.5 p-3 rounded-2xl bg-[#0e1014] border border-[#262b36]">
+        <div class="w-full mt-3.5 p-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a]">
           <div id="txtResLuckLabel" class="text-[11px] font-bold text-[#8b93a7] mb-1">이번 판 패턴 운</div>
           <div id="resClearLuckBadge" class="text-sm font-black text-white"></div>
         </div>
 
         <div class="w-full mt-4 grid grid-cols-2 gap-2.5">
           <button id="btnResShare" type="button"
-            class="col-span-2 py-3.5 rounded-2xl bg-gradient-to-r from-[#e5484d] to-[#3b82f6] text-white font-black text-sm tracking-wide shadow-lg active:scale-[0.985] transition-transform">
+            class="col-span-2 py-3.5 rounded-2xl bg-gradient-to-r from-[#ef4444] to-[#3b82f6] text-white font-black text-sm tracking-wide shadow-lg active:scale-[0.985] transition-transform">
             공유
           </button>
           <button id="btnResClearRetry" type="button"
-            class="py-3 rounded-2xl bg-white hover:bg-slate-200 text-[#0e1014] font-black text-sm">
+            class="py-3 rounded-2xl bg-white hover:bg-slate-200 text-[#0d0f14] font-black text-sm">
             새도전
           </button>
           <button id="btnResClearRank" type="button"
-            class="py-3 rounded-2xl bg-[#1f242e] hover:bg-[#2a3140] border border-[#262b36] text-white font-extrabold text-sm">
+            class="py-3 rounded-2xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-white font-extrabold text-sm">
             랭크
           </button>
         </div>
@@ -348,21 +344,21 @@
 
       <!-- Game Over View -->
       <div id="resultFailView" class="hidden flex flex-col items-center text-center">
-        <div class="text-3xl font-black text-[#e5484d] tracking-tight">GAME OVER</div>
+        <div class="text-3xl font-black text-[#ef4444] tracking-tight">GAME OVER</div>
         <div id="resFailProgress" class="font-mono-num text-2xl font-black text-white mt-2">0 / 100</div>
 
-        <div class="w-full mt-4 p-3 rounded-2xl bg-[#0e1014] border border-[#262b36]">
+        <div class="w-full mt-4 p-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a]">
           <div id="txtFailLuckLabel" class="text-[11px] font-bold text-[#8b93a7] mb-1">이번 판 패턴 운</div>
           <div id="resFailLuckBadge" class="text-sm font-black text-white"></div>
         </div>
 
         <div class="w-full mt-5 grid grid-cols-2 gap-2.5">
           <button id="btnResFailRetry" type="button"
-            class="py-3.5 rounded-2xl bg-white hover:bg-slate-200 text-[#0e1014] font-black text-sm">
+            class="py-3.5 rounded-2xl bg-white hover:bg-slate-200 text-[#0d0f14] font-black text-sm">
             새도전
           </button>
           <button id="btnResFailHome" type="button"
-            class="py-3.5 rounded-2xl bg-[#1f242e] hover:bg-[#2a3140] border border-[#262b36] text-white font-extrabold text-sm">
+            class="py-3.5 rounded-2xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-white font-extrabold text-sm">
             메인
           </button>
         </div>
@@ -372,42 +368,41 @@
 
   <!-- ==================== 5. PLAYER SETUP MODAL (NO PASSWORD, NO BACKDROP CLOSE) ==================== -->
   <div id="modalPlayer" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#171a21] border border-[#262b36] rounded-3xl p-5 shadow-2xl">
+    <div class="w-full max-w-sm bg-[#151922] border border-[#262c3a] rounded-3xl p-5 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 id="txtPlayerModalTitle" class="text-base font-black text-white">플레이어 설정</h3>
         <button id="btnPlayerClose" type="button"
-          class="px-3 py-1 rounded-xl bg-[#1f242e] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
+          class="px-3 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
           닫기
         </button>
       </div>
 
       <div class="space-y-4">
-        <!-- Player ID -->
         <div>
           <label id="txtPlayerIdLabel" class="block text-xs font-bold text-[#8b93a7] mb-1.5">아이디 (최대 10자, 공백 불가)</label>
           <input id="inputPlayerId" type="text" maxlength="10" autocomplete="off" placeholder="PlayerID"
-            class="w-full px-3.5 py-3 rounded-2xl bg-[#0e1014] border border-[#262b36] focus:border-white/50 outline-none text-sm font-extrabold text-white" />
+            class="w-full px-3.5 py-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a] focus:border-white/50 outline-none text-sm font-extrabold text-white" />
         </div>
 
         <!-- Custom Country Dropdown (NO native <select>) -->
         <div class="relative">
           <label id="txtPlayerCountryLabel" class="block text-xs font-bold text-[#8b93a7] mb-1.5">국가</label>
           <button id="btnCountryToggle" type="button"
-            class="w-full px-3.5 py-3 rounded-2xl bg-[#0e1014] border border-[#262b36] hover:border-white/30 flex items-center justify-between text-sm font-extrabold text-white">
+            class="w-full px-3.5 py-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a] hover:border-white/30 flex items-center justify-between text-sm font-extrabold text-white">
             <span id="selectedCountryDisplay">🇰🇷 대한민국</span>
             <span class="text-xs text-slate-400">▼</span>
           </button>
-          <div id="countryDropdownPanel" class="hidden mt-1.5 w-full bg-[#0e1014] border border-[#262b36] rounded-2xl p-2 shadow-xl">
+          <div id="countryDropdownPanel" class="hidden mt-1.5 w-full bg-[#0d0f14] border border-[#262c3a] rounded-2xl p-2 shadow-xl">
             <input id="inputCountrySearch" type="text" autocomplete="off" placeholder="국가 검색..."
-              class="w-full px-3 py-2 mb-1.5 rounded-xl bg-[#171a21] border border-[#262b36] text-xs font-bold text-white outline-none" />
+              class="w-full px-3 py-2 mb-1.5 rounded-xl bg-[#151922] border border-[#262c3a] text-xs font-bold text-white outline-none" />
             <div id="countryListItems" class="max-h-44 overflow-y-auto custom-scroll flex flex-col gap-1"></div>
           </div>
         </div>
 
-        <div id="playerErrorMsg" class="hidden text-xs font-bold text-[#e5484d]"></div>
+        <div id="playerErrorMsg" class="hidden text-xs font-bold text-[#ef4444]"></div>
 
         <button id="btnPlayerSubmit" type="button"
-          class="w-full py-3.5 rounded-2xl bg-white hover:bg-slate-200 text-[#0e1014] font-black text-sm tracking-wide">
+          class="w-full py-3.5 rounded-2xl bg-white hover:bg-slate-200 text-[#0d0f14] font-black text-sm tracking-wide">
           시작하기
         </button>
       </div>
@@ -416,17 +411,17 @@
 
   <!-- ==================== 6. SETTINGS MODAL ==================== -->
   <div id="modalSettings" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#171a21] border border-[#262b36] rounded-3xl p-5 shadow-2xl">
+    <div class="w-full max-w-sm bg-[#151922] border border-[#262c3a] rounded-3xl p-5 shadow-2xl">
       <div class="flex items-center justify-between mb-5">
         <h3 id="txtSettingsTitle" class="text-base font-black text-white">설정</h3>
         <button id="btnSettingsClose" type="button"
-          class="px-3 py-1 rounded-xl bg-[#1f242e] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
+          class="px-3 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
           닫기
         </button>
       </div>
 
       <div class="space-y-4">
-        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#0e1014] border border-[#262b36]">
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#0d0f14] border border-[#262c3a]">
           <span id="txtSettingsLang" class="text-sm font-extrabold text-white">언어</span>
           <div class="flex gap-1.5">
             <button id="btnLangKo" type="button" class="px-3 py-1.5 rounded-xl text-xs font-black">한국어</button>
@@ -434,39 +429,46 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#0e1014] border border-[#262b36]">
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#0d0f14] border border-[#262c3a]">
           <span id="txtSettingsSound" class="text-sm font-extrabold text-white">사운드</span>
-          <button id="btnSoundToggle" type="button" class="px-4 py-1.5 rounded-xl text-xs font-black">ON</button>
+          <div class="flex items-center gap-2">
+            <button id="btnSoundTest" type="button"
+              class="px-3 py-1.5 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-xs font-extrabold text-slate-200 transition-colors">
+              사운드 테스트
+            </button>
+            <button id="btnSoundToggle" type="button" class="px-4 py-1.5 rounded-xl text-xs font-black">ON</button>
+          </div>
         </div>
+        <div id="txtSoundStatus" class="hidden text-[11px] font-bold text-emerald-400 text-right px-1"></div>
       </div>
     </div>
   </div>
 
   <!-- ==================== 7. RANK / LEADERBOARD MODAL ==================== -->
   <div id="modalRank" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md max-h-[86dvh] bg-[#171a21] border border-[#262b36] rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col">
+    <div class="w-full max-w-md max-h-[86dvh] bg-[#151922] border border-[#262c3a] rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col">
       <div class="flex items-center justify-between mb-3">
         <h3 id="txtRankModalTitle" class="text-base font-black text-white">랭크</h3>
         <div class="flex items-center gap-2">
           <button id="btnToggleRankTable" type="button"
-            class="px-3 py-1 rounded-xl bg-[#1f242e] hover:bg-[#2a3140] border border-[#262b36] text-xs font-bold text-amber-300">
+            class="px-3 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] border border-[#262c3a] text-xs font-bold text-amber-300">
             랭크표
           </button>
           <button id="btnRankClose" type="button"
-            class="px-3 py-1 rounded-xl bg-[#1f242e] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
+            class="px-3 py-1 rounded-xl bg-[#1e2330] hover:bg-[#2a3140] text-xs font-bold text-slate-300">
             닫기
           </button>
         </div>
       </div>
 
       <!-- Mode Switcher: 30 / 50 / 100 -->
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#0e1014] border border-[#262b36] mb-3">
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#0d0f14] border border-[#262c3a] mb-3">
         <button id="btnRankMode30" type="button" class="py-2 rounded-xl text-xs font-black">30개</button>
         <button id="btnRankMode50" type="button" class="py-2 rounded-xl text-xs font-black">50개</button>
         <button id="btnRankMode100" type="button" class="py-2 rounded-xl text-xs font-black">100개</button>
       </div>
 
-      <!-- Sub-tabs (hidden when Rank Table is active) -->
+      <!-- Sub-tabs -->
       <div id="rankSubTabsWrap" class="grid grid-cols-3 gap-1.5 mb-3">
         <button id="btnRankTabGlobal" type="button" class="py-2 rounded-xl text-xs font-extrabold border">글로벌</button>
         <button id="btnRankTabCountry" type="button" class="py-2 rounded-xl text-xs font-extrabold border">국가</button>
@@ -477,9 +479,9 @@
       <div id="friendsFilterWrap" class="hidden mb-3 space-y-2">
         <div class="flex gap-1.5">
           <input id="inputFriendId" type="text" maxlength="10" placeholder="친구 아이디 추가..."
-            class="flex-1 px-3 py-2 rounded-xl bg-[#0e1014] border border-[#262b36] text-xs font-bold text-white outline-none" />
+            class="flex-1 px-3 py-2 rounded-xl bg-[#0d0f14] border border-[#262c3a] text-xs font-bold text-white outline-none" />
           <button id="btnAddFriend" type="button"
-            class="px-3.5 py-2 rounded-xl bg-white text-[#0e1014] text-xs font-black">추가</button>
+            class="px-3.5 py-2 rounded-xl bg-white text-[#0d0f14] text-xs font-black">추가</button>
         </div>
         <div id="friendsChips" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -491,33 +493,31 @@
 
   <!-- ==================== 8. SHARE IMAGE PREVIEW MODAL ==================== -->
   <div id="modalSharePreview" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#171a21] border border-[#262b36] rounded-3xl p-4 shadow-2xl flex flex-col items-center">
+    <div class="w-full max-w-sm bg-[#151922] border border-[#262c3a] rounded-3xl p-4 shadow-2xl flex flex-col items-center">
       <div class="w-full flex items-center justify-between mb-3">
         <h3 id="txtSharePreviewTitle" class="text-sm font-black text-white">결과 이미지</h3>
         <button id="btnSharePreviewClose" type="button"
-          class="px-3 py-1 rounded-xl bg-[#1f242e] text-xs font-bold text-slate-300">닫기</button>
+          class="px-3 py-1 rounded-xl bg-[#1e2330] text-xs font-bold text-slate-300">닫기</button>
       </div>
-      <img id="sharePreviewImg" alt="SPLIT 100 Result" class="w-full max-h-[60dvh] object-contain rounded-2xl border border-[#262b36] mb-3" />
+      <img id="sharePreviewImg" alt="SPLIT 100 Result" class="w-full max-h-[60dvh] object-contain rounded-2xl border border-[#262c3a] mb-3" />
       <button id="btnDownloadSharePng" type="button"
-        class="w-full py-3 rounded-2xl bg-white hover:bg-slate-200 text-[#0e1014] font-black text-sm">
+        class="w-full py-3 rounded-2xl bg-white hover:bg-slate-200 text-[#0d0f14] font-black text-sm">
         PNG 저장
       </button>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toastBox" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-white text-[#0e1014] text-xs font-black shadow-2xl pointer-events-none"></div>
+  <div id="toastBox" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-white text-[#0d0f14] text-xs font-black shadow-2xl pointer-events-none"></div>
 
-  <!-- ====================================================================== -->
-  <!-- PLAIN STANDARD SCRIPT (NO ES MODULE, NO TOP-LEVEL AWAIT)               -->
-  <!-- ====================================================================== -->
   <script>
     (function () {
       'use strict';
 
       // =====================================================================
       // [GitHub Pages 배포용 Firebase 실시간 리더보드 설정]
-      // 아래 6개 값을 채우면 전 세계·국가·친구 실시간 랭킹이 자동 활성화됩니다.
+      // Firebase 콘솔(console.firebase.google.com)에서 발급받은 웹 앱 설정값 6개를
+      // 아래에 입력하면 전 세계·국가·친구 실시간 랭킹이 자동 활성화됩니다.
       // 비워두면 현재 기기의 실제 기록만 저장하는 로컬 모드로 안전하게 작동합니다.
       // =====================================================================
       var CUSTOM_FIREBASE_CONFIG = {
@@ -553,6 +553,22 @@
           try { safeStorage.set(key, JSON.stringify(obj)); } catch (e) {}
         }
       };
+
+      // -------------------- DOM HELPERS --------------------
+      function $(id) { return document.getElementById(id); }
+      function on(id, evt, fn) {
+        var el = $(id);
+        if (el) el.addEventListener(evt, fn);
+      }
+      var toastTimer = null;
+      function showToast(msg) {
+        var box = $('toastBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { box.classList.add('hidden'); }, 2200);
+      }
 
       // -------------------- CONSTANTS & LOCALIZATION --------------------
       var COUNTRIES = [
@@ -603,6 +619,7 @@
           blocksUnit: '개', worldFirst: '세계 1위', claimFirst: '첫 1위에 도전하세요',
           myBest: '내 최고', luckLabel: '이번 판 패턴 운',
           luckEasy: '역대급 꿀패턴 🔥', luckMid: '균형 패턴 ⚖️', luckHard: '지옥의 지그재그 ⚡',
+          luckEasyPlain: '역대급 꿀패턴', luckMidPlain: '균형 패턴', luckHardPlain: '지옥의 지그재그',
           maxRank: '최고 랭크 달성!', nextRank: function (n, d) { return n + '까지 -' + d.toFixed(2) + '초'; },
           share: '공유', newRun: '새도전', home: '메인', close: '닫기',
           playerTitle: '플레이어 설정', playerIdLabel: '아이디 (최대 10자, 공백 불가)',
@@ -610,6 +627,9 @@
           errIdEmpty: '아이디를 입력해 주세요.', errIdSpace: '공백은 사용할 수 없습니다.',
           errIdTaken: '이미 사용 중인 아이디입니다.',
           settingsTitle: '설정', langLabel: '언어', soundLabel: '사운드',
+          soundTest: '사운드 테스트',
+          soundPlayedMsg: '소리가 재생되었습니다 · 안 들리면 미디어 볼륨을 높여주세요.',
+          soundOffHint: '사운드가 꺼져 있습니다. ON으로 켠 뒤 테스트해 주세요.',
           rankTitle: '랭크', rankTable: '랭크표', backList: '랭킹 목록',
           tabGlobal: '글로벌', tabCountry: '국가', tabFriends: '친구',
           friendPlaceholder: '친구 아이디 추가...', add: '추가',
@@ -626,6 +646,7 @@
           blocksUnit: ' BLOCKS', worldFirst: 'WORLD #1', claimFirst: 'Claim #1!',
           myBest: 'MY BEST', luckLabel: 'Pattern Luck',
           luckEasy: 'Lucky Flow 🔥', luckMid: 'Balanced Pattern ⚖️', luckHard: 'Chaos Zigzag ⚡',
+          luckEasyPlain: 'Lucky Flow', luckMidPlain: 'Balanced Pattern', luckHardPlain: 'Chaos Zigzag',
           maxRank: 'MAX RANK!', nextRank: function (n, d) { return '-' + d.toFixed(2) + 's to ' + n; },
           share: 'SHARE', newRun: 'NEW RUN', home: 'HOME', close: 'Close',
           playerTitle: 'PLAYER SETUP', playerIdLabel: 'Player ID (max 10 chars, no spaces)',
@@ -633,28 +654,36 @@
           errIdEmpty: 'Please enter a Player ID.', errIdSpace: 'Spaces are not allowed.',
           errIdTaken: 'This Player ID is already taken.',
           settingsTitle: 'SETTINGS', langLabel: 'Language', soundLabel: 'Sound',
+          soundTest: 'Test Sound',
+          soundPlayedMsg: 'Sound played · Raise media volume if unheard.',
+          soundOffHint: 'Sound is OFF. Turn it ON to test audio.',
           rankTitle: 'RANK', rankTable: 'Rank Table', backList: 'Leaderboard',
           tabGlobal: 'Global', tabCountry: 'Country', tabFriends: 'Friends',
           friendPlaceholder: 'Add friend ID...', add: 'Add',
           emptyRank: 'No records yet. Be the first to set a record!',
-          emptyFriends: 'Add friend IDs to compare records.',
+          emptyFriends: 'Add friend IDs to compare scores.',
           sharePreviewTitle: 'Result Image', savePng: 'Save PNG',
           copiedToast: 'Result image copied!', savedToast: 'PNG image saved!'
         }
       };
 
-      // -------------------- STATE --------------------
+      // -------------------- APPLICATION STATE --------------------
       var state = {
         lang: safeStorage.get('split100_lang', 'ko'),
         soundOn: safeStorage.get('split100_sound', '1') !== '0',
-        profile: safeStorage.getJSON('split100_profile', null), // { id, country }
+        profile: safeStorage.getJSON('split100_profile', null),
         friends: safeStorage.getJSON('split100_friends', []),
         localScores: safeStorage.getJSON('split100_scores', { 30: [], 50: [], 100: [] }),
         remoteScores: { 30: [], 50: [], 100: [] },
         firebaseReady: false,
         db: null,
-        screen: 'main', // main | mode | play
+        screen: 'main',
         mode: 100,
+        rankMode: 100,
+        rankTab: 'global',
+        showRankTable: false,
+        selectedCountryTemp: 'KR',
+        openModeAfterSetup: true,
         blocks: [],
         index: 0,
         playing: false,
@@ -662,20 +691,8 @@
         startTime: 0,
         rafId: null,
         lastClear: null,
-        rankMode: 100,
-        rankTab: 'global', // global | country | friends
-        showRankTable: false,
-        selectedCountryTemp: 'KR',
-        openModeAfterSetup: true,
         sharePngDataUrl: ''
       };
-
-      // -------------------- DOM HELPER --------------------
-      function $(id) { return document.getElementById(id); }
-      function on(id, evt, fn) {
-        var el = $(id);
-        if (el) el.addEventListener(evt, fn);
-      }
 
       function t(key) {
         var dict = I18N[state.lang] || I18N.ko;
@@ -694,162 +711,382 @@
         return state.lang === 'en' ? c.en : c.ko;
       }
 
-      function showToast(msg) {
-        var box = $('toastBox');
-        if (!box) return;
-        box.textContent = msg;
-        box.classList.remove('hidden');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(function () { box.classList.add('hidden'); }, 2200);
-      }
-
-      // -------------------- WEB AUDIO (MOBILE-COMPATIBLE) --------------------
-      var audioCtx = null;
-      var audioUnlocked = false;
-      function unlockAudio() {
-        if (audioUnlocked) return;
-        try {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx && !audioCtx) audioCtx = new Ctx();
-          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-          var silent = $('silentAudioUnlock');
-          if (silent) {
-            var p = silent.play();
-            if (p && p.catch) p.catch(function () {});
-          }
-          audioUnlocked = true;
-        } catch (e) {}
-      }
-
-      function playSound(type) {
-        if (!state.soundOn) return;
-        try {
-          unlockAudio();
-          if (!audioCtx) return;
-          var now = audioCtx.currentTime;
-          var osc = audioCtx.createOscillator();
-          var gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          if (type === 'ok') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(760, now + 0.045);
-            gain.gain.setValueAtTime(0.14, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-            osc.start(now); osc.stop(now + 0.06);
-          } else if (type === 'fail') {
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(190, now);
-            osc.frequency.linearRampToValueAtTime(95, now + 0.22);
-            gain.gain.setValueAtTime(0.2, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-            osc.start(now); osc.stop(now + 0.25);
-          } else if (type === 'clear') {
-            [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, idx) {
-              var o = audioCtx.createOscillator();
-              var g = audioCtx.createGain();
-              o.type = 'sine';
-              o.frequency.setValueAtTime(freq, now + idx * 0.07);
-              g.gain.setValueAtTime(0.14, now + idx * 0.07);
-              g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.22);
-              o.connect(g); g.connect(audioCtx.destination);
-              o.start(now + idx * 0.07); o.stop(now + idx * 0.07 + 0.24);
-            });
-          }
-        } catch (e) {}
-      }
-
-      // -------------------- 7-TIER ANIMAL RANK & SVG --------------------
+      // -------------------- 7-TIER ANIMAL RANK LOGIC & SVG --------------------
       function getCutoffs(mode) {
         var ratio = mode / 100;
         return TIERS.map(function (tier) {
+          var maxSec = tier.cut100 === Infinity ? Infinity : Math.floor(tier.cut100 * ratio);
           return {
             id: tier.id, tier: tier.tier, ko: tier.ko, en: tier.en,
-            tKo: tier.tKo, tEn: tier.tEn, color: tier.color,
-            maxSec: tier.cut100 === Infinity ? Infinity : Math.floor(tier.cut100 * ratio)
+            tKo: tier.tKo, tEn: tier.tEn, color: tier.color, maxSec: maxSec
           };
         });
       }
 
       function getRankForTime(sec, mode) {
-        var list = getCutoffs(mode);
-        for (var i = 0; i < list.length; i++) {
-          if (sec <= list[i].maxSec) {
-            return { current: list[i], next: i > 0 ? list[i - 1] : null, idx: i };
+        var cutoffs = getCutoffs(mode);
+        for (var i = 0; i < cutoffs.length; i++) {
+          if (sec <= cutoffs[i].maxSec) {
+            return { current: cutoffs[i], next: i > 0 ? cutoffs[i - 1] : null };
           }
         }
-        return { current: list[list.length - 1], next: list[list.length - 2], idx: list.length - 1 };
+        return { current: cutoffs[cutoffs.length - 1], next: cutoffs[cutoffs.length - 2] };
       }
 
       function getAnimalSVG(id) {
-        var svgs = {
-          cheetah: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><circle cx="16" cy="20" r="7" fill="#f59e0b"/><circle cx="48" cy="20" r="7" fill="#f59e0b"/><ellipse cx="32" cy="36" rx="20" ry="18" fill="#fbbf24"/><path d="M22 33 Q24 44 26 49 M42 33 Q40 44 38 49" stroke="#1f2937" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="23" cy="31" r="3" fill="#111827"/><circle cx="41" cy="31" r="3" fill="#111827"/><polygon points="28,39 36,39 32,44" fill="#111827"/><circle cx="19" cy="25" r="2" fill="#92400e"/><circle cx="45" cy="25" r="2" fill="#92400e"/></svg>',
-          panther: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><polygon points="14,14 26,22 16,28" fill="#374151"/><polygon points="50,14 38,22 48,28" fill="#374151"/><ellipse cx="32" cy="36" rx="20" ry="18" fill="#1f2937"/><path d="M18 30 L27 33 L21 35 Z" fill="#fb7185"/><path d="M46 30 L37 33 L43 35 Z" fill="#fb7185"/><polygon points="28,40 36,40 32,45" fill="#9ca3af"/></svg>',
-          wolf: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><polygon points="15,10 27,22 14,29" fill="#64748b"/><polygon points="49,10 37,22 50,29" fill="#64748b"/><polygon points="32,18 50,35 42,52 22,52 14,35" fill="#94a3b8"/><polygon points="32,30 43,40 38,52 26,52 21,40" fill="#e2e8f0"/><circle cx="24" cy="33" r="2.8" fill="#10b981"/><circle cx="40" cy="33" r="2.8" fill="#10b981"/><polygon points="28,42 36,42 32,47" fill="#0f172a"/></svg>',
-          fox: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><polygon points="14,10 28,22 15,31" fill="#ea580c"/><polygon points="50,10 36,22 49,31" fill="#ea580c"/><polygon points="32,18 51,35 32,53 13,35" fill="#f97316"/><polygon points="13,35 25,39 32,53" fill="#fff7ed"/><polygon points="51,35 39,39 32,53" fill="#fff7ed"/><circle cx="24" cy="33" r="2.6" fill="#111827"/><circle cx="40" cy="33" r="2.6" fill="#111827"/><circle cx="32" cy="49" r="3" fill="#111827"/></svg>',
-          rabbit: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><ellipse cx="23" cy="18" rx="5.5" ry="13" fill="#f3f4f6"/><ellipse cx="41" cy="18" rx="5.5" ry="13" fill="#f3f4f6"/><ellipse cx="23" cy="19" rx="2.6" ry="8" fill="#fda4af"/><ellipse cx="41" cy="19" rx="2.6" ry="8" fill="#fda4af"/><circle cx="32" cy="40" r="16" fill="#f9fafb"/><circle cx="26" cy="38" r="2.6" fill="#111827"/><circle cx="38" cy="38" r="2.6" fill="#111827"/><polygon points="29,43 35,43 32,46" fill="#fb7185"/></svg>',
-          turtle: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><ellipse cx="32" cy="38" rx="19" ry="15" fill="#15803d"/><ellipse cx="32" cy="37" rx="13" ry="10" fill="#22c55e"/><circle cx="32" cy="20" r="9" fill="#4ade80"/><circle cx="29" cy="19" r="2" fill="#111827"/><circle cx="35" cy="19" r="2" fill="#111827"/></svg>',
-          sloth: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><circle cx="32" cy="35" r="19" fill="#92400e"/><ellipse cx="32" cy="37" rx="15" ry="13" fill="#fde68a"/><ellipse cx="24" cy="36" rx="5" ry="3.5" fill="#78350f"/><ellipse cx="40" cy="36" rx="5" ry="3.5" fill="#78350f"/><circle cx="24" cy="36" r="2" fill="#111827"/><circle cx="40" cy="36" r="2" fill="#111827"/><ellipse cx="32" cy="41" rx="3" ry="2" fill="#111827"/></svg>'
+        var shapes = {
+          cheetah: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><circle cx="17" cy="18" r="7" fill="#f59e0b"/><circle cx="47" cy="18" r="7" fill="#f59e0b"/><circle cx="32" cy="34" r="20" fill="#fbbf24"/><path d="M24 30 L21 44 M40 30 L43 44" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="30" r="2.8" fill="#111827"/><circle cx="40" cy="30" r="2.8" fill="#111827"/><polygon points="29,37 35,37 32,41" fill="#111827"/><circle cx="23" cy="21" r="1.7" fill="#78350f"/><circle cx="41" cy="21" r="1.7" fill="#78350f"/><circle cx="32" cy="18" r="1.7" fill="#78350f"/></svg>',
+          panther: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><polygon points="15,24 19,12 28,20" fill="#1e293b"/><polygon points="49,24 45,12 36,20" fill="#1e293b"/><circle cx="32" cy="35" r="20" fill="#334155"/><polygon points="21,31 27,33 23,35" fill="#fb7185"/><polygon points="43,31 37,33 41,35" fill="#fb7185"/><polygon points="29,39 35,39 32,43" fill="#94a3b8"/></svg>',
+          wolf: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><polygon points="15,28 18,10 29,21" fill="#64748b"/><polygon points="49,28 46,10 35,21" fill="#64748b"/><polygon points="14,34 32,18 50,34 44,50 32,54 20,50" fill="#94a3b8"/><polygon points="22,36 32,32 42,36 38,50 32,53 26,50" fill="#e2e8f0"/><circle cx="24" cy="31" r="2.6" fill="#0f172a"/><circle cx="40" cy="31" r="2.6" fill="#0f172a"/><polygon points="29,40 35,40 32,44" fill="#0f172a"/></svg>',
+          fox: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><polygon points="14,27 18,10 30,21" fill="#ea580c"/><polygon points="50,27 46,10 34,21" fill="#ea580c"/><polygon points="13,34 32,19 51,34 32,53" fill="#f97316"/><polygon points="16,36 27,40 32,53" fill="#fff7ed"/><polygon points="48,36 37,40 32,53" fill="#fff7ed"/><circle cx="24" cy="33" r="2.5" fill="#111827"/><circle cx="40" cy="33" r="2.5" fill="#111827"/><circle cx="32" cy="48" r="3" fill="#111827"/></svg>',
+          rabbit: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><ellipse cx="23" cy="18" rx="5.5" ry="13" fill="#e2e8f0"/><ellipse cx="41" cy="18" rx="5.5" ry="13" fill="#e2e8f0"/><ellipse cx="23" cy="19" rx="2.6" ry="8" fill="#fda4af"/><ellipse cx="41" cy="19" rx="2.6" ry="8" fill="#fda4af"/><circle cx="32" cy="39" r="17" fill="#f8fafc"/><circle cx="25" cy="36" r="2.6" fill="#111827"/><circle cx="39" cy="36" r="2.6" fill="#111827"/><polygon points="29,41 35,41 32,44" fill="#fb7185"/></svg>',
+          turtle: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><circle cx="32" cy="35" r="19" fill="#10b981"/><polygon points="24,25 40,25 46,35 40,45 24,45 18,35" fill="#059669"/><circle cx="25" cy="33" r="2.6" fill="#0f172a"/><circle cx="39" cy="33" r="2.6" fill="#0f172a"/><path d="M27 41 Q32 45 37 41" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/></svg>',
+          sloth: '<svg viewBox="0 0 64 64" class="w-[74%] h-[74%]"><circle cx="32" cy="35" r="20" fill="#a16207"/><ellipse cx="32" cy="37" rx="15" ry="13" fill="#fde68a"/><ellipse cx="23" cy="35" rx="5.5" ry="4" transform="rotate(-15 23 35)" fill="#78350f"/><ellipse cx="41" cy="35" rx="5.5" ry="4" transform="rotate(15 41 35)" fill="#78350f"/><circle cx="23" cy="35" r="1.8" fill="#111827"/><circle cx="41" cy="35" r="1.8" fill="#111827"/><ellipse cx="32" cy="39" rx="3.2" ry="2.2" fill="#451a03"/></svg>'
         };
-        return svgs[id] || svgs.sloth;
+        return shapes[id] || shapes.sloth;
       }
 
-      function renderBadgeHTML(rankObj, sizeClass) {
-        return '<div class="rank-ring ' + sizeClass + ' tier-' + rankObj.tier + '">' +
-               '<div class="rank-core">' + getAnimalSVG(rankObj.id) + '</div></div>';
+      function renderBadgeHTML(tierObj, sizeClass) {
+        return '<span class="rank-ring ' + sizeClass + ' tier-' + tierObj.tier + '"><span class="rank-core">' + getAnimalSVG(tierObj.id) + '</span></span>';
       }
 
-      // -------------------- SCORES & DATA --------------------
+      // -------------------- SCORES DATA LAYER --------------------
       function getCombinedScores(mode) {
-        var raw = state.firebaseReady ? (state.remoteScores[mode] || []) : (state.localScores[mode] || []);
-        var bestByPlayer = {};
-        for (var i = 0; i < raw.length; i++) {
-          var r = raw[i];
-          if (!r || !r.id || typeof r.time !== 'number') continue;
-          var key = r.id.toLowerCase();
-          if (!bestByPlayer[key] || r.time < bestByPlayer[key].time) {
-            bestByPlayer[key] = r;
-          }
-        }
-        var arr = Object.keys(bestByPlayer).map(function (k) { return bestByPlayer[k]; });
-        arr.sort(function (a, b) { return a.time - b.time; });
-        return arr;
+        var list = (state.firebaseReady && state.remoteScores[mode] && state.remoteScores[mode].length > 0)
+          ? state.remoteScores[mode].slice()
+          : (state.localScores[mode] || []).slice();
+        list.sort(function (a, b) { return a.time - b.time; });
+        return list;
       }
 
       function getMyBest(mode) {
         if (!state.profile) return null;
+        var myId = state.profile.id.toLowerCase();
         var list = getCombinedScores(mode);
-        var myKey = state.profile.id.toLowerCase();
         for (var i = 0; i < list.length; i++) {
-          if (list[i].id.toLowerCase() === myKey) return list[i].time;
+          if (list[i].id && list[i].id.toLowerCase() === myId) return list[i].time;
         }
         return null;
       }
 
-      function saveScoreRecord(mode, timeSec) {
+      function saveScoreRecord(mode, sec) {
         if (!state.profile) return;
-        var rec = {
+        var entry = {
           id: state.profile.id,
           country: state.profile.country,
-          time: Number(timeSec.toFixed(2)),
+          time: Number(sec.toFixed(2)),
           ts: Date.now()
         };
-        if (!state.localScores[mode]) state.localScores[mode] = [];
-        state.localScores[mode].push(rec);
+        var arr = state.localScores[mode] || [];
+        var foundIdx = -1;
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i].id.toLowerCase() === entry.id.toLowerCase()) { foundIdx = i; break; }
+        }
+        if (foundIdx === -1) arr.push(entry);
+        else if (entry.time < arr[foundIdx].time) arr[foundIdx] = entry;
+        arr.sort(function (a, b) { return a.time - b.time; });
+        state.localScores[mode] = arr.slice(0, 100);
         safeStorage.setJSON('split100_scores', state.localScores);
 
         if (state.firebaseReady && state.db) {
+          var docId = entry.id.toLowerCase();
+          var ref = state.db.collection('scores_' + mode).doc(docId);
+          ref.get().then(function (snap) {
+            if (!snap.exists || entry.time < snap.data().time) {
+              ref.set(entry).catch(function () {});
+            }
+          }).catch(function () {});
+        }
+      }
+
+      // -------------------- CRITICAL FIX 1: BULLETPROOF MOBILE & iOS SOUND ENGINE --------------------
+      var audioCtx = null;
+      var audioBuffers = {};
+      var silentKeepAliveEl = null;
+      var silentKeepAliveActive = false;
+      var fallbackPools = {};
+      var fallbackPoolIdx = {};
+      var fallbackUnlocked = false;
+
+      function encodeWavDataUri(samples, sampleRate) {
+        var numSamples = samples.length;
+        var dataSize = numSamples * 2;
+        var buffer = new ArrayBuffer(44 + dataSize);
+        var view = new DataView(buffer);
+
+        function writeStr(offset, str) {
+          for (var i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        }
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, dataSize, true);
+
+        var offset = 44;
+        for (var i = 0; i < numSamples; i++) {
+          var s = Math.max(-1, Math.min(1, samples[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+          offset += 2;
+        }
+
+        var bytes = new Uint8Array(buffer);
+        var binary = '';
+        var chunk = 0x8000;
+        for (var j = 0; j < bytes.length; j += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(j, j + chunk));
+        }
+        return 'data:audio/wav;base64,' + btoa(binary);
+      }
+
+      function synthSamples(type, sr) {
+        var i, n, buf, phase, p, freq, env, tri;
+        if (type === 'red') {
+          // Punchy warm percussive pop (390Hz -> 520Hz, 55ms, crisp click transient)
+          n = Math.floor(sr * 0.055);
+          buf = new Float32Array(n);
+          phase = 0;
+          for (i = 0; i < n; i++) {
+            p = i / n;
+            freq = 390 + (520 - 390) * p;
+            phase += (2 * Math.PI * freq) / sr;
+            var transient = i < sr * 0.004 ? Math.sin((2 * Math.PI * 1800 * i) / sr) * (1 - i / (sr * 0.004)) * 0.35 : 0;
+            env = Math.sin(Math.min(1, i / (sr * 0.002)) * Math.PI * 0.5) * Math.pow(1 - p, 1.9);
+            tri = (2 / Math.PI) * Math.asin(Math.sin(phase));
+            buf[i] = ((0.65 * Math.sin(phase) + 0.35 * tri) * env + transient) * 0.72;
+          }
+          return buf;
+        }
+        if (type === 'blue') {
+          // Bright crisp percussive pop (520Hz -> 690Hz, 55ms, crisp click transient)
+          n = Math.floor(sr * 0.055);
+          buf = new Float32Array(n);
+          phase = 0;
+          for (i = 0; i < n; i++) {
+            p = i / n;
+            freq = 520 + (690 - 520) * p;
+            phase += (2 * Math.PI * freq) / sr;
+            var bTrans = i < sr * 0.004 ? Math.sin((2 * Math.PI * 2200 * i) / sr) * (1 - i / (sr * 0.004)) * 0.35 : 0;
+            env = Math.sin(Math.min(1, i / (sr * 0.002)) * Math.PI * 0.5) * Math.pow(1 - p, 1.9);
+            tri = (2 / Math.PI) * Math.asin(Math.sin(phase));
+            buf[i] = ((0.65 * Math.sin(phase) + 0.35 * tri) * env + bTrans) * 0.72;
+          }
+          return buf;
+        }
+        if (type === 'ui') {
+          // Subtle tactile click (700Hz, 28ms)
+          n = Math.floor(sr * 0.028);
+          buf = new Float32Array(n);
+          for (i = 0; i < n; i++) {
+            p = i / n;
+            env = Math.pow(1 - p, 2.5);
+            buf[i] = Math.sin((2 * Math.PI * 700 * i) / sr) * env * 0.45;
+          }
+          return buf;
+        }
+        if (type === 'fail') {
+          // Descending buzz/thud (220Hz -> 95Hz sawtooth/triangle, 240ms)
+          n = Math.floor(sr * 0.24);
+          buf = new Float32Array(n);
+          phase = 0;
+          for (i = 0; i < n; i++) {
+            p = i / n;
+            freq = 220 - 125 * p;
+            phase += (2 * Math.PI * freq) / sr;
+            env = Math.pow(1 - p, 1.35);
+            var saw = 2 * ((phase / (2 * Math.PI)) % 1) - 1;
+            tri = (2 / Math.PI) * Math.asin(Math.sin(phase));
+            buf[i] = (0.55 * saw + 0.45 * tri) * env * 0.68;
+          }
+          return buf;
+        }
+        // clear: celebratory major triad arpeggio chime (C5-E5-G5-C6, 420ms)
+        n = Math.floor(sr * 0.42);
+        buf = new Float32Array(n);
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        for (var k = 0; k < notes.length; k++) {
+          var start = Math.floor(sr * (k * 0.07));
+          var len = Math.floor(sr * 0.2);
+          for (i = 0; i < len && start + i < n; i++) {
+            p = i / len;
+            env = Math.sin(Math.min(1, i / (sr * 0.005)) * Math.PI * 0.5) * Math.pow(1 - p, 2.0);
+            buf[start + i] += Math.sin((2 * Math.PI * notes[k] * i) / sr) * env * 0.42;
+          }
+        }
+        return buf;
+      }
+
+      function initAudioAssets() {
+        try {
+          // 1. Silent 1-second PCM WAV element to force iOS AVAudioSessionCategoryPlayback
+          var silentSamples = new Float32Array(8000); // 1s at 8kHz
+          silentKeepAliveEl = document.createElement('audio');
+          silentKeepAliveEl.playsInline = true;
+          silentKeepAliveEl.setAttribute('playsinline', '');
+          silentKeepAliveEl.setAttribute('webkit-playsinline', '');
+          silentKeepAliveEl.loop = true;
+          silentKeepAliveEl.muted = false;
+          silentKeepAliveEl.volume = 0.01;
+          silentKeepAliveEl.preload = 'auto';
+          silentKeepAliveEl.src = encodeWavDataUri(silentSamples, 8000);
+
+          // 2. HTML5 <audio> fallback pools (used ONLY if AudioContext fails)
+          var types = ['red', 'blue', 'ui', 'fail', 'clear'];
+          var counts = { red: 4, blue: 4, ui: 2, fail: 2, clear: 2 };
+          types.forEach(function (type) {
+            var uri = encodeWavDataUri(synthSamples(type, 22050), 22050);
+            fallbackPools[type] = [];
+            fallbackPoolIdx[type] = 0;
+            for (var i = 0; i < counts[type]; i++) {
+              var el = document.createElement('audio');
+              el.playsInline = true;
+              el.setAttribute('playsinline', '');
+              el.setAttribute('webkit-playsinline', '');
+              el.preload = 'auto';
+              el.src = uri;
+              el._unlocked = false;
+              fallbackPools[type].push(el);
+            }
+          });
+        } catch (e) {}
+      }
+
+      function buildWebAudioBuffers(ctx) {
+        if (!ctx || audioBuffers._built) return;
+        try {
+          var sr = ctx.sampleRate || 44100;
+          ['red', 'blue', 'ui', 'fail', 'clear'].forEach(function (type) {
+            var data = synthSamples(type, sr);
+            var ab = ctx.createBuffer(1, data.length, sr);
+            ab.getChannelData(0).set(data);
+            audioBuffers[type] = ab;
+          });
+          audioBuffers._built = true;
+        } catch (e) {}
+      }
+
+      function syncSilentKeepAlive() {
+        if (!silentKeepAliveEl) return;
+        if (!state.soundOn || document.hidden) {
+          try { silentKeepAliveEl.pause(); } catch (e) {}
+          silentKeepAliveActive = false;
+        }
+      }
+
+      function unlockAudio() {
+        try {
+          if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+            navigator.audioSession.type = 'playback';
+          }
+        } catch (e) {}
+
+        // 1. Start silent 1-second loop <audio> when sound is ON & visible to bypass iOS silent switch
+        if (silentKeepAliveEl && state.soundOn && !document.hidden && !silentKeepAliveActive) {
           try {
-            var docId = state.profile.id.toLowerCase();
-            var ref = state.db.collection('scores_' + mode).doc(docId);
-            ref.get().then(function (snap) {
-              if (!snap.exists || rec.time < snap.data().time) {
-                ref.set(rec).catch(function () {});
-              }
-            }).catch(function () {});
+            silentKeepAliveEl.muted = false;
+            silentKeepAliveEl.volume = 0.01;
+            var kp = silentKeepAliveEl.play();
+            if (kp && typeof kp.then === 'function') {
+              kp.then(function () { silentKeepAliveActive = true; }).catch(function () {});
+            } else {
+              silentKeepAliveActive = true;
+            }
           } catch (e) {}
         }
+
+        // 2. Create/resume single AudioContext (checking state !== 'running' to handle iOS 'interrupted')
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx && !audioCtx) {
+            audioCtx = new Ctx();
+            buildWebAudioBuffers(audioCtx);
+          }
+          if (audioCtx) {
+            if (!audioBuffers._built) buildWebAudioBuffers(audioCtx);
+            if (audioCtx.state !== 'running') {
+              audioCtx.resume().catch(function () {});
+            }
+          }
+        } catch (e) {}
+
+        // 3. Pre-unlock HTML5 fallback elements once
+        if (!fallbackUnlocked) {
+          var allDone = true;
+          Object.keys(fallbackPools).forEach(function (key) {
+            var pool = fallbackPools[key];
+            for (var i = 0; i < pool.length; i++) {
+              var el = pool[i];
+              if (el._unlocked) continue;
+              allDone = false;
+              try {
+                el.muted = true;
+                var p = el.play();
+                if (p && typeof p.then === 'function') {
+                  (function (targetEl) {
+                    p.then(function () {
+                      targetEl.pause();
+                      try { targetEl.currentTime = 0; } catch (e) {}
+                      targetEl.muted = false;
+                      targetEl._unlocked = true;
+                    }).catch(function () { targetEl.muted = false; });
+                  })(el);
+                } else {
+                  el.pause();
+                  try { el.currentTime = 0; } catch (e) {}
+                  el.muted = false;
+                  el._unlocked = true;
+                }
+              } catch (e) { el.muted = false; }
+            }
+          });
+          if (allDone) fallbackUnlocked = true;
+        }
+      }
+
+      function playFallbackAudio(type) {
+        var pool = fallbackPools[type];
+        if (!pool || !pool.length) return;
+        var idx = fallbackPoolIdx[type] % pool.length;
+        fallbackPoolIdx[type] = (idx + 1) % pool.length;
+        var el = pool[idx];
+        try {
+          el.muted = false;
+          el.volume = 1.0;
+          try { el.currentTime = 0; } catch (e) {}
+          var p = el.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } catch (e) {}
+      }
+
+      function playSound(type) {
+        if (!state.soundOn) return;
+        var key = type === 'ok' ? 'red' : type;
+
+        if (audioCtx && audioBuffers[key]) {
+          if (audioCtx.state !== 'running') {
+            audioCtx.resume().catch(function () {});
+          }
+          if (audioCtx.state === 'running') {
+            try {
+              var src = audioCtx.createBufferSource();
+              src.buffer = audioBuffers[key];
+              src.connect(audioCtx.destination);
+              src.start(0);
+              return;
+            } catch (e) {}
+          }
+        }
+        // Fallback ONLY if AudioContext is unavailable or not yet running
+        playFallbackAudio(key);
       }
 
       // -------------------- NAVIGATION & UI RENDERING --------------------
@@ -907,6 +1144,7 @@
         $('btnSettingsClose').textContent = t('close');
         $('txtSettingsLang').textContent = t('langLabel');
         $('txtSettingsSound').textContent = t('soundLabel');
+        $('btnSoundTest').textContent = t('soundTest');
         $('txtRankModalTitle').textContent = t('rankTitle');
         $('btnRankClose').textContent = t('close');
         $('btnRankMode30').textContent = '30' + t('blocksUnit');
@@ -930,12 +1168,12 @@
       function updateSettingsButtons() {
         var ko = $('btnLangKo'), en = $('btnLangEn'), snd = $('btnSoundToggle');
         if (ko && en) {
-          ko.className = 'px-3 py-1.5 rounded-xl text-xs font-black ' + (state.lang === 'ko' ? 'bg-white text-[#0e1014]' : 'bg-[#171a21] text-slate-400 border border-[#262b36]');
-          en.className = 'px-3 py-1.5 rounded-xl text-xs font-black ' + (state.lang === 'en' ? 'bg-white text-[#0e1014]' : 'bg-[#171a21] text-slate-400 border border-[#262b36]');
+          ko.className = 'px-3 py-1.5 rounded-xl text-xs font-black ' + (state.lang === 'ko' ? 'bg-white text-[#0d0f14]' : 'bg-[#151922] text-slate-400 border border-[#262c3a]');
+          en.className = 'px-3 py-1.5 rounded-xl text-xs font-black ' + (state.lang === 'en' ? 'bg-white text-[#0d0f14]' : 'bg-[#151922] text-slate-400 border border-[#262c3a]');
         }
         if (snd) {
           snd.textContent = state.soundOn ? 'ON' : 'OFF';
-          snd.className = 'px-4 py-1.5 rounded-xl text-xs font-black ' + (state.soundOn ? 'bg-emerald-500 text-[#0e1014]' : 'bg-[#1f242e] text-slate-400 border border-[#262b36]');
+          snd.className = 'px-4 py-1.5 rounded-xl text-xs font-black ' + (state.soundOn ? 'bg-emerald-500 text-[#0d0f14]' : 'bg-[#1e2330] text-slate-400 border border-[#262c3a]');
         }
       }
 
@@ -972,7 +1210,7 @@
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors ' +
-            (c.code === state.selectedCountryTemp ? 'bg-white text-[#0e1014]' : 'text-slate-200 hover:bg-[#1f242e]');
+            (c.code === state.selectedCountryTemp ? 'bg-white text-[#0d0f14]' : 'text-slate-200 hover:bg-[#1e2330]');
           btn.textContent = c.flag + ' ' + (state.lang === 'en' ? c.en : c.ko);
           btn.addEventListener('click', function () {
             state.selectedCountryTemp = c.code;
@@ -997,6 +1235,7 @@
           $('modalPlayer').classList.add('hidden');
           updateMainUserPill();
           if (state.openModeAfterSetup) showScreen('mode');
+          else if (state.screen === 'mode') renderModeCards();
         };
 
         if (state.firebaseReady && state.db) {
@@ -1019,6 +1258,12 @@
       }
 
       // -------------------- MODE SELECTION CARDS --------------------
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
       function renderModeCards() {
         var badge = $('modeUserBadge');
         if (badge && state.profile) {
@@ -1035,14 +1280,14 @@
 
           var card = document.createElement('button');
           card.type = 'button';
-          card.className = 'w-full text-left p-4 rounded-2xl bg-[#171a21] hover:bg-[#1f242e] active:scale-[0.985] border border-[#262b36] transition-all';
+          card.className = 'w-full text-left p-4 rounded-2xl bg-[#151922] hover:bg-[#1e2330] active:scale-[0.985] border border-[#262c3a] transition-all';
 
           var topHtml = '';
           if (top) {
             var rk = getRankForTime(top.time, m).current;
             var c = getCountry(top.country);
             topHtml =
-              '<div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-[#262b36]">' +
+              '<div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-[#262c3a]">' +
                 '<div class="flex items-center gap-2.5 min-w-0">' +
                   renderBadgeHTML(rk, 'badge-sm') +
                   '<div class="min-w-0">' +
@@ -1054,13 +1299,13 @@
               '</div>';
           } else {
             topHtml =
-              '<div class="mt-3 pt-3 border-t border-[#262b36] text-xs font-bold text-[#8b93a7]">' +
+              '<div class="mt-3 pt-3 border-t border-[#262c3a] text-xs font-bold text-[#8b93a7]">' +
                 t('claimFirst') +
               '</div>';
           }
 
           var pbHtml = myBest !== null
-            ? '<span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#0e1014] border border-[#262b36] text-emerald-400">' + t('myBest') + ' ' + myBest.toFixed(2) + 's</span>'
+            ? '<span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] text-emerald-400">' + t('myBest') + ' ' + myBest.toFixed(2) + 's</span>'
             : '';
 
           card.innerHTML =
@@ -1072,12 +1317,6 @@
 
           card.addEventListener('click', function () { startModeGame(m); });
           container.appendChild(card);
-        });
-      }
-
-      function escapeHtml(s) {
-        return String(s).replace(/[&<>"']/g, function (m) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
         });
       }
 
@@ -1109,6 +1348,7 @@
 
       function startModeGame(mode) {
         unlockAudio();
+        playSound('ui');
         state.mode = mode;
         state.blocks = generateRandomBlocks(mode);
         state.index = 0;
@@ -1123,7 +1363,7 @@
         $('txtPlayCounter').textContent = '0 / ' + mode;
         $('playProgressBar').style.width = '0%';
         $('txtGhostPace').textContent = '--';
-        $('txtGhostPace').className = 'font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0e1014] border border-[#262b36] text-slate-400 min-w-[66px] text-center';
+        $('txtGhostPace').className = 'font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] text-slate-400 min-w-[66px] text-center';
 
         showScreen('play');
         renderBlockQueue();
@@ -1182,7 +1422,7 @@
         var diff = elapsed - expected;
         var sign = diff <= 0 ? '' : '+';
         el.textContent = sign + diff.toFixed(2) + 's';
-        el.className = 'font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0e1014] border border-[#262b36] min-w-[66px] text-center ' +
+        el.className = 'font-mono-num text-xs font-extrabold px-2 py-1 rounded-lg bg-[#0d0f14] border border-[#262c3a] min-w-[66px] text-center ' +
           (diff <= 0 ? 'text-emerald-400' : 'text-rose-400');
       }
 
@@ -1198,7 +1438,7 @@
 
         var expected = state.blocks[state.index];
         if (choice === expected) {
-          playSound('ok');
+          playSound(choice === 'R' ? 'red' : 'blue');
           spawnBlockTrail(expected, choice);
           state.index++;
           $('txtPlayCounter').textContent = state.index + ' / ' + state.mode;
@@ -1299,96 +1539,7 @@
         }, 230);
       }
 
-      // -------------------- SHARE RESULT PNG GENERATOR --------------------
-      function generateSharePng(cb) {
-        if (!state.lastClear) return;
-        var lc = state.lastClear;
-        var cur = lc.rankInfo.current;
-        var canvas = document.createElement('canvas');
-        canvas.width = 760;
-        canvas.height = 1040;
-        var ctx = canvas.getContext('2d');
-
-        // Background
-        ctx.fillStyle = '#0e1014';
-        ctx.fillRect(0, 0, 760, 1040);
-
-        // Card
-        ctx.fillStyle = '#171a21';
-        roundRect(ctx, 48, 48, 664, 944, 40, true, false);
-        ctx.strokeStyle = '#262b36';
-        ctx.lineWidth = 3;
-        roundRect(ctx, 48, 48, 664, 944, 40, false, true);
-
-        // Logo
-        ctx.textAlign = 'center';
-        ctx.font = '900 54px Inter, sans-serif';
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText('SPLIT 100', 380, 145);
-
-        ctx.font = '800 26px "Noto Sans KR", Inter, sans-serif';
-        ctx.fillStyle = '#8b93a7';
-        ctx.fillText(lc.mode + t('blocksUnit'), 380, 192);
-
-        // Badge Ring
-        ctx.beginPath();
-        ctx.arc(380, 340, 92, 0, Math.PI * 2);
-        ctx.fillStyle = cur.color;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(380, 340, 82, 0, Math.PI * 2);
-        ctx.fillStyle = '#14161c';
-        ctx.fill();
-
-        // Draw SVG Animal inside circle
-        var svgStr = getAnimalSVG(cur.id).replace('class="w-[74%] h-[74%]"', 'width="116" height="116" xmlns="http://www.w3.org/2000/svg"');
-        var img = new Image();
-        var drawRest = function (animalImg) {
-          if (animalImg) ctx.drawImage(animalImg, 322, 282, 116, 116);
-
-          var aName = state.lang === 'en' ? cur.en : cur.ko;
-          var tName = state.lang === 'en' ? cur.tEn : cur.tKo;
-          ctx.font = '900 36px "Noto Sans KR", Inter, sans-serif';
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText(aName + ' · ' + tName, 380, 485);
-
-          ctx.font = '900 108px "JetBrains Mono", monospace';
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText(lc.time.toFixed(2) + 's', 380, 615);
-
-          ctx.font = '800 30px "JetBrains Mono", monospace';
-          ctx.fillStyle = '#fbbf24';
-          ctx.fillText(lc.speed + '/s   ·   #' + lc.globalPos, 380, 675);
-
-          if (state.profile) {
-            var c = getCountry(state.profile.country);
-            ctx.font = '800 30px "Noto Sans KR", Inter, sans-serif';
-            ctx.fillStyle = '#e5e7eb';
-            ctx.fillText(c.flag + ' ' + getCountryName(c.code) + ' · ' + state.profile.id, 380, 745);
-          }
-
-          // Pattern Luck Box
-          ctx.fillStyle = '#0e1014';
-          roundRect(ctx, 110, 795, 540, 128, 26, true, false);
-          ctx.strokeStyle = '#262b36';
-          ctx.lineWidth = 2;
-          roundRect(ctx, 110, 795, 540, 128, 26, false, true);
-
-          ctx.font = '700 24px "Noto Sans KR", Inter, sans-serif';
-          ctx.fillStyle = '#8b93a7';
-          ctx.fillText(t('luckLabel'), 380, 842);
-          ctx.font = '900 34px "Noto Sans KR", Inter, sans-serif';
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText(t(lc.luckKey), 380, 895);
-
-          cb(canvas);
-        };
-
-        img.onload = function () { drawRest(img); };
-        img.onerror = function () { drawRest(null); };
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
-      }
-
+      // -------------------- CRITICAL FIX 2: SHARE PNG GENERATOR (ZERO textAlign='center') --------------------
       function roundRect(ctx, x, y, w, h, r, fill, stroke) {
         ctx.beginPath();
         ctx.moveTo(x + r, y);
@@ -1399,6 +1550,201 @@
         ctx.closePath();
         if (fill) ctx.fill();
         if (stroke) ctx.stroke();
+      }
+
+      // Mathematical dead-center helper using ONLY textAlign = 'left' (immune to iOS WebKit center-align bug)
+      function drawCenteredText(ctx, text, centerX, y, maxWidth, weight, startSize, family, color) {
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = color;
+        var size = startSize;
+        ctx.font = weight + ' ' + size + 'px ' + family;
+        var w = ctx.measureText(text).width;
+        while (maxWidth && w > maxWidth && size > 14) {
+          size -= 1;
+          ctx.font = weight + ' ' + size + 'px ' + family;
+          w = ctx.measureText(text).width;
+        }
+        ctx.fillText(text, Math.round(centerX - w / 2), y);
+      }
+
+      // Crisp vector icons for Pattern Luck (zero emoji font drift on iOS/Android/Windows)
+      function drawLuckVectorIcon(ctx, luckKey, x, baselineY, size) {
+        ctx.save();
+        var topY = baselineY - size + 4;
+        ctx.translate(x, topY);
+        var s = size / 32;
+        ctx.scale(s, s);
+
+        if (luckKey === 'luckEasy') {
+          // Flame icon
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.moveTo(16, 2);
+          ctx.bezierCurveTo(23, 9, 27, 15, 25, 23);
+          ctx.bezierCurveTo(24, 28, 20, 30, 16, 30);
+          ctx.bezierCurveTo(10, 30, 6, 26, 7, 20);
+          ctx.bezierCurveTo(7.5, 15, 11, 12, 12, 9);
+          ctx.bezierCurveTo(13, 12, 15, 12, 16, 2);
+          ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.moveTo(16, 14);
+          ctx.bezierCurveTo(20, 18, 21, 22, 19.5, 26);
+          ctx.bezierCurveTo(18.5, 28, 17, 29, 15.5, 29);
+          ctx.bezierCurveTo(13, 29, 11.5, 26.5, 12, 23.5);
+          ctx.bezierCurveTo(12.5, 20.5, 14.5, 18, 16, 14);
+          ctx.fill();
+        } else if (luckKey === 'luckHard') {
+          // Lightning bolt icon
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.moveTo(18, 2);
+          ctx.lineTo(7, 18);
+          ctx.lineTo(15, 18);
+          ctx.lineTo(13, 30);
+          ctx.lineTo(25, 13);
+          ctx.lineTo(17, 13);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          // Balanced scale icon
+          ctx.strokeStyle = '#94a3b8';
+          ctx.fillStyle = '#cbd5e1';
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          // Pillar & base
+          ctx.beginPath();
+          ctx.moveTo(16, 6); ctx.lineTo(16, 27);
+          ctx.moveTo(10, 27); ctx.lineTo(22, 27);
+          // Crossbar
+          ctx.moveTo(5, 10); ctx.lineTo(27, 10);
+          ctx.stroke();
+          // Left pan
+          ctx.beginPath();
+          ctx.moveTo(7, 10); ctx.lineTo(3, 19); ctx.lineTo(11, 19); ctx.closePath();
+          ctx.stroke();
+          // Right pan
+          ctx.beginPath();
+          ctx.moveTo(25, 10); ctx.lineTo(21, 19); ctx.lineTo(29, 19); ctx.closePath();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function generateSharePng(cb) {
+        if (!state.lastClear) return;
+        var lc = state.lastClear;
+        var cur = lc.rankInfo.current;
+        var W = 760, H = 1040, CX = W / 2;
+        var canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#0d0f14';
+        ctx.fillRect(0, 0, W, H);
+
+        // Main Card (inner width = 664)
+        var cardX = 48, cardW = 664;
+        ctx.fillStyle = '#151922';
+        roundRect(ctx, cardX, 48, cardW, 944, 40, true, false);
+        ctx.strokeStyle = '#262c3a';
+        ctx.lineWidth = 3;
+        roundRect(ctx, cardX, 48, cardW, 944, 40, false, true);
+
+        // Logo & Mode (using drawCenteredText -> textAlign = 'left')
+        drawCenteredText(ctx, 'SPLIT 100', CX, 145, 580, '900', 54, 'Inter, sans-serif', '#ffffff');
+        drawCenteredText(ctx, lc.mode + t('blocksUnit'), CX, 192, 580, '800', 26, '"Noto Sans KR", Inter, sans-serif', '#8b93a7');
+
+        // Metallic/Gem Tier Ring + Dark Core
+        ctx.beginPath();
+        ctx.arc(CX, 340, 92, 0, Math.PI * 2);
+        ctx.fillStyle = cur.color;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(CX, 340, 82, 0, Math.PI * 2);
+        ctx.fillStyle = '#14161c';
+        ctx.fill();
+
+        // Draw SVG Animal inside circle
+        var svgStr = getAnimalSVG(cur.id).replace('class="w-[74%] h-[74%]"', 'width="116" height="116" xmlns="http://www.w3.org/2000/svg"');
+        var img = new Image();
+        var drawRest = function (animalImg) {
+          if (animalImg) ctx.drawImage(animalImg, CX - 58, 282, 116, 116);
+
+          var aName = state.lang === 'en' ? cur.en : cur.ko;
+          var tName = state.lang === 'en' ? cur.tEn : cur.tKo;
+          drawCenteredText(ctx, aName + ' · ' + tName, CX, 485, 600, '900', 36, '"Noto Sans KR", Inter, sans-serif', '#ffffff');
+          drawCenteredText(ctx, lc.time.toFixed(2) + 's', CX, 615, 600, '900', 108, '"JetBrains Mono", monospace', '#ffffff');
+          drawCenteredText(ctx, lc.speed + '/s   ·   #' + lc.globalPos, CX, 675, 600, '800', 30, '"JetBrains Mono", monospace', '#fbbf24');
+
+          // Country · Player ID (flag drawn separately with textAlign='left', plain text measured & auto-shrunk)
+          if (state.profile) {
+            var c = getCountry(state.profile.country);
+            var plainPlayerStr = getCountryName(c.code) + ' · ' + state.profile.id;
+            var flagSlotW = 36;
+            var flagGap = 10;
+            var maxLineW = cardW - 48;
+            var pSize = 28;
+            ctx.textAlign = 'left';
+            ctx.font = '800 ' + pSize + 'px "Noto Sans KR", Inter, sans-serif';
+            var plainW = ctx.measureText(plainPlayerStr).width;
+            while (flagSlotW + flagGap + plainW > maxLineW && pSize > 18) {
+              pSize -= 1;
+              ctx.font = '800 ' + pSize + 'px "Noto Sans KR", Inter, sans-serif';
+              plainW = ctx.measureText(plainPlayerStr).width;
+            }
+            var totalPlayerW = flagSlotW + flagGap + plainW;
+            var pStartX = Math.round(CX - totalPlayerW / 2);
+
+            // Draw flag emoji at exact left-aligned startX
+            ctx.font = pSize + 'px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(c.flag, pStartX, 745);
+
+            // Draw plain country + player ID text at startX + 46
+            ctx.font = '800 ' + pSize + 'px "Noto Sans KR", Inter, sans-serif';
+            ctx.fillStyle = '#e5e7eb';
+            ctx.fillText(plainPlayerStr, pStartX + flagSlotW + flagGap, 745);
+          }
+
+          // Pattern Luck Box
+          ctx.fillStyle = '#0d0f14';
+          roundRect(ctx, 110, 795, 540, 128, 26, true, false);
+          ctx.strokeStyle = '#262c3a';
+          ctx.lineWidth = 2;
+          roundRect(ctx, 110, 795, 540, 128, 26, false, true);
+
+          drawCenteredText(ctx, t('luckLabel'), CX, 842, 480, '700', 24, '"Noto Sans KR", Inter, sans-serif', '#8b93a7');
+
+          // Plain luck text + crisp vector icon (NO emoji inside text!)
+          var luckPlain = t(lc.luckKey + 'Plain');
+          var iconSize = 30;
+          var iconGap = 14;
+          var lSize = 34;
+          ctx.textAlign = 'left';
+          ctx.font = '900 ' + lSize + 'px "Noto Sans KR", Inter, sans-serif';
+          var luckTextW = ctx.measureText(luckPlain).width;
+          while (luckTextW + iconGap + iconSize > 480 && lSize > 20) {
+            lSize -= 1;
+            ctx.font = '900 ' + lSize + 'px "Noto Sans KR", Inter, sans-serif';
+            luckTextW = ctx.measureText(luckPlain).width;
+          }
+          var totalLuckW = luckTextW + iconGap + iconSize;
+          var luckStartX = Math.round(CX - totalLuckW / 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(luckPlain, luckStartX, 895);
+          drawLuckVectorIcon(ctx, lc.luckKey, luckStartX + luckTextW + iconGap, 895, iconSize);
+
+          cb(canvas);
+        };
+
+        img.onload = function () { drawRest(img); };
+        img.onerror = function () { drawRest(null); };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
       }
 
       function handleShareClick() {
@@ -1440,7 +1786,7 @@
       function renderRankModal() {
         [30, 50, 100].forEach(function (m) {
           var b = $('btnRankMode' + m);
-          if (b) b.className = 'py-2 rounded-xl text-xs font-black ' + (state.rankMode === m ? 'bg-white text-[#0e1014]' : 'text-slate-400 hover:text-white');
+          if (b) b.className = 'py-2 rounded-xl text-xs font-black ' + (state.rankMode === m ? 'bg-white text-[#0d0f14]' : 'text-slate-400 hover:text-white');
         });
 
         $('btnToggleRankTable').textContent = state.showRankTable ? t('backList') : t('rankTable');
@@ -1451,7 +1797,7 @@
           var idMap = { global: 'btnRankTabGlobal', country: 'btnRankTabCountry', friends: 'btnRankTabFriends' };
           var b = $(idMap[tab]);
           if (b) b.className = 'py-2 rounded-xl text-xs font-extrabold border ' +
-            (state.rankTab === tab ? 'bg-[#1f242e] border-white/40 text-white' : 'bg-[#0e1014] border-[#262b36] text-slate-400');
+            (state.rankTab === tab ? 'bg-[#1e2330] border-white/40 text-white' : 'bg-[#0d0f14] border-[#262c3a] text-slate-400');
         });
 
         var listEl = $('rankListContainer');
@@ -1466,7 +1812,7 @@
               : (idx === 0 ? '≤ ' + c.maxSec + 's' : (prev + 0.01).toFixed(2) + 's ~ ' + c.maxSec + 's');
             prev = c.maxSec;
             var row = document.createElement('div');
-            row.className = 'flex items-center justify-between p-3 rounded-2xl bg-[#0e1014] border border-[#262b36]';
+            row.className = 'flex items-center justify-between p-3 rounded-2xl bg-[#0d0f14] border border-[#262c3a]';
             row.innerHTML =
               '<div class="flex items-center gap-3">' +
                 renderBadgeHTML(c, 'badge-sm') +
@@ -1505,7 +1851,7 @@
           var isMe = state.profile && s.id.toLowerCase() === state.profile.id.toLowerCase();
           var row = document.createElement('div');
           row.className = 'flex items-center justify-between p-3 rounded-2xl border ' +
-            (isMe ? 'bg-[#1f242e] border-white/30' : 'bg-[#0e1014] border-[#262b36]');
+            (isMe ? 'bg-[#1e2330] border-white/30' : 'bg-[#0d0f14] border-[#262c3a]');
           row.innerHTML =
             '<div class="flex items-center gap-2.5 min-w-0">' +
               '<div class="font-mono-num w-6 text-center text-xs font-black ' + (idx < 3 ? 'text-amber-400' : 'text-slate-400') + '">' + (idx + 1) + '</div>' +
@@ -1523,7 +1869,7 @@
         wrap.innerHTML = '';
         state.friends.forEach(function (fid) {
           var chip = document.createElement('span');
-          chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0e1014] border border-[#262b36] text-[11px] font-bold text-slate-200';
+          chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0d0f14] border border-[#262c3a] text-[11px] font-bold text-slate-200';
           chip.innerHTML = escapeHtml(fid) + ' <button type="button" class="text-rose-400 font-black">×</button>';
           chip.querySelector('button').addEventListener('click', function () {
             state.friends = state.friends.filter(function (x) { return x !== fid; });
@@ -1534,21 +1880,37 @@
         });
       }
 
-      // -------------------- WIRE ALL UI EVENTS FIRST --------------------
+      // -------------------- WIRE ALL UI EVENTS --------------------
       function wireEvents() {
+        // Genuine user gestures for iOS audio unlock (click, touchend, pointerup, keydown)
+        ['click', 'touchend', 'pointerup', 'keydown'].forEach(function (evtName) {
+          window.addEventListener(evtName, unlockAudio, { passive: true });
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            syncSilentKeepAlive();
+          } else if (audioCtx && audioCtx.state !== 'running') {
+            audioCtx.resume().catch(function () {});
+          }
+        });
+
         // Main Screen
         on('btnMainStart', 'click', function () {
           unlockAudio();
+          playSound('ui');
           if (state.profile) showScreen('mode');
           else openPlayerModal(true);
         });
         on('btnMainSettings', 'click', function () {
           unlockAudio();
+          playSound('ui');
           updateSettingsButtons();
+          $('txtSoundStatus').classList.add('hidden');
           $('modalSettings').classList.remove('hidden');
         });
         on('btnMainRank', 'click', function () {
           unlockAudio();
+          playSound('ui');
           openRankModal(state.mode);
         });
         on('btnMainChangeProfile', 'click', function () {
@@ -1557,6 +1919,7 @@
 
         // Mode Select
         on('btnModeBackMain', 'click', function () { showScreen('main'); });
+        on('modeUserBadge', 'click', function () { openPlayerModal(false); });
 
         // Gameplay
         on('btnPlayBackMode', 'click', function () {
@@ -1568,12 +1931,17 @@
         function bindPad(id, side, padBtnId) {
           var el = $(id);
           if (!el) return;
-          el.addEventListener('pointerdown', function (e) {
+          var trigger = function (e) {
             e.preventDefault();
             var pad = $(padBtnId);
             if (pad) { pad.classList.add('pressed'); setTimeout(function () { pad.classList.remove('pressed'); }, 70); }
             handleSortInput(side);
-          });
+          };
+          if ('ontouchstart' in window) {
+            el.addEventListener('touchstart', trigger, { passive: false });
+          } else {
+            el.addEventListener('pointerdown', trigger);
+          }
         }
         bindPad('btnPadLeft', 'R', 'btnPadLeft');
         bindPad('btnPadRight', 'B', 'btnPadRight');
@@ -1615,13 +1983,33 @@
 
         // Settings Modal
         on('btnSettingsClose', 'click', function () { $('modalSettings').classList.add('hidden'); });
-        on('btnLangKo', 'click', function () { state.lang = 'ko'; safeStorage.set('split100_lang', 'ko'); applyLanguage(); });
-        on('btnLangEn', 'click', function () { state.lang = 'en'; safeStorage.set('split100_lang', 'en'); applyLanguage(); });
+        on('btnLangKo', 'click', function () { state.lang = 'ko'; safeStorage.set('split100_lang', 'ko'); applyLanguage(); playSound('ui'); });
+        on('btnLangEn', 'click', function () { state.lang = 'en'; safeStorage.set('split100_lang', 'en'); applyLanguage(); playSound('ui'); });
+        on('btnSoundTest', 'click', function () {
+          unlockAudio();
+          var stEl = $('txtSoundStatus');
+          if (!state.soundOn) {
+            stEl.textContent = t('soundOffHint');
+            stEl.className = 'text-[11px] font-bold text-amber-400/90 text-right px-1';
+            stEl.classList.remove('hidden');
+            return;
+          }
+          playSound('clear');
+          stEl.textContent = t('soundPlayedMsg');
+          stEl.className = 'text-[11px] font-bold text-emerald-400 text-right px-1';
+          stEl.classList.remove('hidden');
+        });
         on('btnSoundToggle', 'click', function () {
           state.soundOn = !state.soundOn;
           safeStorage.set('split100_sound', state.soundOn ? '1' : '0');
           updateSettingsButtons();
-          if (state.soundOn) playSound('ok');
+          if (state.soundOn) {
+            unlockAudio();
+            $('txtSoundStatus').classList.add('hidden');
+            playSound('ui');
+          } else {
+            syncSilentKeepAlive();
+          }
         });
 
         // Rank Modal
@@ -1696,6 +2084,7 @@
       }
 
       // -------------------- BOOTSTRAP --------------------
+      initAudioAssets();
       wireEvents();
       applyLanguage();
       showScreen('main');
