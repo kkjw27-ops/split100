@@ -911,6 +911,7 @@
   // 파일이 없거나 불러오지 못하면(예: index.html을 더블클릭해서 연 경우) playSfx() 의 합성음으로 자동 대체됩니다.
   // gain: 음량 보정, red/blue: 재생 속도(음 높이)로 RED/BLUE 구분
   const SFX_FILES = {
+    brick:  { url: 'sounds/tap_brick.wav',  gain: 0.55, red: 0.94, blue: 1.08 },
     bubble: { url: 'sounds/tap_bubble.wav', gain: 1.0,  red: 0.94, blue: 1.08 },
     leaf:   { url: 'sounds/tap_leaf.wav',   gain: 1.4,  red: 0.94, blue: 1.08 },
     wood:   { url: 'sounds/tap_wood.wav',   gain: 1.45, red: 0.94, blue: 1.08 }
@@ -992,9 +993,9 @@
 
       if (th === 'classic') {
         // Crisp mechanical keycap tap
-        playNoise(0.012, 2600 * h, 2.2, 0.11);
-        playTone('triangle', (isRed ? 320 : 390) * h, (isRed ? 190 : 235) * h, 0.062, 0.19);
-        playTone('sine', (isRed ? 128 : 148) * h, 72, 0.052, 0.14);
+        playNoise(0.012, 2600 * h, 2.2, 0.14);
+        playTone('triangle', (isRed ? 320 : 390) * h, (isRed ? 190 : 235) * h, 0.062, 0.25);
+        playTone('sine', (isRed ? 128 : 148) * h, 72, 0.052, 0.18);
       } else if (th === 'brick') {
         // Ceramic / stone clack
         playNoise(0.018, (isRed ? 1900 : 2700) * h, 1.8, 0.22);
