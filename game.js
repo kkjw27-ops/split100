@@ -9,12 +9,12 @@
   // 비워두면 자동으로 현재 기기의 실제 기록만 저장하는 로컬 모드로 안전하게 작동합니다.
   // =========================================================================
   const CUSTOM_FIREBASE_CONFIG = {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: ''
+  apiKey: "AIzaSyCr1n5_0Q8ahDweb-W5wy3IA0TKsSE2UBE",
+  authDomain: "split100-4378c.firebaseapp.com",
+  projectId: "split100-4378c",
+  storageBucket: "split100-4378c.firebasestorage.app",
+  messagingSenderId: "619054950902",
+  appId: "1:619054950902:web:5fbf2d1f376bb6e5077fd7"
   };
 
   // Apple Developer / Meta 개발자 콘솔 OAuth 설정 완료 후 true로 전환
@@ -751,25 +751,12 @@
   }
 
   // -------------------- APP STATE --------------------
-  const DEMO_RECORDS = {
-    daily: [
-      { name: 'Jongwon', country: 'KR', time: 14.28, mode: 'daily' },
-      { name: 'SpeedyHU', country: 'HU', time: 15.04, mode: 'daily' }
-    ],
-    30: [
-      { name: 'SpeedyHU', country: 'HU', time: 3.14, mode: 30 },
-      { name: 'Jongwon', country: 'KR', time: 3.66, mode: 30 },
-      { name: 'FlashUS', country: 'US', time: 4.12, mode: 30 }
-    ],
-    50: [
-      { name: 'Jongwon', country: 'KR', time: 6.23, mode: 50 },
-      { name: 'TokyoTap', country: 'JP', time: 7.08, mode: 50 }
-    ],
-    100: [
-      { name: 'Jongwon', country: 'KR', time: 13.35, mode: 100 },
-      { name: 'BerlinPro', country: 'DE', time: 15.12, mode: 100 }
-    ]
-  };
+const DEMO_RECORDS = {
+  daily: [],
+  30: [],
+  50: [],
+  100: []
+};
 
   const state = {
     lang: safeStorage.get('split100_lang', 'ko'),
@@ -1103,9 +1090,9 @@
   function getModeRecords(mode) {
     var src = state.remoteScores[mode];
     var combined = [];
-    if (Array.isArray(src) && src.length > 0) {
-      combined = src;
-    } else {
+if (Array.isArray(src)) {
+  combined = src;
+} else {
       var lKey = getLocalScoreKey(mode);
       var loc = Array.isArray(state.localScores[lKey]) ? state.localScores[lKey] : [];
       combined = loc.concat(DEMO_RECORDS[mode] || []);
