@@ -842,6 +842,7 @@
         var AC = window.AudioContext || window.webkitAudioContext;
         if (AC) audioCtx = new AC();
       }
+      decodePendingSfx();
       if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
         var p = audioCtx.resume();
         if (p && typeof p.catch === 'function') p.catch(function () {});
@@ -906,6 +907,58 @@
     } catch (e) {}
   }
 
+  // -------------------- REAL SFX FILES (여기에 등록된 테마만 녹음된 소리 사용, 나머지는 합성음 유지) --------------------
+  // 파일이 없거나 불러오지 못하면(예: index.html을 더블클릭해서 연 경우) playSfx() 의 합성음으로 자동 대체됩니다.
+  // gain: 음량 보정, red/blue: 재생 속도(음 높이)로 RED/BLUE 구분
+  const SFX_FILES = {
+    bubble: { url: 'sounds/tap_bubble.wav', gain: 1.0,  red: 0.94, blue: 1.08 },
+    leaf:   { url: 'sounds/tap_leaf.wav',   gain: 1.4,  red: 0.94, blue: 1.08 },
+    wood:   { url: 'sounds/tap_wood.wav',   gain: 1.45, red: 0.94, blue: 1.08 }
+  };
+  const sfxRaw = {};      // 내려받았지만 아직 디코딩 전
+  const sfxBuffers = {};  // 디코딩 완료된 AudioBuffer
+
+  function preloadSfxFiles() {
+    try {
+      if (typeof fetch !== 'function') return;
+      Object.keys(SFX_FILES).forEach(function (th) {
+        fetch(SFX_FILES[th].url)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+          .then(function (ab) { sfxRaw[th] = ab; decodePendingSfx(); })
+          .catch(function () {});
+      });
+    } catch (e) {}
+  }
+
+  function decodePendingSfx() {
+    try {
+      if (!audioCtx) return;
+      Object.keys(sfxRaw).forEach(function (th) {
+        var ab = sfxRaw[th];
+        delete sfxRaw[th];
+        var p = audioCtx.decodeAudioData(ab, function (buf) { sfxBuffers[th] = buf; }, function () {});
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      });
+    } catch (e) {}
+  }
+
+  function playSfxFile(th, isRed) {
+    try {
+      var cfg = SFX_FILES[th];
+      var buf = sfxBuffers[th];
+      if (!cfg || !buf || !audioCtx) return false;
+      var srcNode = audioCtx.createBufferSource();
+      srcNode.buffer = buf;
+      srcNode.playbackRate.value = (isRed ? cfg.red : cfg.blue) * (1 + (Math.random() * 0.05 - 0.025));
+      var g = audioCtx.createGain();
+      g.gain.value = cfg.gain;
+      srcNode.connect(g);
+      g.connect(audioCtx.destination);
+      srcNode.start();
+      return true;
+    } catch (e) { return false; }
+  }
+
   function playSfx(kind, themeOverride) {
     try {
       if (!state.soundOn) return;
@@ -935,6 +988,7 @@
       // Subtle ±2.5% organic micro-pitch variation per tap
       var h = 1 + (Math.random() * 0.05 - 0.025);
       var isRed = (kind === 'red');
+      if (playSfxFile(th, isRed)) return;   // 녹음된 소리가 준비된 테마면 그걸 재생
 
       if (th === 'classic') {
         // Crisp mechanical keycap tap
@@ -2713,6 +2767,7 @@
       applyLanguage();
       wireEvents();
       initFirebaseIfConfigured();
+      preloadSfxFiles();
       runStartupFlow();
     } catch (err) {
       console.error('SPLIT 100 init error:', err);
