@@ -93,17 +93,19 @@
       privTitle: '개인정보 수집 및 이용 동의',
       privDesc: 'SPLIT 100은 글로벌 리더보드 기록 저장, 게임 설정 유지 및 맞춤형 광고 제공을 위해 기기 식별 정보와 게임 기록을 처리할 수 있습니다.',
       privMore: '자세히 보기',
-      privMoreHtml: '• 필수 항목: 로컬 설정(언어, 테마, 사운드), 게임 기록<br/>• 선택 항목: 소셜 로그인 시 닉네임·국가 코드, 광고 최적화 식별자<br/>• 동의 설정은 [설정 &gt; 개인정보 설정]에서 언제든 변경할 수 있습니다.',
+      privMoreHtml: '• 필수 항목: 로컬 설정(언어, 테마, 사운드), 게임 기록<br/>• 선택 항목: 프로필 생성 시 닉네임·국가 코드, 광고 최적화 식별자<br/>• 동의 설정은 [설정 &gt; 개인정보 설정]에서 언제든 변경할 수 있습니다.',
       privAgree: '동의하고 시작하기',
       privEssential: '필수 항목만 동의',
       loginTitle: '로그인 방식 선택',
       close: '닫기',
-      loginSub: '랭킹에 기록을 등록하려면 Apple 또는 Facebook으로 로그인하세요.',
+      loginSub: '랭킹에 기록을 등록하려면 닉네임과 국가를 정해 프로필을 만드세요.',
       btnApple: 'Apple로 로그인',
       btnFb: 'Facebook으로 로그인',
+      btnNickname: '닉네임으로 시작하기',
       btnGuest: '게스트로 계속하기 (랭킹 등록 불가)',
       providerApple: 'Apple 계정',
       providerFb: 'Facebook 계정',
+      providerLocal: '닉네임 프로필',
       nickLabel: '닉네임 (최대 10자, 공백 불가)',
       nickErr: '공백 없이 1~10자로 입력해 주세요.',
       countryLabel: '국가 선택',
@@ -185,17 +187,19 @@
       privTitle: 'Privacy & Data Consent',
       privDesc: 'SPLIT 100 may process device identifiers and game records to save leaderboard scores, preserve preferences, and serve ads.',
       privMore: 'Learn more',
-      privMoreHtml: '• Essential: local preferences (language, theme, sound) and game records<br/>• Optional: nickname &amp; country on social sign-in, ad personalization identifier<br/>• You can update consent anytime under [Settings &gt; Privacy].',
+      privMoreHtml: '• Essential: local preferences (language, theme, sound) and game records<br/>• Optional: nickname &amp; country when you create a profile, ad personalization identifier<br/>• You can update consent anytime under [Settings &gt; Privacy].',
       privAgree: 'Agree & Start',
       privEssential: 'Essential Only',
       loginTitle: 'Choose Sign-in',
       close: 'Close',
-      loginSub: 'Sign in with Apple or Facebook to submit scores to the global leaderboard.',
+      loginSub: 'Create a nickname profile to submit scores to the global leaderboard.',
       btnApple: 'Sign in with Apple',
       btnFb: 'Sign in with Facebook',
+      btnNickname: 'Start with a nickname',
       btnGuest: 'Continue as Guest (No Ranking)',
       providerApple: 'Apple Account',
       providerFb: 'Facebook Account',
+      providerLocal: 'Nickname profile',
       nickLabel: 'Nickname (Max 10 chars, no spaces)',
       nickErr: 'Enter 1–10 characters without spaces.',
       countryLabel: 'Country',
@@ -751,13 +755,6 @@
   }
 
   // -------------------- APP STATE --------------------
-const DEMO_RECORDS = {
-  daily: [],
-  30: [],
-  50: [],
-  100: []
-};
-
   const state = {
     lang: safeStorage.get('split100_lang', 'ko'),
     musicOn: safeStorage.get('split100_bgm', '1') === '1',
@@ -775,7 +772,7 @@ const DEMO_RECORDS = {
     rankMode: 30,
     rankTab: 'global',
     showRankTable: false,
-    pendingProvider: 'apple',
+    pendingProvider: 'local',
     selectedCountry: 'KR',
     // Gameplay
     playing: false,
@@ -796,6 +793,12 @@ const DEMO_RECORDS = {
 
   function t(k) { return (I18N[state.lang] || I18N.ko)[k] || k; }
   function isLoggedIn() { return !!(state.profile && state.profile.name); }
+  // v1: 소셜 로그인 비활성화 상태에서는 항상 '닉네임 프로필'로 표시. 소셜 로그인 도입(ENABLE_REAL_OAUTH = true) 후 Apple/Facebook 표기로 자동 전환
+  function providerLabel(p) {
+    if (ENABLE_REAL_OAUTH && p === 'facebook') return t('providerFb');
+    if (ENABLE_REAL_OAUTH && p === 'apple') return t('providerApple');
+    return t('providerLocal');
+  }
   function setFailStreak(n) {
     state.failStreak = Math.max(0, Number(n) || 0);
     safeStorage.set('split100_fail_streak', String(state.failStreak));
@@ -1095,7 +1098,7 @@ if (Array.isArray(src)) {
 } else {
       var lKey = getLocalScoreKey(mode);
       var loc = Array.isArray(state.localScores[lKey]) ? state.localScores[lKey] : [];
-      combined = loc.concat(DEMO_RECORDS[mode] || []);
+      combined = loc;
     }
     var bestByUser = {};
     combined.forEach(function (r) {
@@ -1262,7 +1265,7 @@ if (Array.isArray(src)) {
     if (logged) {
       $('setProfileFlag').innerHTML = flagSvg(state.profile.country, 22, 15);
       $('setProfileName').textContent = state.profile.name;
-      $('setProfileProvider').textContent = state.profile.provider === 'facebook' ? t('providerFb') : t('providerApple');
+      $('setProfileProvider').textContent = providerLabel(state.profile.provider);
       $('txtSetUserId').textContent = 'UserId: ' + state.profile.uid;
     } else {
       $('txtSetUserId').textContent = 'UserId: guest';
@@ -1303,6 +1306,7 @@ if (Array.isArray(src)) {
     setText('txtLoginSub', t('loginSub'));
     setText('txtBtnApple', t('btnApple'));
     setText('txtBtnFacebook', t('btnFb'));
+    setText('txtBtnNickname', t('btnNickname'));
     setText('btnLoginGuest', t('btnGuest'));
     setText('txtNickLabel', t('nickLabel'));
     setText('txtCountryLabel', t('countryLabel'));
@@ -1319,6 +1323,7 @@ if (Array.isArray(src)) {
     setText('btnOpenPrivacy', t('setPrivacy'));
     setText('btnSetFacebook', t('btnFb'));
     setText('btnSetApple', t('btnApple'));
+    setText('btnSetNickname', t('btnNickname'));
     setText('btnSetEditProfile', t('edit'));
     setText('btnSetLogout', t('logout'));
     setText('btnAboutClose', t('close'));
@@ -1356,7 +1361,7 @@ if (Array.isArray(src)) {
     if (state.screen === 'mode') renderModeCards();
     if ($('modalRank') && !$('modalRank').classList.contains('hidden')) renderRankContent();
     if ($('modalLogin') && !$('modalLogin').classList.contains('hidden') && $('loginStepProfile') && !$('loginStepProfile').classList.contains('hidden')) {
-      setText('profileProviderBadge', state.pendingProvider === 'facebook' ? t('providerFb') : t('providerApple'));
+      setText('profileProviderBadge', providerLabel(state.pendingProvider));
       renderSelectedCountryBtn();
       renderCountryList($('inputCountrySearch') ? $('inputCountrySearch').value : '');
     }
@@ -1601,7 +1606,7 @@ if (Array.isArray(src)) {
     $('countryDropdownPanel').classList.add('hidden');
     $('txtNickError').classList.add('hidden');
     if (editProfile && isLoggedIn()) {
-      state.pendingProvider = state.profile.provider || 'apple';
+      state.pendingProvider = state.profile.provider || 'local';
       state.selectedCountry = state.profile.country || 'KR';
       $('inputNickname').value = state.profile.name;
       showLoginStep('profile');
@@ -1616,7 +1621,7 @@ if (Array.isArray(src)) {
     $('loginStepProfile').classList.toggle('hidden', !isProf);
     if (isProf) {
       $('loginStepProfile').style.display = 'flex';
-      $('profileProviderBadge').textContent = state.pendingProvider === 'facebook' ? t('providerFb') : t('providerApple');
+      $('profileProviderBadge').textContent = providerLabel(state.pendingProvider);
       renderSelectedCountryBtn();
       renderCountryList('');
     }
@@ -1625,7 +1630,7 @@ if (Array.isArray(src)) {
   function triggerSocialProvider(provider) {
     playSfx('ui');
     state.pendingProvider = provider;
-    if (ENABLE_REAL_OAUTH && window.firebase && window.firebase.auth) {
+    if (provider !== 'local' && ENABLE_REAL_OAUTH && window.firebase && window.firebase.auth) {
       try {
         var authProvider = provider === 'facebook'
           ? new window.firebase.auth.FacebookAuthProvider()
@@ -2506,8 +2511,10 @@ if (Array.isArray(src)) {
 
     // Login / Profile Modal (Never closes on backdrop click)
     on('btnLoginClose', 'click', function () { $('modalLogin').classList.add('hidden'); });
-    on('btnLoginApple', 'click', function () { triggerSocialProvider('apple'); });
-    on('btnLoginFacebook', 'click', function () { triggerSocialProvider('facebook'); });
+    // [v1] 소셜 로그인 비활성화 — Apple/Facebook 로그인을 구현할 때 아래 두 줄과 index.html의 버튼 주석을 함께 해제하세요.
+    // on('btnLoginApple', 'click', function () { triggerSocialProvider('apple'); });
+    // on('btnLoginFacebook', 'click', function () { triggerSocialProvider('facebook'); });
+    on('btnLoginNickname', 'click', function () { triggerSocialProvider('local'); });
     on('btnLoginGuest', 'click', function () {
       playSfx('ui');
       state.guestChosen = true;
@@ -2624,8 +2631,10 @@ if (Array.isArray(src)) {
     on('btnOpenAbout', 'click', function () { playSfx('ui'); $('modalAbout').classList.remove('hidden'); });
     on('btnAboutClose', 'click', function () { $('modalAbout').classList.add('hidden'); });
     on('btnOpenPrivacy', 'click', function () { playSfx('ui'); $('modalSettings').classList.add('hidden'); $('modalPrivacy').classList.remove('hidden'); });
-    on('btnSetFacebook', 'click', function () { triggerSocialProvider('facebook'); });
-    on('btnSetApple', 'click', function () { triggerSocialProvider('apple'); });
+    // [v1] 소셜 로그인 비활성화 (설정 화면) — 구현 시 아래 두 줄과 index.html의 버튼 주석을 함께 해제하세요.
+    // on('btnSetFacebook', 'click', function () { triggerSocialProvider('facebook'); });
+    // on('btnSetApple', 'click', function () { triggerSocialProvider('apple'); });
+    on('btnSetNickname', 'click', function () { triggerSocialProvider('local'); });
     on('btnSetEditProfile', 'click', function () { playSfx('ui'); $('modalSettings').classList.add('hidden'); openLoginModal(true, true); });
     on('btnSetLogout', 'click', function () {
       playSfx('ui');
