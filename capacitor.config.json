@@ -1,0 +1,9 @@
+{
+  "appId": "com.jongwon.split100",
+  "appName": "100 Split",
+  "webDir": "www",
+  "backgroundColor": "#0b0f1a",
+  "ios": {
+    "contentInset": "never"
+  }
+}
