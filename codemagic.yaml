@@ -1,0 +1,80 @@
+# Codemagic workflow for 100 Split (Capacitor) -> TestFlight
+# Place this file at the repository root.
+# In Codemagic UI, add your App Store Connect API key with the name "split100_asc"
+# (Team settings > Integrations > Developer Portal), or change the name below to match.
+
+workflows:
+  ios-release:
+    name: 100 Split iOS (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: split100_asc
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.jongwon.split100
+      vars:
+        XCODE_SCHEME: "App"
+      node: 22
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: ios-build
+          include: true
+          source: true
+    scripts:
+      - name: Install dependencies and build web
+        script: |
+          npm ci
+          npm run build
+      - name: Create and sync iOS project
+        script: |
+          npx cap add ios || true
+          npx cap sync ios
+      - name: App icon (optional)
+        script: |
+          if [ -f resources/icon-1024.png ]; then
+            DEST=$(find ios/App/App/Assets.xcassets/AppIcon.appiconset -name '*.png' | head -1)
+            echo "icon -> $DEST"
+            cp resources/icon-1024.png "$DEST"
+          else
+            echo "resources/icon-1024.png not found, using default icon"
+          fi
+      - name: Configure Info.plist
+        script: |
+          P=ios/App/App/Info.plist
+          B=/usr/libexec/PlistBuddy
+          $B -c "Delete :ITSAppUsesNonExemptEncryption" $P 2>/dev/null || true
+          $B -c "Add :ITSAppUsesNonExemptEncryption bool false" $P
+          $B -c "Set :CFBundleDisplayName 100 Split" $P || $B -c "Add :CFBundleDisplayName string 100 Split" $P
+          $B -c "Delete :UISupportedInterfaceOrientations" $P 2>/dev/null || true
+          $B -c "Add :UISupportedInterfaceOrientations array" $P
+          $B -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" $P
+          $B -c "Delete :UISupportedInterfaceOrientations~ipad" $P 2>/dev/null || true
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios/App && pod install
+      - name: Set build number
+        script: |
+          cd ios/App
+          agvtool new-marketing-version 1.0.0
+          agvtool new-version -all $BUILD_NUMBER
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa \
+            --workspace "$CM_BUILD_DIR/ios/App/App.xcworkspace" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
