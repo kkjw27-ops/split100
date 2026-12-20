@@ -1094,7 +1094,8 @@
 if (Array.isArray(src)) {
   combined = src;
 } else {
-      var lKey = getLocalScoreKey(mode);
+      if (mode === 'daily') rec.dateKey = getTodayDateKey();
+    var lKey = getLocalScoreKey(mode);
       var loc = Array.isArray(state.localScores[lKey]) ? state.localScores[lKey] : [];
       combined = loc;
     }
@@ -1121,9 +1122,9 @@ if (Array.isArray(src)) {
       country: state.profile.country,
       time: Number(timeSec.toFixed(2)),
       mode: mode,
-      dateKey: mode === 'daily' ? getTodayDateKey() : undefined,
       updatedAt: Date.now()
     };
+    if (mode === 'daily') rec.dateKey = getTodayDateKey();
     var lKey = getLocalScoreKey(mode);
     if (!Array.isArray(state.localScores[lKey])) state.localScores[lKey] = [];
     state.localScores[lKey].push(rec);
