@@ -570,8 +570,14 @@ button > *, .pad-btn * {
   animation: crestSparkle 1.6s ease-in-out infinite;
 }
 
-.tier-crest svg image {
-  image-rendering: auto;
+.tier-crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 .tier-crest.tier-sloth {
   filter: drop-shadow(0 2px 4px rgba(139, 90, 52, 0.30));
