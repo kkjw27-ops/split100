@@ -39,7 +39,10 @@ workflows:
     scripts:
       - name: Install dependencies and build web
         script: |
-          npm ci
+          # npm install (not ci): package-lock.json may not yet include
+          # @capacitor-community/admob; user should run npm install locally
+          # once and commit the updated lockfile, then this can return to npm ci.
+          npm install
           npm run build
       - name: Create and sync iOS project
         script: |
@@ -67,6 +70,113 @@ workflows:
           $B -c "Add :UISupportedInterfaceOrientations array" $P
           $B -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" $P
           $B -c "Delete :UISupportedInterfaceOrientations~ipad" $P 2>/dev/null || true
+          # AdMob
+          $B -c "Delete :GADApplicationIdentifier" $P 2>/dev/null || true
+          $B -c "Add :GADApplicationIdentifier string ca-app-pub-2394165762753364~9527605147" $P
+          $B -c "Delete :NSUserTrackingUsageDescription" $P 2>/dev/null || true
+          $B -c "Add :NSUserTrackingUsageDescription string This identifier will be used to deliver personalized ads to you. 맞춤형 광고 제공을 위해 사용됩니다." $P
+          $B -c "Delete :SKAdNetworkItems" $P 2>/dev/null || true
+          $B -c "Add :SKAdNetworkItems array" $P
+          $B -c "Add :SKAdNetworkItems:0 dict" $P
+          $B -c "Add :SKAdNetworkItems:0:SKAdNetworkIdentifier string cstr6suwn9.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:1 dict" $P
+          $B -c "Add :SKAdNetworkItems:1:SKAdNetworkIdentifier string 4fzdc2evr5.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:2 dict" $P
+          $B -c "Add :SKAdNetworkItems:2:SKAdNetworkIdentifier string 2fnua5tdw4.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:3 dict" $P
+          $B -c "Add :SKAdNetworkItems:3:SKAdNetworkIdentifier string ydx93a7ass.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:4 dict" $P
+          $B -c "Add :SKAdNetworkItems:4:SKAdNetworkIdentifier string p78axxw29g.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:5 dict" $P
+          $B -c "Add :SKAdNetworkItems:5:SKAdNetworkIdentifier string v72qych5uu.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:6 dict" $P
+          $B -c "Add :SKAdNetworkItems:6:SKAdNetworkIdentifier string ludvb6z3bs.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:7 dict" $P
+          $B -c "Add :SKAdNetworkItems:7:SKAdNetworkIdentifier string cp8zw746q7.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:8 dict" $P
+          $B -c "Add :SKAdNetworkItems:8:SKAdNetworkIdentifier string 3sh42y64q3.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:9 dict" $P
+          $B -c "Add :SKAdNetworkItems:9:SKAdNetworkIdentifier string c6k4g5qg8m.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:10 dict" $P
+          $B -c "Add :SKAdNetworkItems:10:SKAdNetworkIdentifier string s39g8k73mm.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:11 dict" $P
+          $B -c "Add :SKAdNetworkItems:11:SKAdNetworkIdentifier string wg4vff78zm.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:12 dict" $P
+          $B -c "Add :SKAdNetworkItems:12:SKAdNetworkIdentifier string 3qy4746246.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:13 dict" $P
+          $B -c "Add :SKAdNetworkItems:13:SKAdNetworkIdentifier string f38h382jlk.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:14 dict" $P
+          $B -c "Add :SKAdNetworkItems:14:SKAdNetworkIdentifier string hs6bdukanm.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:15 dict" $P
+          $B -c "Add :SKAdNetworkItems:15:SKAdNetworkIdentifier string mlmmfzh3r3.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:16 dict" $P
+          $B -c "Add :SKAdNetworkItems:16:SKAdNetworkIdentifier string v4nxqhlyqp.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:17 dict" $P
+          $B -c "Add :SKAdNetworkItems:17:SKAdNetworkIdentifier string wzmmz9fp6w.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:18 dict" $P
+          $B -c "Add :SKAdNetworkItems:18:SKAdNetworkIdentifier string su67r6k2v3.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:19 dict" $P
+          $B -c "Add :SKAdNetworkItems:19:SKAdNetworkIdentifier string yclnxrl5pm.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:20 dict" $P
+          $B -c "Add :SKAdNetworkItems:20:SKAdNetworkIdentifier string t38b2kh725.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:21 dict" $P
+          $B -c "Add :SKAdNetworkItems:21:SKAdNetworkIdentifier string 7ug5zh24hu.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:22 dict" $P
+          $B -c "Add :SKAdNetworkItems:22:SKAdNetworkIdentifier string gta9lk7p23.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:23 dict" $P
+          $B -c "Add :SKAdNetworkItems:23:SKAdNetworkIdentifier string vutu7akeur.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:24 dict" $P
+          $B -c "Add :SKAdNetworkItems:24:SKAdNetworkIdentifier string y5ghdn5j9k.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:25 dict" $P
+          $B -c "Add :SKAdNetworkItems:25:SKAdNetworkIdentifier string v9wttpbfk9.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:26 dict" $P
+          $B -c "Add :SKAdNetworkItems:26:SKAdNetworkIdentifier string n38lu8286q.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:27 dict" $P
+          $B -c "Add :SKAdNetworkItems:27:SKAdNetworkIdentifier string 47vhws6wlr.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:28 dict" $P
+          $B -c "Add :SKAdNetworkItems:28:SKAdNetworkIdentifier string kbd757ywx3.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:29 dict" $P
+          $B -c "Add :SKAdNetworkItems:29:SKAdNetworkIdentifier string 9t245vhmpl.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:30 dict" $P
+          $B -c "Add :SKAdNetworkItems:30:SKAdNetworkIdentifier string a2p9lx4jpn.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:31 dict" $P
+          $B -c "Add :SKAdNetworkItems:31:SKAdNetworkIdentifier string 22mmun2rn5.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:32 dict" $P
+          $B -c "Add :SKAdNetworkItems:32:SKAdNetworkIdentifier string 44jx6755aq.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:33 dict" $P
+          $B -c "Add :SKAdNetworkItems:33:SKAdNetworkIdentifier string k674qkevps.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:34 dict" $P
+          $B -c "Add :SKAdNetworkItems:34:SKAdNetworkIdentifier string 4468km3ulz.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:35 dict" $P
+          $B -c "Add :SKAdNetworkItems:35:SKAdNetworkIdentifier string 2u9pt9hc89.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:36 dict" $P
+          $B -c "Add :SKAdNetworkItems:36:SKAdNetworkIdentifier string 8s468mfl3y.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:37 dict" $P
+          $B -c "Add :SKAdNetworkItems:37:SKAdNetworkIdentifier string klf5c3l5u5.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:38 dict" $P
+          $B -c "Add :SKAdNetworkItems:38:SKAdNetworkIdentifier string ppxm28t8ap.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:39 dict" $P
+          $B -c "Add :SKAdNetworkItems:39:SKAdNetworkIdentifier string kbmxgpxpgc.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:40 dict" $P
+          $B -c "Add :SKAdNetworkItems:40:SKAdNetworkIdentifier string uw77j35x4d.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:41 dict" $P
+          $B -c "Add :SKAdNetworkItems:41:SKAdNetworkIdentifier string 578prtvx9j.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:42 dict" $P
+          $B -c "Add :SKAdNetworkItems:42:SKAdNetworkIdentifier string 4dzt52r2t5.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:43 dict" $P
+          $B -c "Add :SKAdNetworkItems:43:SKAdNetworkIdentifier string tl55sbb4fm.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:44 dict" $P
+          $B -c "Add :SKAdNetworkItems:44:SKAdNetworkIdentifier string c3frkrj4fj.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:45 dict" $P
+          $B -c "Add :SKAdNetworkItems:45:SKAdNetworkIdentifier string e5fvkxwrpn.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:46 dict" $P
+          $B -c "Add :SKAdNetworkItems:46:SKAdNetworkIdentifier string 8c4e2ghe7u.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:47 dict" $P
+          $B -c "Add :SKAdNetworkItems:47:SKAdNetworkIdentifier string 3rd42ekr43.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:48 dict" $P
+          $B -c "Add :SKAdNetworkItems:48:SKAdNetworkIdentifier string 97r2b46745.skadnetwork" $P
+          $B -c "Add :SKAdNetworkItems:49 dict" $P
+          $B -c "Add :SKAdNetworkItems:49:SKAdNetworkIdentifier string 3qcr597p9d.skadnetwork" $P
           # iPhone only, same as TARGETED_DEVICE_FAMILY=1 in ios.yml
           perl -pi -e 's/TARGETED_DEVICE_FAMILY = "[^"]*";/TARGETED_DEVICE_FAMILY = 1;/g; s/TARGETED_DEVICE_FAMILY = [^;]*;/TARGETED_DEVICE_FAMILY = 1;/g' ios/App/App.xcodeproj/project.pbxproj
           grep -m2 TARGETED_DEVICE_FAMILY ios/App/App.xcodeproj/project.pbxproj || true

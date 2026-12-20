@@ -30,7 +30,7 @@
     enabled: true,
     countdownSec: 3,
     failAdThreshold: 3,
-    admobIosInterstitialId: ''
+    admobIosInterstitialId: 'ca-app-pub-2394165762753364/1503801588'
   };
 
   // Daily Challenge: 3 fails per UTC day locks further attempts until the next day
@@ -86,16 +86,15 @@
       guest: '게스트',
       home: '홈',
       selectBlocks: '블록 수 선택',
-      modeHint: '카드를 탭하거나 키보드 1 · 2 · 3으로 바로 시작',
       exit: '나가기',
       rem: '남은 블록',
       time: '시간',
       privTitle: '개인정보 수집 및 이용 동의',
       privDesc: 'SPLIT 100은 글로벌 리더보드 기록 저장, 게임 설정 유지 및 맞춤형 광고 제공을 위해 기기 식별 정보와 게임 기록을 처리할 수 있습니다.',
       privMore: '자세히 보기',
-      privMoreHtml: '• 필수 항목: 로컬 설정(언어, 테마, 사운드), 게임 기록<br/>• 선택 항목: 프로필 생성 시 닉네임·국가 코드, 광고 최적화 식별자<br/>• 동의 설정은 [설정 &gt; 개인정보 설정]에서 언제든 변경할 수 있습니다.',
-      privAgree: '동의하고 시작하기',
-      privEssential: '필수 항목만 동의',
+      privMoreHtml: '• 필수 항목: 로컬 설정(언어, 테마, 사운드), 게임 기록<br/>• 선택 항목: 프로필 생성 시 닉네임·국가 코드(Firebase 리더보드 전송), 맞춤형 광고를 위한 광고 식별자(AdMob)<br/>• '비맞춤형 광고로 시작하기'를 선택하면 광고 식별자 기반 맞춤 광고 없이 광고가 표시됩니다.<br/>• 동의 설정은 [설정 &gt; 개인정보 설정]에서 언제든 변경할 수 있습니다.',
+      privAgree: '맞춤형 광고 동의하고 시작하기',
+      privEssential: '비맞춤형 광고로 시작하기',
       loginTitle: '로그인 방식 선택',
       close: '닫기',
       loginSub: '랭킹에 기록을 등록하려면 닉네임과 국가를 정해 프로필을 만드세요.',
@@ -180,16 +179,15 @@
       guest: 'Guest',
       home: 'Home',
       selectBlocks: 'SELECT BLOCKS',
-      modeHint: 'Tap a card or press 1 · 2 · 3 to start',
       exit: 'Exit',
       rem: 'LEFT',
       time: 'TIME',
       privTitle: 'Privacy & Data Consent',
       privDesc: 'SPLIT 100 may process device identifiers and game records to save leaderboard scores, preserve preferences, and serve ads.',
       privMore: 'Learn more',
-      privMoreHtml: '• Essential: local preferences (language, theme, sound) and game records<br/>• Optional: nickname &amp; country when you create a profile, ad personalization identifier<br/>• You can update consent anytime under [Settings &gt; Privacy].',
-      privAgree: 'Agree & Start',
-      privEssential: 'Essential Only',
+      privMoreHtml: '• Essential: local preferences (language, theme, sound) and game records<br/>• Optional: nickname &amp; country when you create a profile (sent to the Firebase leaderboard), advertising identifier for personalized ads (AdMob)<br/>• Choosing non-personalized ads shows ads without identifier-based personalization.<br/>• You can update consent anytime under [Settings &gt; Privacy].',
+      privAgree: 'Agree to personalized ads & start',
+      privEssential: 'Start with non-personalized ads',
       loginTitle: 'Choose Sign-in',
       close: 'Close',
       loginSub: 'Create a nickname profile to submit scores to the global leaderboard.',
@@ -1284,7 +1282,6 @@ if (Array.isArray(src)) {
     setText('txtShopBadge', t('free'));
     setText('txtModeHome', t('home'));
     setText('txtModeTitle', t('selectBlocks'));
-    setText('txtModeHint', t('modeHint'));
     setText('txtPlayExit', t('exit'));
     setText('txtHudRemLabel', t('rem'));
     setText('txtHudTimeLabel', t('time'));
@@ -1854,39 +1851,76 @@ if (Array.isArray(src)) {
     }
   }
 
-  // -------------------- INTERSTITIAL AD (CAPACITOR ADMOB HOOK + 3s FALLBACK) --------------------
+  // -------------------- INTERSTITIAL AD (CAPACITOR ADMOB + 3s FALLBACK) --------------------
+  var admobReady = null; // Promise<boolean>, runs consent flow once
+  function admobPlugin() {
+    return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) || null;
+  }
+  function personalizedAdsAllowed() {
+    return safeStorage.get('split100_ads_personalized', '0') === '1';
+  }
+  function initAdMobOnce() {
+    if (admobReady) return admobReady;
+    var AdMob = admobPlugin();
+    if (!AdMob || !AD_CONFIG.admobIosInterstitialId) { admobReady = Promise.resolve(false); return admobReady; }
+    admobReady = (async function () {
+      try {
+        await AdMob.initialize();
+        // UMP consent (EEA): show form only when required
+        var consentInfo = await AdMob.requestConsentInfo();
+        if (consentInfo && consentInfo.isConsentFormAvailable && consentInfo.status === 'REQUIRED') {
+          consentInfo = await AdMob.showConsentForm();
+        }
+        if (consentInfo && consentInfo.canRequestAds === false) return false;
+        // ATT on iOS, only if user chose personalized ads in our privacy modal
+        if (personalizedAdsAllowed() && typeof AdMob.requestTrackingAuthorization === 'function') {
+          try {
+            var tracking = (typeof AdMob.trackingAuthorizationStatus === 'function')
+              ? await AdMob.trackingAuthorizationStatus() : null;
+            if (!tracking || tracking.status === 'notDetermined') {
+              await AdMob.requestTrackingAuthorization();
+            }
+          } catch (e) {}
+        }
+        return true;
+      } catch (e) { return false; }
+    })();
+    return admobReady;
+  }
   function showInterstitialAd(onDone) {
-    if (!AD_CONFIG.enabled) {
-      onDone();
+    if (!AD_CONFIG.enabled) { onDone(); return; }
+    var AdMob = admobPlugin();
+    if (AdMob && AD_CONFIG.admobIosInterstitialId) {
+      state.adActive = true;
+      stopBgm();
+      var finished = false;
+      var doneNative = function () {
+        if (finished) return; finished = true;
+        state.adActive = false;
+        if (state.musicOn) startBgm();
+        onDone();
+      };
+      // Safety timeout so the game never blocks on a hung ad
+      setTimeout(doneNative, 30000);
+      initAdMobOnce().then(function (ok) {
+        if (!ok) throw new Error('admob not ready');
+        return AdMob.prepareInterstitial({
+          adId: AD_CONFIG.admobIosInterstitialId,
+          npa: !personalizedAdsAllowed()
+        });
+      }).then(function () {
+        return AdMob.showInterstitial();
+      }).then(doneNative).catch(function () {
+        if (finished) return;
+        // Fall back to the in-app test modal so flow continues
+        state.adActive = false;
+        showFallbackAdModal(onDone);
+      });
       return;
     }
-
-    // Native Capacitor AdMob plugin bridge hook (activates automatically when packaged with live AdMob ID)
-    if (
-      AD_CONFIG.admobIosInterstitialId &&
-      window.Capacitor &&
-      window.Capacitor.Plugins &&
-      window.Capacitor.Plugins.AdMob
-    ) {
-      try {
-        var AdMob = window.Capacitor.Plugins.AdMob;
-        if (typeof AdMob.showInterstitial === 'function') {
-          state.adActive = true;
-          stopBgm();
-          var doneNative = function () {
-            state.adActive = false;
-            if (state.musicOn) startBgm();
-            onDone();
-          };
-          AdMob.showInterstitial({ adId: AD_CONFIG.admobIosInterstitialId })
-            .then(doneNative)
-            .catch(doneNative);
-          return;
-        }
-      } catch (e) {}
-    }
-
-    // Web / Test 3-second interstitial modal
+    showFallbackAdModal(onDone);
+  }
+  function showFallbackAdModal(onDone) {
     state.adActive = true;
     state.adCallback = onDone;
     stopBgm();
@@ -2443,6 +2477,7 @@ if (Array.isArray(src)) {
 
   // -------------------- STARTUP FLOW --------------------
   function runStartupFlow() {
+    if (state.privacyDone) initAdMobOnce();
     if (!state.privacyDone) {
       $('modalPrivacy').classList.remove('hidden');
     } else if (!isLoggedIn() && !state.guestChosen) {
@@ -2498,16 +2533,19 @@ if (Array.isArray(src)) {
       b.classList.toggle('hidden');
       $('privMoreArrow').textContent = b.classList.contains('hidden') ? '▾' : '▴';
     });
-    function finishPrivacy() {
+    function finishPrivacy(personalized) {
       try { unlockAudio(); } catch (e) {}
       state.privacyDone = true;
       safeStorage.set('split100_privacy', '1');
+      safeStorage.set('split100_ads_personalized', personalized ? '1' : '0');
+      admobReady = null; // re-run consent flow with the new choice
+      initAdMobOnce();
       $('modalPrivacy').classList.add('hidden');
       if (state.musicOn) startBgm();
       if (!isLoggedIn() && !state.guestChosen) openLoginModal(false, false);
     }
-    on('btnPrivAgree', 'click', finishPrivacy);
-    on('btnPrivEssential', 'click', finishPrivacy);
+    on('btnPrivAgree', 'click', function () { finishPrivacy(true); });
+    on('btnPrivEssential', 'click', function () { finishPrivacy(false); });
 
     // Login / Profile Modal (Never closes on backdrop click)
     on('btnLoginClose', 'click', function () { $('modalLogin').classList.add('hidden'); });
