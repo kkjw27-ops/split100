@@ -75,6 +75,19 @@
     }
   };
 
+  // 기기당 하나의 유저 ID만 사용: 최초 1회 생성해 localStorage에 고정 저장하고,
+  // 닉네임/국가/프로필을 바꿔도 항상 같은 ID를 재사용한다.
+  function getDeviceUid() {
+    var uid = safeStorage.get('split100_device_uid', '');
+    if (uid) return uid;
+    // 기존 프로필이 있으면 그 ID를 기기 ID로 승계해 기존 기록과 이어지게 한다.
+    var prof = safeStorage.getJSON('split100_profile_v2', null);
+    uid = (prof && prof.uid) ? prof.uid
+      : ('dv_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4));
+    safeStorage.set('split100_device_uid', uid);
+    return uid;
+  }
+
   // -------------------- BILINGUAL I18N (KO / EN) --------------------
   const I18N = {
     ko: {
@@ -769,6 +782,7 @@
     mode: 30,
     rankMode: 30,
     rankTab: 'global',
+    rankFromResult: false,
     showRankTable: false,
     pendingProvider: 'local',
     selectedCountry: 'KR',
@@ -791,6 +805,11 @@
 
   function t(k) { return (I18N[state.lang] || I18N.ko)[k] || k; }
   function isLoggedIn() { return !!(state.profile && state.profile.name); }
+  // 기존 프로필 ID가 기기 ID와 다르면 기기 ID로 통일한다.
+  if (state.profile && state.profile.uid !== getDeviceUid()) {
+    state.profile.uid = getDeviceUid();
+    safeStorage.setJSON('split100_profile_v2', state.profile);
+  }
   // v1: 소셜 로그인 비활성화 상태에서는 항상 '닉네임 프로필'로 표시. 소셜 로그인 도입(ENABLE_REAL_OAUTH = true) 후 Apple/Facebook 표기로 자동 전환
   function providerLabel(p) {
     if (ENABLE_REAL_OAUTH && p === 'facebook') return t('providerFb');
@@ -1075,6 +1094,7 @@
     return {
       name: cleanName.slice(0, 12),
       country: safeStr(raw.country || 'KR').toUpperCase(),
+      userId: safeStr(raw.userId || raw.uid || ''),
       time: Number(timeVal.toFixed(2)),
       mode: (mode === 'daily' || raw.mode === 'daily') ? 'daily' : Number(raw.mode || mode || 30)
     };
@@ -1094,7 +1114,6 @@
 if (Array.isArray(src)) {
   combined = src;
 } else {
-      if (mode === 'daily') rec.dateKey = getTodayDateKey();
     var lKey = getLocalScoreKey(mode);
       var loc = Array.isArray(state.localScores[lKey]) ? state.localScores[lKey] : [];
       combined = loc;
@@ -1103,7 +1122,7 @@ if (Array.isArray(src)) {
     combined.forEach(function (r) {
       var nr = normalizeRecord(r, mode);
       if (!nr) return;
-      var key = nr.name.toLowerCase();
+      var key = nr.userId ? ('uid:' + nr.userId) : ('name:' + nr.name.toLowerCase());
       if (!bestByUser[key] || nr.time < bestByUser[key].time) bestByUser[key] = nr;
     });
     return Object.keys(bestByUser)
@@ -1495,7 +1514,8 @@ if (Array.isArray(src)) {
   }
 
   // -------------------- RANK MODAL (GLOBAL & FRIENDS ONLY) --------------------
-  function openRankModal(mode) {
+  function openRankModal(mode, fromResult) {
+    state.rankFromResult = !!fromResult;
     state.rankMode = mode || state.mode || 30;
     state.showRankTable = false;
     $('modalRank').classList.remove('hidden');
@@ -2583,9 +2603,7 @@ if (Array.isArray(src)) {
         $('txtNickError').classList.remove('hidden');
         return;
       }
-      var uid = (state.profile && state.profile.uid)
-        ? state.profile.uid
-        : (state.pendingProvider.slice(0, 2) + '_' + Math.random().toString(36).slice(2, 10));
+      var uid = getDeviceUid();
       state.profile = { name: raw, country: state.selectedCountry, provider: state.pendingProvider, uid: uid };
       state.guestChosen = false;
       safeStorage.setJSON('split100_profile_v2', state.profile);
@@ -2701,7 +2719,14 @@ if (Array.isArray(src)) {
     });
 
     // Rank Modal
-    on('btnRankClose', 'click', function () { $('modalRank').classList.add('hidden'); });
+    on('btnRankClose', 'click', function () {
+      $('modalRank').classList.add('hidden');
+      if (state.rankFromResult) {
+        state.rankFromResult = false;
+        $('modalResult').classList.add('hidden');
+        showScreen('main');
+      }
+    });
     on('btnToggleRankTable', 'click', function () { playSfx('ui'); state.showRankTable = !state.showRankTable; renderRankContent(); });
     on('btnRankModeDaily', 'click', function () {
       playSfx('ui');
@@ -2742,7 +2767,7 @@ if (Array.isArray(src)) {
     on('btnResLoginSubmit', 'click', function () { playSfx('ui'); openLoginModal(false, true); });
     on('btnResShare', 'click', handleShareClick);
     on('btnResRetry', 'click', function () { playSfx('ui'); $('modalResult').classList.add('hidden'); showScreen('mode'); });
-    on('btnResRank', 'click', function () { playSfx('ui'); $('modalResult').classList.add('hidden'); openRankModal(state.mode); });
+    on('btnResRank', 'click', function () { playSfx('ui'); $('modalResult').classList.add('hidden'); openRankModal(state.mode, true); });
     on('btnFailRetry', 'click', function () { playSfx('ui'); $('modalResult').classList.add('hidden'); showScreen('mode'); });
     on('btnFailHome', 'click', function () { playSfx('ui'); $('modalResult').classList.add('hidden'); showScreen('main'); });
     on('btnShareClose', 'click', function () { $('modalSharePreview').classList.add('hidden'); });
