@@ -1,7 +1,17 @@
-# Codemagic workflow for 100 Split (Capacitor) -> TestFlight
-# Place this file at the repository root.
-# In Codemagic UI, add your App Store Connect API key with the name "split100_asc"
-# (Team settings > Integrations > Developer Portal), or change the name below to match.
+# Codemagic workflow for 100 Split (Capacitor 9) -> TestFlight
+# Place this file at the repository root on the ios-build branch.
+#
+# Before the first build, in Codemagic:
+# 1. Team settings > Integrations > Developer Portal: add the App Store
+#    Connect API key with the name "split100_asc" (.p8 + Key ID + Issuer ID).
+# 2. Team settings > codemagic.yaml settings > Code signing identities >
+#    iOS certificates: Generate certificate (Apple Distribution, using the
+#    split100_asc key), download it once, then upload it on the same tab.
+# 3. developer.apple.com > Profiles: create an App Store profile for
+#    com.jongwon.split100 choosing that certificate, then back in
+#    Code signing identities > iOS provisioning profiles: Fetch profiles
+#    and add it (Certificate column should show a green check).
+# Without steps 2-3 the build fails with "no matching profiles found".
 
 workflows:
   ios-release:
@@ -15,10 +25,10 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.jongwon.split100
       vars:
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
         XCODE_SCHEME: "App"
-      node: 22
+      node: 24
       xcode: latest
-      cocoapods: default
     triggering:
       events:
         - push
@@ -33,7 +43,9 @@ workflows:
           npm run build
       - name: Create and sync iOS project
         script: |
-          npx cap add ios || true
+          # Capacitor 9 creates an SPM project (App.xcodeproj, no Podfile,
+          # no .xcworkspace). Do not run pod install.
+          [ -d ios ] || npx cap add ios
           npx cap sync ios
       - name: App icon (optional)
         script: |
@@ -44,7 +56,7 @@ workflows:
           else
             echo "resources/icon-1024.png not found, using default icon"
           fi
-      - name: Configure Info.plist
+      - name: Configure Info.plist and iPhone-only
         script: |
           P=ios/App/App/Info.plist
           B=/usr/libexec/PlistBuddy
@@ -55,20 +67,20 @@ workflows:
           $B -c "Add :UISupportedInterfaceOrientations array" $P
           $B -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" $P
           $B -c "Delete :UISupportedInterfaceOrientations~ipad" $P 2>/dev/null || true
-      - name: Install CocoaPods dependencies
-        script: |
-          cd ios/App && pod install
+          # iPhone only, same as TARGETED_DEVICE_FAMILY=1 in ios.yml
+          perl -pi -e 's/TARGETED_DEVICE_FAMILY = "[^"]*";/TARGETED_DEVICE_FAMILY = 1;/g; s/TARGETED_DEVICE_FAMILY = [^;]*;/TARGETED_DEVICE_FAMILY = 1;/g' ios/App/App.xcodeproj/project.pbxproj
+          grep -m2 TARGETED_DEVICE_FAMILY ios/App/App.xcodeproj/project.pbxproj || true
       - name: Set build number
         script: |
           cd ios/App
           agvtool new-marketing-version 1.0.0
           agvtool new-version -all $BUILD_NUMBER
       - name: Set up code signing
-        script: xcode-project use-profiles
+        script: xcode-project use-profiles --project "$XCODE_PROJECT"
       - name: Build IPA
         script: |
           xcode-project build-ipa \
-            --workspace "$CM_BUILD_DIR/ios/App/App.xcworkspace" \
+            --project "$XCODE_PROJECT" \
             --scheme "$XCODE_SCHEME"
     artifacts:
       - build/ios/ipa/*.ipa
