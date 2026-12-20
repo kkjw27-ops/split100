@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>100 Split — Privacy Policy / 개인정보 처리방침</title>
-<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.65;color:#222}h1{font-size:26px}h2{font-size:19px;margin-top:32px}hr{margin:48px 0;border:0;border-top:1px solid #ddd}.muted{color:#666}</style>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.65;color:#222}h1{font-size:26px}h2{font-size:19px;margin-top:32px}hr{margin:48px 0;border:0;border-top:1px solid #ddd}.muted{color:#666}.lang-toggle{text-align:right;font-size:14px}.lang-toggle a{color:#06c;text-decoration:none;cursor:pointer}</style>
 </head>
 <body>
+<p class="lang-toggle"><a href="#" onclick="setLang('en');return false;">EN</a> | <a href="#" onclick="setLang('ko');return false;">한국어</a></p>
+<section id="lang-en">
 <h1>100 Split — Privacy Policy</h1>
-<p class="muted">Last updated: December 20, 2026 · Developer: Jongwon Kang · Contact: <a href="mailto:kkjw272727@gmail.com">kkjw272727@gmail.com</a></p>
+<p class="muted">Last updated: December 20, 2026 · Contact: <a href="mailto:kkjw272727@gmail.com">kkjw272727@gmail.com</a></p>
 
 <h2>What we collect</h2>
 <ul>
@@ -30,16 +32,13 @@
 <h2>Retention and deletion</h2>
 <p>Leaderboard entries remain until you ask us to remove them. To delete your leaderboard data, email <a href="mailto:kkjw272727@gmail.com">kkjw272727@gmail.com</a> with your nickname and we will delete it. Local data is removed when you delete the app.</p>
 
-<h2>Children</h2>
-<p>100 Split is not directed at children under 13, and we do not knowingly collect personal data from them.</p>
-
 <h2>Changes</h2>
 <p>If this policy changes, the updated version will be posted on this page with a new date.</p>
 
-<hr>
-
+</section>
+<section id="lang-ko">
 <h1>100 Split — 개인정보 처리방침</h1>
-<p class="muted">최종 수정: 2026년 12월 20일 · 개발자: 강종원 · 문의: <a href="mailto:kkjw272727@gmail.com">kkjw272727@gmail.com</a></p>
+<p class="muted">최종 수정: 2026년 12월 20일 · 문의: <a href="mailto:kkjw272727@gmail.com">kkjw272727@gmail.com</a></p>
 
 <h2>수집하는 정보</h2>
 <ul>
@@ -61,10 +60,16 @@
 <h2>보관 및 삭제</h2>
 <p>랭킹 정보는 삭제 요청 시까지 보관됩니다. 삭제를 원하시면 닉네임과 함께 <a href="mailto:kkjw272727@gmail.com">kkjw272727@gmail.com</a>으로 메일을 보내주세요. 기기 내 정보는 앱 삭제 시 함께 삭제됩니다.</p>
 
-<h2>아동</h2>
-<p>100 Split은 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다.</p>
-
 <h2>변경</h2>
 <p>이 방침이 변경되면 새 날짜와 함께 이 페이지에 게시합니다.</p>
+</section>
+<script>
+function setLang(lang){
+  document.getElementById('lang-en').style.display = lang === 'ko' ? 'none' : '';
+  document.getElementById('lang-ko').style.display = lang === 'ko' ? '' : 'none';
+  document.documentElement.lang = lang;
+}
+setLang((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+</script>
 </body>
 </html>
